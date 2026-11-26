@@ -19,6 +19,8 @@ type Member = {
   name: string;
   role: string;
   slug: string;
+  /** Where the card sits on the board, when not at its art's own spot. */
+  slot?: { x: number; y: number; w: number };
   card: Box;
   arrow: Box;
   note: { text: string; x: number; y: number; rotate: number };
@@ -36,20 +38,24 @@ const CORE_TEAM: Member[] = [
     note: { text: "runs the show", x: 48, y: 303, rotate: -6 },
   },
   {
-    name: "Raheel Ahmed",
-    role: "Deputy President",
-    slug: "raheel",
-    card: { x: 510, y: 326, w: 403, h: 550 },
-    arrow: { x: 778, y: 282, w: 57, h: 126 },
-    note: { text: "right hand", x: 608, y: 296, rotate: -3 },
-  },
-  {
     name: "Aaron Abraham",
     role: "Vice President",
     slug: "aaron",
+    // Shown in the second slot; his art keeps its own frame and scales into it.
+    slot: { x: 510, y: 326, w: 403 },
     card: { x: 942, y: 394, w: 335, h: 457 },
     arrow: { x: 991, y: 351, w: 45, h: 110 },
     note: { text: "keeps it moving", x: 1046, y: 356, rotate: -7 },
+  },
+  {
+    name: "Raheel Ahmed",
+    role: "Deputy President",
+    slug: "raheel",
+    // Shown in the third slot; his art keeps its own frame and scales into it.
+    slot: { x: 942, y: 394, w: 335 },
+    card: { x: 510, y: 326, w: 403, h: 550 },
+    arrow: { x: 778, y: 282, w: 57, h: 126 },
+    note: { text: "right hand", x: 608, y: 296, rotate: -3 },
   },
   {
     name: "Sanjar Ghazanfar",
@@ -75,15 +81,15 @@ export function CoreTeam() {
         The Core Team
       </h2>
       <ul className="utc-core-team-cards">
-        {CORE_TEAM.map(({ name, role, slug, card, arrow, note }) => (
+        {CORE_TEAM.map(({ name, role, slug, card, slot = card, arrow, note }) => (
           <li
             key={slug}
             className="utc-core-team-member"
             style={
               {
-                "--card-left": pct(card.x - BOARD.x, BOARD.w),
-                "--card-top": pct(card.y - BOARD.y, BOARD.h),
-                "--card-width": pct(card.w, BOARD.w),
+                "--card-left": pct(slot.x - BOARD.x, BOARD.w),
+                "--card-top": pct(slot.y - BOARD.y, BOARD.h),
+                "--card-width": pct(slot.w, BOARD.w),
               } as CSSProperties
             }
           >
