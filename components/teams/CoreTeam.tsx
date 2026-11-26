@@ -17,6 +17,12 @@ const BOARD = { x: 40, y: 250, w: 1610, h: 1620 };
 
 type Box = { x: number; y: number; w: number; h: number };
 type Note = { text: string; x: number; y: number; rotate: number };
+type Arrow = Box & {
+  /** Slug of the card whose arrow stroke to use (defaults to this card's own). */
+  art?: string;
+  /** Mirror the stroke left to right. */
+  flip?: boolean;
+};
 
 type Member = {
   name: string;
@@ -33,9 +39,7 @@ type Member = {
   turn?: number;
   /** The card art's own frame; the arrow and note are measured in it. */
   card: Box;
-  arrow: Box;
-  /** Slug of the card whose arrow stroke to reuse (defaults to this card's own). */
-  arrowArt?: string;
+  arrow: Arrow;
   note: Note;
   /** Board note font size in the card art's units (default 38). Phones use one size for all. */
   noteSize?: number;
@@ -44,7 +48,7 @@ type Member = {
    * cards stack full width, so a note hanging off the outer side would run
    * off screen.
    */
-  phone?: { arrow: Box; note: Omit<Note, "text"> };
+  phone?: { arrow: Arrow; note: Omit<Note, "text"> };
 };
 
 // Card art (tape, rounded corners, photos) is cut straight from the design;
@@ -59,10 +63,12 @@ const CORE_TEAM: Member[] = [
     slot: { x: 267, y: 319, w: 534 },
     noteFrame: { x: 267, y: 319, w: 427 },
     card: { x: 72, y: 319, w: 427, h: 564 },
-    // Outer (left) side: the note ends just left of the arrow's tail.
-    arrow: { x: 80, y: 309, w: 69, h: 101 },
+    // Outer (left) side. The arrow mirrors Aaron's (his stroke, flipped, same
+    // size): it starts under the "w" of "show" and drops into the photo's
+    // top-left corner.
+    arrow: { x: 82, y: 288, w: 54, h: 132, art: "aaron", flip: true },
     // Same on-screen size as Aaron's note (his art is drawn at 403/335 = 1.2x):
-    // 38 * 1.2 = 46. It grows leftward so it still ends just before the arrow.
+    // 38 * 1.2 = 46.
     note: { text: "runs the show", x: -174, y: 303, rotate: -6 },
     noteSize: 46,
     phone: { arrow: { x: 80, y: 309, w: 69, h: 101 }, note: { x: 48, y: 303, rotate: -6 } },
@@ -108,13 +114,12 @@ const CORE_TEAM: Member[] = [
     // that keeps her note the same size as everyone else's on phones.
     card: { x: 0, y: 0, w: 335, h: 494 },
     // Rohan's stroke, placed on her card the way it sits on his.
-    arrow: { x: 4, y: -39, w: 66, h: 97 },
-    arrowArt: "rohan",
+    arrow: { x: 4, y: -39, w: 66, h: 97, art: "rohan" },
     // Same size and height on the board as Sanjar's note (38 * 1.3 / 1.07 = 46);
     // the arrow rises with it.
     note: { text: "has it in writing", x: -19, y: -58, rotate: -6 },
     noteSize: 46,
-    phone: { arrow: { x: 4, y: -14, w: 66, h: 97 }, note: { x: -19, y: -20, rotate: -6 } },
+    phone: { arrow: { x: 4, y: -14, w: 66, h: 97, art: "rohan" }, note: { x: -19, y: -20, rotate: -6 } },
   },
   {
     name: "Sanjar Ghazanfar",
@@ -134,12 +139,19 @@ const CARD_ART_VERSION = "v4";
 
 const pct = (value: number, of: number) => `${(value / of) * 100}%`;
 
-function NoteMarks({ arrowSrc, arrow, note, text, className }: {
-  arrowSrc: string; arrow: Box; note: Omit<Note, "text">; text: string; className?: string;
+function NoteMarks({ slug, arrow, note, text, className }: {
+  slug: string; arrow: Arrow; note: Omit<Note, "text">; text: string; className?: string;
 }) {
   return (
     <g className={className}>
-      <image href={arrowSrc} x={arrow.x} y={arrow.y} width={arrow.w} height={arrow.h} />
+      <image
+        href={`/images/teams/core/arrows/${arrow.art ?? slug}-${CARD_ART_VERSION}.png`}
+        x={arrow.x}
+        y={arrow.y}
+        width={arrow.w}
+        height={arrow.h}
+        transform={arrow.flip ? `matrix(-1 0 0 1 ${2 * arrow.x + arrow.w} 0)` : undefined}
+      />
       <text x={note.x} y={note.y} transform={`rotate(${note.rotate} ${note.x} ${note.y})`}>
         {text}
       </text>
@@ -154,7 +166,7 @@ export function CoreTeam() {
         The Core Team
       </h2>
       <ul className="utc-core-team-cards" style={{ "--board-aspect": `${BOARD.w} / ${BOARD.h}` } as CSSProperties}>
-        {CORE_TEAM.map(({ name, role, slug, slot, noteFrame = slot, turn = 0, card, arrow, arrowArt = slug, note, noteSize = 38, phone }) => (
+        {CORE_TEAM.map(({ name, role, slug, slot, noteFrame = slot, turn = 0, card, arrow, note, noteSize = 38, phone }) => (
           <li
             key={slug}
             className="utc-core-team-member"
@@ -186,7 +198,7 @@ export function CoreTeam() {
                 aria-hidden="true"
               >
                 <NoteMarks
-                  arrowSrc={`/images/teams/core/arrows/${arrowArt}-${CARD_ART_VERSION}.png`}
+                  slug={slug}
                   arrow={arrow}
                   note={note}
                   text={note.text}
@@ -194,7 +206,7 @@ export function CoreTeam() {
                 />
                 {phone && (
                   <NoteMarks
-                    arrowSrc={`/images/teams/core/arrows/${arrowArt}-${CARD_ART_VERSION}.png`}
+                    slug={slug}
                     arrow={phone.arrow}
                     note={phone.note}
                     text={note.text}
