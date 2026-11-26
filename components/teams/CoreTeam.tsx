@@ -24,6 +24,11 @@ type Member = {
   slug: string;
   /** Where the card sits on the board; its art keeps its own frame and scales into it. */
   slot: { x: number; y: number; w: number };
+  /**
+   * Board area the arrow and note are laid out in, when the card has grown
+   * past it (defaults to the slot): keeps them exactly where they were.
+   */
+  noteFrame?: { x: number; y: number; w: number };
   /** Degrees to turn the card art so it matches its slot's tilt (the art has its own tilt baked in). */
   turn?: number;
   /** The card art's own frame; the arrow and note are measured in it. */
@@ -48,7 +53,9 @@ const CORE_TEAM: Member[] = [
     name: "Rohan Rao",
     role: "President",
     slug: "rohan",
-    slot: { x: 267, y: 319, w: 427 },
+    // Grown 25% into the gap between the two cards: left edge and top stay put.
+    slot: { x: 267, y: 319, w: 534 },
+    noteFrame: { x: 267, y: 319, w: 427 },
     card: { x: 72, y: 319, w: 427, h: 564 },
     // Outer (left) side: the note ends just left of the arrow's tail.
     arrow: { x: 80, y: 309, w: 69, h: 101 },
@@ -59,7 +66,9 @@ const CORE_TEAM: Member[] = [
     name: "Aaron Abraham",
     role: "Vice President",
     slug: "aaron",
-    slot: { x: 1009, y: 326, w: 403 },
+    // Grown 25% into the gap between the two cards: right edge and top stay put.
+    slot: { x: 908, y: 326, w: 504 },
+    noteFrame: { x: 1009, y: 326, w: 403 },
     // His art leans -3.4deg; this slot leans +2.8deg.
     turn: 6.2,
     card: { x: 942, y: 394, w: 335, h: 457 },
@@ -132,7 +141,7 @@ export function CoreTeam() {
         The Core Team
       </h2>
       <ul className="utc-core-team-cards" style={{ "--board-aspect": `${BOARD.w} / ${BOARD.h}` } as CSSProperties}>
-        {CORE_TEAM.map(({ name, role, slug, slot, turn = 0, card, arrow, arrowArt = slug, note, phone }) => (
+        {CORE_TEAM.map(({ name, role, slug, slot, noteFrame = slot, turn = 0, card, arrow, arrowArt = slug, note, phone }) => (
           <li
             key={slug}
             className="utc-core-team-member"
@@ -141,6 +150,10 @@ export function CoreTeam() {
                 "--card-left": pct(slot.x - BOARD.x, BOARD.w),
                 "--card-top": pct(slot.y - BOARD.y, BOARD.h),
                 "--card-width": pct(slot.w, BOARD.w),
+                // The note layer, relative to the card (the art keeps its aspect ratio).
+                "--note-left": pct(noteFrame.x - slot.x, slot.w),
+                "--note-top": pct(noteFrame.y - slot.y, (slot.w * card.h) / card.w),
+                "--note-scale": pct(noteFrame.w, slot.w),
                 "--card-turn": `${turn}deg`,
               } as CSSProperties
             }
@@ -151,7 +164,7 @@ export function CoreTeam() {
                 alt={`${name}, ${role}`}
                 width={card.w * 2}
                 height={card.h * 2}
-                sizes="(max-width: 700px) 80vw, 27vw"
+                sizes="(max-width: 700px) 80vw, 35vw"
               />
               <svg
                 className="utc-core-team-note"

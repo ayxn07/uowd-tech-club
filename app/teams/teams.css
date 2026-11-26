@@ -156,9 +156,10 @@
 /* Arrow and note travel with the card, in the card's own coordinate space. */
 .utc-core-team-note {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  top: var(--note-top, 0);
+  left: var(--note-left, 0);
+  width: var(--note-scale, 100%);
+  height: var(--note-scale, 100%);
   overflow: visible;
   pointer-events: none;
 }
@@ -227,6 +228,14 @@
 
   .utc-core-team-note text {
     font-size: 32px;
+  }
+
+  /* Cards are full width here, so notes follow the card itself. */
+  .utc-core-team-note {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
   }
 
   .utc-core-team-note-board {
