@@ -92,7 +92,11 @@ const CORE_TEAM: Member[] = [
     turn: -6.2,
     card: { x: 510, y: 326, w: 403, h: 550 },
     arrow: { x: 778, y: 282, w: 57, h: 126 },
-    note: { text: "right hand", x: 608, y: 296, rotate: -3 },
+    // Same size and height on the board as Sanjar's note (his art is drawn
+    // at 1.3x, Raheel's at 1.08x, so 38 * 1.3 / 1.08 = 46).
+    note: { text: "right hand", x: 608, y: 258, rotate: -3 },
+    noteSize: 46,
+    phone: { arrow: { x: 778, y: 282, w: 57, h: 126 }, note: { x: 608, y: 296, rotate: -3 } },
   },
   {
     name: "Sumaiya Irfan",
@@ -101,12 +105,16 @@ const CORE_TEAM: Member[] = [
     slot: { x: 667, y: 1254, w: 358 },
     // Her art (Sanjar's frame and tape, straightened, with her photo) has no
     // spot in the design, so its frame is measured from 0,0 at Sanjar's scale;
-    // that keeps her note the same size as everyone else's, on phones too.
+    // that keeps her note the same size as everyone else's on phones.
     card: { x: 0, y: 0, w: 335, h: 494 },
     // Rohan's stroke, placed on her card the way it sits on his.
-    arrow: { x: 4, y: -14, w: 66, h: 97 },
+    arrow: { x: 4, y: -39, w: 66, h: 97 },
     arrowArt: "rohan",
-    note: { text: "has it in writing", x: -19, y: -20, rotate: -6 },
+    // Same size and height on the board as Sanjar's note (38 * 1.3 / 1.07 = 46);
+    // the arrow rises with it.
+    note: { text: "has it in writing", x: -19, y: -58, rotate: -6 },
+    noteSize: 46,
+    phone: { arrow: { x: 4, y: -14, w: 66, h: 97 }, note: { x: -19, y: -20, rotate: -6 } },
   },
   {
     name: "Sanjar Ghazanfar",
