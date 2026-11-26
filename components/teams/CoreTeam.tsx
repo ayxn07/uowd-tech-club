@@ -10,9 +10,10 @@ const kalam = Kalam({
 
 // Everything below is measured in the reference pinboard's pixel space
 // (1672px wide), so cards, arrows and notes land exactly where the design
-// puts them and scale together.
-// Keep BOARD.w / BOARD.h in sync with .utc-core-team-cards' aspect-ratio.
-const BOARD = { x: 40, y: 250, w: 1610, h: 950 };
+// puts them and scale together. The board's aspect ratio comes from here too.
+// Two rows: the President and Vice President, then (about a screen further
+// down) the Deputy President, Secretary and Coordinator.
+const BOARD = { x: 40, y: 250, w: 1610, h: 1550 };
 
 type Box = { x: number; y: number; w: number; h: number };
 
@@ -20,26 +21,27 @@ type Member = {
   name: string;
   role: string;
   slug: string;
-  /** Where the card sits on the board, when not at its art's own spot. */
-  slot?: { x: number; y: number; w: number };
+  /** Where the card sits on the board; its art keeps its own frame and scales into it. */
+  slot: { x: number; y: number; w: number };
   /** Degrees to turn the card art so it matches its slot's tilt (the art has its own tilt baked in). */
   turn?: number;
+  /** The card art's own frame; the arrow and note are measured in it. */
   card: Box;
   arrow: Box;
+  /** Slug of the card whose arrow stroke to reuse (defaults to this card's own). */
+  arrowArt?: string;
   note: { text: string; x: number; y: number; rotate: number };
-  /** Note font size in the card art's units (default 38); keeps notes on shrunk cards readable. */
-  noteSize?: number;
-  /** The arrow and note sit below the card instead of above it. */
-  noteBelow?: boolean;
 };
 
 // Card art (tape, rounded corners, photos) is cut straight from the design;
 // the arrows are the design's own strokes, laid back over the same spot.
+// Listed left to right, top row first, which is also the order on phones.
 const CORE_TEAM: Member[] = [
   {
     name: "Rohan Rao",
     role: "President",
     slug: "rohan",
+    slot: { x: 267, y: 319, w: 427 },
     card: { x: 72, y: 319, w: 427, h: 564 },
     arrow: { x: 80, y: 309, w: 69, h: 101 },
     note: { text: "runs the show", x: 48, y: 303, rotate: -6 },
@@ -48,8 +50,7 @@ const CORE_TEAM: Member[] = [
     name: "Aaron Abraham",
     role: "Vice President",
     slug: "aaron",
-    // Shown in the second slot; his art keeps its own frame and scales into it.
-    slot: { x: 510, y: 326, w: 403 },
+    slot: { x: 1009, y: 326, w: 403 },
     // His art leans -3.4deg; this slot leans +2.8deg.
     turn: 6.2,
     card: { x: 942, y: 394, w: 335, h: 457 },
@@ -60,38 +61,35 @@ const CORE_TEAM: Member[] = [
     name: "Raheel Ahmed",
     role: "Deputy President",
     slug: "raheel",
-    // Top of the right-hand pair; his art keeps its own frame and scales into it.
-    slot: { x: 975, y: 305, w: 262 },
+    slot: { x: 205, y: 1322, w: 335 },
     // His art leans +2.8deg; this slot leans -3.4deg.
     turn: -6.2,
     card: { x: 510, y: 326, w: 403, h: 550 },
     arrow: { x: 778, y: 282, w: 57, h: 126 },
-    // Larger font (moved left to end at the same spot) so the note keeps its size on the smaller card.
-    note: { text: "right hand", x: 562, y: 296, rotate: -3 },
-    noteSize: 48,
-  },
-  {
-    name: "Sanjar Ghazanfar",
-    role: "Coordinator",
-    slug: "sanjar",
-    slot: { x: 1335, y: 310, w: 262 },
-    card: { x: 1289, y: 395, w: 334, h: 461 },
-    arrow: { x: 1534, y: 356, w: 68, h: 118 },
-    note: { text: "gets it done", x: 1371, y: 344, rotate: 2 },
-    noteSize: 48,
+    note: { text: "right hand", x: 608, y: 296, rotate: -3 },
   },
   {
     name: "Sumaiya Irfan",
     role: "Secretary",
     slug: "sumaiya",
-    // Below and between Raheel and Sanjar. Built on Sanjar's frame and tape
-    // (straightened); the arrow is Rohan's stroke flipped to point up at her.
-    card: { x: 1160, y: 685, w: 255, h: 376 },
-    // The note sits under the card (inside its width, so phones don't clip it)
-    // and the arrow rises from its first word, like Rohan's in reverse.
-    arrow: { x: 1175, y: 1045, w: 60, h: 88 },
-    note: { text: "has it in writing", x: 1165, y: 1180, rotate: -3 },
-    noteBelow: true,
+    slot: { x: 708, y: 1314, w: 275 },
+    // Her art (Sanjar's frame and tape, straightened, with her photo) has no
+    // spot in the design, so its frame is measured from 0,0 at Sanjar's scale;
+    // that keeps her note the same size as everyone else's, on phones too.
+    card: { x: 0, y: 0, w: 335, h: 494 },
+    // Rohan's stroke, placed on her card the way it sits on his.
+    arrow: { x: 4, y: -14, w: 66, h: 97 },
+    arrowArt: "rohan",
+    note: { text: "has it in writing", x: -19, y: -20, rotate: -6 },
+  },
+  {
+    name: "Sanjar Ghazanfar",
+    role: "Coordinator",
+    slug: "sanjar",
+    slot: { x: 1151, y: 1305, w: 334 },
+    card: { x: 1289, y: 395, w: 334, h: 461 },
+    arrow: { x: 1534, y: 356, w: 68, h: 118 },
+    note: { text: "gets it done", x: 1424, y: 344, rotate: 2 },
   },
 ];
 
@@ -108,18 +106,17 @@ export function CoreTeam() {
       <h2 id="core-team-heading" className="utc-core-team-heading">
         The Core Team
       </h2>
-      <ul className="utc-core-team-cards">
-        {CORE_TEAM.map(({ name, role, slug, card, slot = card, turn = 0, arrow, note, noteSize = 38, noteBelow }) => (
+      <ul className="utc-core-team-cards" style={{ "--board-aspect": `${BOARD.w} / ${BOARD.h}` } as CSSProperties}>
+        {CORE_TEAM.map(({ name, role, slug, slot, turn = 0, card, arrow, arrowArt = slug, note }) => (
           <li
             key={slug}
-            className={`utc-core-team-member${noteBelow ? " utc-core-team-member--note-below" : ""}`}
+            className="utc-core-team-member"
             style={
               {
                 "--card-left": pct(slot.x - BOARD.x, BOARD.w),
                 "--card-top": pct(slot.y - BOARD.y, BOARD.h),
                 "--card-width": pct(slot.w, BOARD.w),
                 "--card-turn": `${turn}deg`,
-                "--note-size": noteSize,
               } as CSSProperties
             }
           >
@@ -137,7 +134,7 @@ export function CoreTeam() {
                 aria-hidden="true"
               >
                 <image
-                  href={`/images/teams/core/arrows/${slug}-${CARD_ART_VERSION}.png`}
+                  href={`/images/teams/core/arrows/${arrowArt}-${CARD_ART_VERSION}.png`}
                   x={arrow.x}
                   y={arrow.y}
                   width={arrow.w}

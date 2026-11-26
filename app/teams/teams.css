@@ -116,8 +116,8 @@
    keeps the design's proportions. */
 .utc-core-team-cards {
   position: relative;
-  /* Matches BOARD.w / BOARD.h in CoreTeam.tsx. */
-  aspect-ratio: 1610 / 950;
+  /* BOARD.w / BOARD.h from CoreTeam.tsx. */
+  aspect-ratio: var(--board-aspect);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -166,8 +166,7 @@
 .utc-core-team-note text {
   fill: #ffffff;
   font-family: var(--font-hand), cursive;
-  /* In the card art's units; --note-size is set per member. */
-  font-size: calc(var(--note-size, 38) * 1px);
+  font-size: 38px;
 }
 
 @media (max-width: 700px) {
@@ -223,15 +222,5 @@
 
   .utc-core-team-note text {
     font-size: 32px;
-  }
-
-  /* Room for a note that hangs below its card. */
-  .utc-core-team-member--note-below {
-    margin-bottom: 8rem;
-  }
-
-  /* That card's art is narrower, so fewer units give the same size on screen. */
-  .utc-core-team-member--note-below .utc-core-team-note text {
-    font-size: 26px;
   }
 }
