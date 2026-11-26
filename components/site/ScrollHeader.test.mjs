@@ -22,7 +22,14 @@ function harness(initialY = 0) {
     addEventListener: (name, callback) => map.set(name, callback),
     removeEventListener: (name) => map.delete(name),
   });
-  const document = { documentElement: { scrollHeight: 3000 }, activeElement: null };
+  // regionBottom: page y where a data-header-region section ends (null = no region).
+  let regionBottom = null;
+  const document = {
+    documentElement: { scrollHeight: 3000 }, activeElement: null,
+    querySelector: (selector) => selector === "[data-header-region]" && regionBottom !== null
+      ? { getBoundingClientRect: () => ({ bottom: regionBottom - window.scrollY }) }
+      : null,
+  };
   const header = {
     ...listeners(headerEvents),
     offsetHeight: 80,
@@ -54,6 +61,7 @@ function harness(initialY = 0) {
   return {
     tree, header, document, frames, windowEvents, headerEvents, cleanup,
     hidden: () => attributes.has("data-scroll-hidden"),
+    setRegion(bottom) { regionBottom = bottom; },
     scroll(y) { window.scrollY = y; windowEvents.get("scroll")(); },
     focus(keyboard = true) {
       document.activeElement = header;
@@ -83,6 +91,34 @@ test("the navbar stays visible at the top, hides scrolling down and returns scro
   assert.equal(h.hidden(), true);
   h.scroll(124); h.flush();
   assert.equal(h.hidden(), false);
+  h.cleanup();
+});
+
+test("a data-header-region limits the navbar to that section, even scrolling up", () => {
+  const h = harness();
+  h.setRegion(1000);
+  h.flush();
+  h.scroll(400); h.flush();
+  assert.equal(h.hidden(), true);
+  h.scroll(300); h.flush();
+  assert.equal(h.hidden(), false, "Inside the region the navbar returns scrolling up");
+  h.scroll(1200); h.flush();
+  assert.equal(h.hidden(), true);
+  h.scroll(1000); h.flush();
+  assert.equal(h.hidden(), true, "Past the region scrolling up keeps it hidden");
+  h.resize(700); h.flush();
+  assert.equal(h.hidden(), true, "Resizing past the region does not bring it back");
+  h.scroll(850); h.flush();
+  h.scroll(800); h.flush();
+  assert.equal(h.hidden(), false, "Back inside the region it shows again");
+  h.cleanup();
+});
+
+test("loading a page already past its header region keeps the navbar hidden", () => {
+  const h = harness(1500);
+  h.setRegion(1000);
+  h.flush();
+  assert.equal(h.hidden(), true);
   h.cleanup();
 });
 

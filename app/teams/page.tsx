@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 export default function TeamsPage() {
   return (
     <main className="utc-teams">
-      <section className="utc-teams-hero" aria-labelledby="teams-heading">
+      {/* The navbar only shows over the hero; it stays hidden for the sections below. */}
+      <section className="utc-teams-hero" aria-labelledby="teams-heading" data-header-region>
         <div className="utc-teams-backdrop" aria-hidden="true" />
         <h1 id="teams-heading" className="sr-only">Meet the team — 2026–27</h1>
         <TeamsHeading />

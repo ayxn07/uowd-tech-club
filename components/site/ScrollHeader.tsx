@@ -46,6 +46,15 @@ export function ScrollHeader({ children }: { children: ReactNode }) {
         reveal();
         return;
       }
+      // A page can limit the navbar to one section (e.g. the Teams hero) by
+      // marking it data-header-region: past its bottom the navbar stays away,
+      // even when scrolling up.
+      const region = document.querySelector<HTMLElement>("[data-header-region]");
+      if (region && region.getBoundingClientRect().bottom <= header!.offsetHeight) {
+        header!.toggleAttribute("data-scroll-hidden", true);
+        travel = 0;
+        return;
+      }
       // Pin spacers, font loading and viewport changes alter the document's
       // scroll range. Rebase rather than interpreting these as user intent.
       if (layoutChanged) {
@@ -66,18 +75,27 @@ export function ScrollHeader({ children }: { children: ReactNode }) {
       if (!frame) frame = requestAnimationFrame(update);
     }
 
+    // Rebase and show, then re-check next frame so a page that limits the
+    // navbar to a region keeps it hidden when we're already past that region.
+    function revealAndRecheck() {
+      reveal();
+      schedule();
+    }
+
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", reveal);
+    window.addEventListener("resize", revealAndRecheck);
     window.addEventListener(NAVIGATION_REPLAY_EVENT, reveal);
-    window.addEventListener(STARTUP_INTRO_FINISHED_EVENT, reveal);
+    window.addEventListener(STARTUP_INTRO_FINISHED_EVENT, revealAndRecheck);
     header.addEventListener("focusin", reveal);
+    // Covers loading or restoring the page already scrolled past such a region.
+    schedule();
 
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", reveal);
+      window.removeEventListener("resize", revealAndRecheck);
       window.removeEventListener(NAVIGATION_REPLAY_EVENT, reveal);
-      window.removeEventListener(STARTUP_INTRO_FINISHED_EVENT, reveal);
+      window.removeEventListener(STARTUP_INTRO_FINISHED_EVENT, revealAndRecheck);
       header.removeEventListener("focusin", reveal);
       header.removeAttribute("data-scroll-hidden");
     };
