@@ -172,7 +172,7 @@
 .utc-core-team-note text {
   fill: #ffffff;
   font-family: var(--font-hand), cursive;
-  font-size: 38px;
+  font-size: var(--note-size, 38px);
 }
 
 @media (max-width: 700px) {

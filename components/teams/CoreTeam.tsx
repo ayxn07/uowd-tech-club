@@ -37,6 +37,8 @@ type Member = {
   /** Slug of the card whose arrow stroke to reuse (defaults to this card's own). */
   arrowArt?: string;
   note: Note;
+  /** Board note font size in the card art's units (default 38). Phones use one size for all. */
+  noteSize?: number;
   /**
    * Arrow and note on phones, when they differ from the board: there the
    * cards stack full width, so a note hanging off the outer side would run
@@ -59,7 +61,10 @@ const CORE_TEAM: Member[] = [
     card: { x: 72, y: 319, w: 427, h: 564 },
     // Outer (left) side: the note ends just left of the arrow's tail.
     arrow: { x: 80, y: 309, w: 69, h: 101 },
-    note: { text: "runs the show", x: -126, y: 303, rotate: -6 },
+    // Same on-screen size as Aaron's note (his art is drawn at 403/335 = 1.2x):
+    // 38 * 1.2 = 46. It grows leftward so it still ends just before the arrow.
+    note: { text: "runs the show", x: -174, y: 303, rotate: -6 },
+    noteSize: 46,
     phone: { arrow: { x: 80, y: 309, w: 69, h: 101 }, note: { x: 48, y: 303, rotate: -6 } },
   },
   {
@@ -141,7 +146,7 @@ export function CoreTeam() {
         The Core Team
       </h2>
       <ul className="utc-core-team-cards" style={{ "--board-aspect": `${BOARD.w} / ${BOARD.h}` } as CSSProperties}>
-        {CORE_TEAM.map(({ name, role, slug, slot, noteFrame = slot, turn = 0, card, arrow, arrowArt = slug, note, phone }) => (
+        {CORE_TEAM.map(({ name, role, slug, slot, noteFrame = slot, turn = 0, card, arrow, arrowArt = slug, note, noteSize = 38, phone }) => (
           <li
             key={slug}
             className="utc-core-team-member"
@@ -154,6 +159,7 @@ export function CoreTeam() {
                 "--note-left": pct(noteFrame.x - slot.x, slot.w),
                 "--note-top": pct(noteFrame.y - slot.y, (slot.w * card.h) / card.w),
                 "--note-scale": pct(noteFrame.w, slot.w),
+                "--note-size": `${noteSize}px`,
                 "--card-turn": `${turn}deg`,
               } as CSSProperties
             }
