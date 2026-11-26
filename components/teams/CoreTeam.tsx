@@ -16,6 +16,7 @@ const kalam = Kalam({
 const BOARD = { x: 40, y: 250, w: 1610, h: 1620 };
 
 type Box = { x: number; y: number; w: number; h: number };
+type Note = { text: string; x: number; y: number; rotate: number };
 
 type Member = {
   name: string;
@@ -30,7 +31,13 @@ type Member = {
   arrow: Box;
   /** Slug of the card whose arrow stroke to reuse (defaults to this card's own). */
   arrowArt?: string;
-  note: { text: string; x: number; y: number; rotate: number };
+  note: Note;
+  /**
+   * Arrow and note on phones, when they differ from the board: there the
+   * cards stack full width, so a note hanging off the outer side would run
+   * off screen.
+   */
+  phone?: { arrow: Box; note: Omit<Note, "text"> };
 };
 
 // Card art (tape, rounded corners, photos) is cut straight from the design;
@@ -43,8 +50,10 @@ const CORE_TEAM: Member[] = [
     slug: "rohan",
     slot: { x: 267, y: 319, w: 427 },
     card: { x: 72, y: 319, w: 427, h: 564 },
+    // Outer (left) side: the note ends just left of the arrow's tail.
     arrow: { x: 80, y: 309, w: 69, h: 101 },
-    note: { text: "runs the show", x: 48, y: 303, rotate: -6 },
+    note: { text: "runs the show", x: -126, y: 303, rotate: -6 },
+    phone: { arrow: { x: 80, y: 309, w: 69, h: 101 }, note: { x: 48, y: 303, rotate: -6 } },
   },
   {
     name: "Aaron Abraham",
@@ -54,8 +63,11 @@ const CORE_TEAM: Member[] = [
     // His art leans -3.4deg; this slot leans +2.8deg.
     turn: 6.2,
     card: { x: 942, y: 394, w: 335, h: 457 },
-    arrow: { x: 991, y: 351, w: 45, h: 110 },
-    note: { text: "keeps it moving", x: 1046, y: 356, rotate: -7 },
+    // Outer (right) side: the arrow drops into the photo's top-right corner
+    // and the note runs on from its tail.
+    arrow: { x: 1199, y: 351, w: 45, h: 110 },
+    note: { text: "keeps it moving", x: 1254, y: 356, rotate: -7 },
+    phone: { arrow: { x: 991, y: 351, w: 45, h: 110 }, note: { x: 1046, y: 356, rotate: -7 } },
   },
   {
     name: "Raheel Ahmed",
@@ -100,6 +112,19 @@ const CARD_ART_VERSION = "v4";
 
 const pct = (value: number, of: number) => `${(value / of) * 100}%`;
 
+function NoteMarks({ arrowSrc, arrow, note, text, className }: {
+  arrowSrc: string; arrow: Box; note: Omit<Note, "text">; text: string; className?: string;
+}) {
+  return (
+    <g className={className}>
+      <image href={arrowSrc} x={arrow.x} y={arrow.y} width={arrow.w} height={arrow.h} />
+      <text x={note.x} y={note.y} transform={`rotate(${note.rotate} ${note.x} ${note.y})`}>
+        {text}
+      </text>
+    </g>
+  );
+}
+
 export function CoreTeam() {
   return (
     <div className={`utc-core-team ${kalam.variable}`}>
@@ -107,7 +132,7 @@ export function CoreTeam() {
         The Core Team
       </h2>
       <ul className="utc-core-team-cards" style={{ "--board-aspect": `${BOARD.w} / ${BOARD.h}` } as CSSProperties}>
-        {CORE_TEAM.map(({ name, role, slug, slot, turn = 0, card, arrow, arrowArt = slug, note }) => (
+        {CORE_TEAM.map(({ name, role, slug, slot, turn = 0, card, arrow, arrowArt = slug, note, phone }) => (
           <li
             key={slug}
             className="utc-core-team-member"
@@ -133,16 +158,22 @@ export function CoreTeam() {
                 viewBox={`${card.x} ${card.y} ${card.w} ${card.h}`}
                 aria-hidden="true"
               >
-                <image
-                  href={`/images/teams/core/arrows/${arrowArt}-${CARD_ART_VERSION}.png`}
-                  x={arrow.x}
-                  y={arrow.y}
-                  width={arrow.w}
-                  height={arrow.h}
+                <NoteMarks
+                  arrowSrc={`/images/teams/core/arrows/${arrowArt}-${CARD_ART_VERSION}.png`}
+                  arrow={arrow}
+                  note={note}
+                  text={note.text}
+                  className={phone ? "utc-core-team-note-board" : undefined}
                 />
-                <text x={note.x} y={note.y} transform={`rotate(${note.rotate} ${note.x} ${note.y})`}>
-                  {note.text}
-                </text>
+                {phone && (
+                  <NoteMarks
+                    arrowSrc={`/images/teams/core/arrows/${arrowArt}-${CARD_ART_VERSION}.png`}
+                    arrow={phone.arrow}
+                    note={phone.note}
+                    text={note.text}
+                    className="utc-core-team-note-phone"
+                  />
+                )}
               </svg>
             </div>
           </li>

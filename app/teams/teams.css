@@ -163,6 +163,11 @@
   pointer-events: none;
 }
 
+/* Cards with a separate phone placement render both; one shows at a time. */
+.utc-core-team-note-phone {
+  display: none;
+}
+
 .utc-core-team-note text {
   fill: #ffffff;
   font-family: var(--font-hand), cursive;
@@ -222,5 +227,13 @@
 
   .utc-core-team-note text {
     font-size: 32px;
+  }
+
+  .utc-core-team-note-board {
+    display: none;
+  }
+
+  .utc-core-team-note-phone {
+    display: inline;
   }
 }
