@@ -13,7 +13,7 @@ const kalam = Kalam({
 // puts them and scale together. The board's aspect ratio comes from here too.
 // Two rows: the President and Vice President, then (about a screen further
 // down) the Deputy President, Secretary and Coordinator.
-const BOARD = { x: 40, y: 250, w: 1610, h: 1550 };
+const BOARD = { x: 40, y: 250, w: 1610, h: 1620 };
 
 type Box = { x: number; y: number; w: number; h: number };
 
@@ -61,7 +61,7 @@ const CORE_TEAM: Member[] = [
     name: "Raheel Ahmed",
     role: "Deputy President",
     slug: "raheel",
-    slot: { x: 205, y: 1322, w: 335 },
+    slot: { x: 111, y: 1253, w: 436 },
     // His art leans +2.8deg; this slot leans -3.4deg.
     turn: -6.2,
     card: { x: 510, y: 326, w: 403, h: 550 },
@@ -72,7 +72,7 @@ const CORE_TEAM: Member[] = [
     name: "Sumaiya Irfan",
     role: "Secretary",
     slug: "sumaiya",
-    slot: { x: 708, y: 1314, w: 275 },
+    slot: { x: 667, y: 1254, w: 358 },
     // Her art (Sanjar's frame and tape, straightened, with her photo) has no
     // spot in the design, so its frame is measured from 0,0 at Sanjar's scale;
     // that keeps her note the same size as everyone else's, on phones too.
@@ -86,7 +86,7 @@ const CORE_TEAM: Member[] = [
     name: "Sanjar Ghazanfar",
     role: "Coordinator",
     slug: "sanjar",
-    slot: { x: 1151, y: 1305, w: 334 },
+    slot: { x: 1145, y: 1236, w: 434 },
     card: { x: 1289, y: 395, w: 334, h: 461 },
     arrow: { x: 1534, y: 356, w: 68, h: 118 },
     note: { text: "gets it done", x: 1424, y: 344, rotate: 2 },
