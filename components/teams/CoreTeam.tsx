@@ -66,7 +66,7 @@ const CORE_TEAM: Member[] = [
     // Outer (left) side. The arrow mirrors Aaron's (his stroke, flipped, same
     // size): it starts under the "w" of "show" and drops into the photo's
     // top-left corner.
-    arrow: { x: 82, y: 288, w: 54, h: 132, art: "aaron", flip: true },
+    arrow: { x: 94, y: 288, w: 54, h: 132, art: "aaron", flip: true },
     // Same on-screen size as Aaron's note (his art is drawn at 403/335 = 1.2x):
     // 38 * 1.2 = 46.
     note: { text: "runs the show", x: -174, y: 303, rotate: -6 },
