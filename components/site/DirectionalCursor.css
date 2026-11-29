@@ -39,10 +39,42 @@
   /* Scale is applied after the JS rotation, so stretch runs along the
      direction of travel while dragging. */
   transform: scale(calc(var(--cursor-scale) / var(--cursor-stretch)), calc(var(--cursor-scale) * var(--cursor-stretch)));
-  transition: transform 220ms var(--cursor-ease);
+  opacity: var(--arrow-opacity, 1);
+  transition:
+    transform 220ms var(--cursor-ease),
+    opacity 140ms ease;
   /* The white outline separates cobalt-on-cobalt; the ink edge separates
      white-on-white and keeps the arrow readable across detailed photos. */
   filter: drop-shadow(0 0 1px var(--utc-ink)) drop-shadow(0 2px 2px rgb(16 20 24 / 0.3));
+}
+
+/* The hand's fingertip (11, 2 in its 28×32 viewBox, drawn at 34×39) sits on the hotspot. */
+.directional-cursor__hand {
+  --hand-scale: 0.4;
+  position: absolute;
+  left: -13.4px;
+  top: -2.4px;
+  display: block;
+  width: 34px;
+  height: 39px;
+  opacity: 0;
+  transform-origin: 13.4px 2.4px;
+  transform: translateY(var(--hand-dip, 0px)) scale(var(--hand-scale));
+  transition:
+    transform 240ms var(--cursor-ease),
+    opacity 140ms ease;
+}
+
+.directional-cursor__hand svg {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 0 1px var(--utc-ink)) drop-shadow(0 2px 2px rgb(16 20 24 / 0.3));
+}
+
+.directional-cursor__knuckles {
+  stroke: var(--cursor-outline);
+  opacity: 0.8;
+  transition: stroke 140ms ease;
 }
 
 .directional-cursor__fill {
@@ -87,11 +119,16 @@
   opacity: 0;
 }
 
-/* Hover: a clickable element. The arrow lifts and a solid ring locks on. */
-.directional-cursor[data-hover] {
-  --cursor-scale: 1.12;
-  --ring-scale: 1;
-  --ring-opacity: 1;
+/* Hover: a clickable element. The arrow shrinks into its tip as the
+   pointing hand grows out of the same point. */
+.directional-cursor[data-hover]:not([data-dragging]) {
+  --cursor-scale: 0.4;
+  --arrow-opacity: 0;
+}
+
+.directional-cursor[data-hover]:not([data-dragging]) .directional-cursor__hand {
+  --hand-scale: 1;
+  opacity: 1;
 }
 
 /* Grab: something draggable. The ring turns dashed. */
@@ -110,6 +147,18 @@
   --ring-scale: 0.72;
   --ring-opacity: 1;
   --ring-fill: rgb(16 114 235 / 0.22);
+}
+
+/* Hand click: the finger taps down and the hand inverts like the arrow. No
+   ring, only the ripple from the fingertip. */
+.directional-cursor[data-hover][data-pressed]:not([data-dragging]) {
+  --ring-opacity: 0;
+}
+
+.directional-cursor[data-hover][data-pressed]:not([data-dragging]) .directional-cursor__hand {
+  --hand-scale: 0.86;
+  --hand-dip: 1.5px;
+  transition-duration: 110ms, 140ms;
 }
 
 /* Click ripple, replayed on every press by alternating keyframe names. */
@@ -163,6 +212,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .directional-cursor__arrow,
+  .directional-cursor__hand,
   .directional-cursor__ring {
     transition-duration: 0ms;
   }

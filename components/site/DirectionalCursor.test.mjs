@@ -271,6 +271,8 @@ test("brand arrow has opaque cobalt, a white outline and an ink contrast edge wi
   assert.match(css, /--cursor-outline: #ffffff/);
   assert.match(css, /drop-shadow\(0 0 1px var\(--utc-ink\)\)/);
   assert.match(css, /transform-origin: 18px 4px/);
+  assert.match(source, /className="directional-cursor__hand"/);
+  assert.match(css, /\[data-hover\]\[data-pressed\]:not\(\[data-dragging\]\) \.directional-cursor__hand/);
   for (const state of ["data-hover", "data-grab", "data-pressed", "data-dragging"]) {
     assert.match(css, new RegExp(`\[${state}\]`));
   }

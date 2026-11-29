@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 const TEXT_TARGET =
   'textarea, input:not([type]), input[type="text"], input[type="email"], input[type="search"], input[type="tel"], input[type="url"], input[type="number"], input[type="password"], [contenteditable]:not([contenteditable="false"]), [role="textbox"]';
 
-// Things that can be clicked: the arrow grows and a solid ring appears.
+// Things that can be clicked: the arrow morphs into a pointing hand.
 const INTERACTIVE_TARGET =
   'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), summary, label[for], [role="button"], [role="link"], [role="tab"], [role="menuitem"]';
 
@@ -19,7 +19,7 @@ const DRAG_THRESHOLD = 4;
 // Adapted from elevanta-ai's DirectionalCursor: same arrow, pivot and rotation.
 //
 // States (attributes on .directional-cursor, styled in DirectionalCursor.css):
-//   data-hover     over a link, button or other clickable element
+//   data-hover     over a link, button or other clickable element (hand)
 //   data-grab      over something draggable
 //   data-pressed   a mouse button is held down
 //   data-dragging  the held pointer has moved past DRAG_THRESHOLD
@@ -199,6 +199,25 @@ export function DirectionalCursor() {
             className="directional-cursor__outline"
             d="M43.7146 40.6933L28.5431 6.34306C27.3556 3.65428 23.5772 3.69516 22.3668 6.32755L6.57226 40.6778C5.3134 43.4156 7.97238 46.298 10.803 45.2549L24.7662 40.109C25.0221 40.0147 25.2999 40.0156 25.5494 40.1082L39.4193 45.254C42.2261 46.2953 44.9254 43.4347 43.7146 40.6933Z"
             strokeWidth="2.25825"
+          />
+        </svg>
+      </span>
+      {/* Pointing hand for clickable elements. It stays upright, with its
+          fingertip on the hotspot, while the arrow underneath keeps turning. */}
+      <span className="directional-cursor__hand">
+        <svg width="34" height="39" viewBox="0 0 28 32" fill="none">
+          <path
+            className="directional-cursor__fill directional-cursor__outline"
+            d="M9 18V4a2 2 0 0 1 4 0v8a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v7c0 5-3 8.5-8 8.5h-2.5c-3 0-4.7-1.5-6.3-3.7l-4.4-6a2 2 0 0 1 3.1-2.5Z"
+            strokeWidth="2"
+            strokeLinejoin="round"
+            paintOrder="stroke"
+          />
+          <path
+            className="directional-cursor__knuckles"
+            d="M13 13v3.5M17 14v3M21 15v2.5"
+            strokeWidth="1"
+            strokeLinecap="round"
           />
         </svg>
       </span>
