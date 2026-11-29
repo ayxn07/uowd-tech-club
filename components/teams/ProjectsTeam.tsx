@@ -10,7 +10,7 @@ const BOARD = { x: 40, y: 300, w: 1610, h: 1570 };
 
 // Bump when this board's art changes (see CARD_ART_VERSION in TeamBoard.tsx);
 // Navnisha's card holds a placeholder until that photo arrives.
-const CARD_VERSION = "v3";
+const CARD_VERSION = "v4";
 
 const HEAD: Member = {
   name: "Ayaan Khan",
