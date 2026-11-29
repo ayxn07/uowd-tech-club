@@ -81,15 +81,17 @@ function harness(initialY = 0) {
   };
 }
 
-test("the navbar stays visible at the top, hides scrolling down and returns scrolling up", () => {
+test("the navbar stays visible at the top, hides on the slightest scroll down and returns scrolling up", () => {
   const h = harness();
   assert.equal(h.tree.type, "header");
   assert.equal(h.hidden(), false);
-  h.scroll(60); h.flush();
-  assert.equal(h.hidden(), false);
+  h.scroll(1); h.flush();
+  assert.equal(h.hidden(), true, "Even 1px down hides it");
   h.scroll(140); h.flush();
   assert.equal(h.hidden(), true);
   h.scroll(124); h.flush();
+  assert.equal(h.hidden(), false);
+  h.scroll(0); h.flush();
   assert.equal(h.hidden(), false);
   h.cleanup();
 });
@@ -122,20 +124,19 @@ test("loading a page already past its header region keeps the navbar hidden", ()
   h.cleanup();
 });
 
-test("small movements accumulate but direction changes do not flicker the navbar", () => {
+test("any scroll down hides at once, while small upward jitters do not flicker the navbar back", () => {
   const h = harness(200);
-  h.scroll(205); h.flush();
-  h.scroll(210); h.flush();
+  h.scroll(201); h.flush();
+  assert.equal(h.hidden(), true);
+  h.scroll(198); h.flush();
+  assert.equal(h.hidden(), true);
+  h.scroll(202); h.flush();
+  h.scroll(196); h.flush();
+  assert.equal(h.hidden(), true);
+  h.scroll(189); h.flush();
   assert.equal(h.hidden(), false);
-  h.scroll(224); h.flush();
+  h.scroll(190); h.flush();
   assert.equal(h.hidden(), true);
-  h.scroll(221); h.flush();
-  assert.equal(h.hidden(), true);
-  h.scroll(226); h.flush();
-  h.scroll(222); h.flush();
-  assert.equal(h.hidden(), true);
-  h.scroll(214); h.flush();
-  assert.equal(h.hidden(), false);
   h.cleanup();
 });
 

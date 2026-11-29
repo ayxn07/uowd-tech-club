@@ -5,7 +5,9 @@ import { NAVIGATION_REPLAY_EVENT, STARTUP_INTRO_FINISHED_EVENT } from "./motionE
 import "./HeaderOutline.css";
 import "./ScrollHeader.css";
 
-const HIDE_TRAVEL = 24;
+// Any scroll down hides the navbar straight away; scrolling up needs a small
+// nudge before it returns, so trackpad jitter doesn't flicker it.
+const HIDE_TRAVEL = 1;
 const SHOW_TRAVEL = 12;
 
 export function ScrollHeader({ children }: { children: ReactNode }) {
@@ -42,7 +44,8 @@ export function ScrollHeader({ children }: { children: ReactNode }) {
 
       // Clicking a navbar link must not pin it open for the entire next page.
       // Only keyboard-visible focus keeps navigation on screen while scrolling.
-      if (y <= header!.offsetHeight || header!.querySelector(":focus-visible") || window.location.pathname !== pathname) {
+      // Only the very top of the page keeps the navbar out.
+      if (y <= 0 || header!.querySelector(":focus-visible") || window.location.pathname !== pathname) {
         reveal();
         return;
       }
