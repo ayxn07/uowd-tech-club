@@ -26,6 +26,12 @@ export const AI_EXECUTIVES: Executive[] = [
   "Rose Maria Henry",
 ].map((name) => ({ name, role: "AI Executive" }));
 
+// Placeholders until the cyber executives' names arrive; replace each in place.
+export const CYBER_EXECUTIVES: Executive[] = [
+  "One", "Two", "Three", "Four", "Five", "Six", "Seven",
+  "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen",
+].map((number) => ({ name: `Member ${number}`, role: "Cyber Executive" }));
+
 /**
  * A plain white strip between two team boards, listing that team's
  * executives four to a row.
