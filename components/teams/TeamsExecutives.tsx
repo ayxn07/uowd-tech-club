@@ -42,6 +42,21 @@ export const CYBER_EXECUTIVES: Executive[] = [
   "Burhauddin Raja",
 ].map((name) => ({ name, role: "Cyber Executive" }));
 
+export const EVENTS_EXECUTIVES: Executive[] = [
+  "Vrinda Gajjar",
+  "Jasil Riyas",
+  "Humairah Palekar",
+  "Kashish Salia",
+  "Haroon Bin Saqib",
+  "Kashvi Whabi",
+  "Sama Asharaf",
+  "Sana Saleem",
+  "Liyana Sahar",
+  "Astha Lala",
+  "Ria Choudhary",
+  "Rahil Akbar",
+].map((name) => ({ name, role: "Events Executive" }));
+
 /**
  * A plain white strip between two team boards, listing that team's
  * executives four to a row.

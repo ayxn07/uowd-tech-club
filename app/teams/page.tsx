@@ -5,7 +5,13 @@ import { TeamsHeading } from "@/components/teams/TeamsHeading";
 import { TeamMenu } from "@/components/teams/TeamMenu";
 import { CoreTeam } from "@/components/teams/CoreTeam";
 import { ProgrammingTeam } from "@/components/teams/ProgrammingTeam";
-import { AI_EXECUTIVES, CYBER_EXECUTIVES, PROGRAMMING_EXECUTIVES, TeamsExecutives } from "@/components/teams/TeamsExecutives";
+import {
+  AI_EXECUTIVES,
+  CYBER_EXECUTIVES,
+  EVENTS_EXECUTIVES,
+  PROGRAMMING_EXECUTIVES,
+  TeamsExecutives,
+} from "@/components/teams/TeamsExecutives";
 import { AiTeam } from "@/components/teams/AiTeam";
 import { CyberTeam } from "@/components/teams/CyberTeam";
 import { EventsTeam } from "@/components/teams/EventsTeam";
@@ -62,11 +68,17 @@ export default function TeamsPage() {
         <CyberTeam />
       </div>
       <TeamsExecutives id="cyber-executives-heading" executives={CYBER_EXECUTIVES} />
-      <div className="utc-teams-grid-section utc-teams-grid-section-after-light">
+      <div className="utc-teams-grid-section utc-teams-grid-section-after-light utc-teams-grid-section-before-light">
         <div className="utc-teams-grid-layer" aria-hidden="true">
           <InteractiveGrid />
         </div>
         <EventsTeam />
+      </div>
+      <TeamsExecutives id="events-executives-heading" executives={EVENTS_EXECUTIVES} />
+      <div className="utc-teams-grid-section utc-teams-grid-section-after-light">
+        <div className="utc-teams-grid-layer" aria-hidden="true">
+          <InteractiveGrid />
+        </div>
         <MediaTeam />
         <ProjectsTeam />
         <ResearchOutreachTeam />
