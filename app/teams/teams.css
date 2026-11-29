@@ -201,8 +201,32 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+/* Grouped strips: one column per lead, each a single-column list. */
+.utc-teams-executives-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  align-items: start;
+}
+
+.utc-teams-executives-group-title {
+  margin: 0.5rem 0 0;
+  padding: 0.6rem 0.5rem;
+  border-bottom: 2px solid var(--utc-cobalt);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--utc-cobalt);
+}
+
+.utc-teams-executives-list[data-columns="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 @media (max-width: 1000px) {
-  .utc-teams-executives-list:not([data-columns="3"]) {
+  .utc-teams-executives-list[data-columns="4"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -346,8 +370,13 @@
     padding: 1.5rem 16px;
   }
 
-  .utc-teams-executives-list[data-columns="3"] {
+  .utc-teams-executives-list[data-columns="3"],
+  .utc-teams-executives-groups {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .utc-teams-executives-group + .utc-teams-executives-group {
+    margin-top: 1.25rem;
   }
 
   /* Phones: one card per row, each with its note above it. */

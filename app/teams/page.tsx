@@ -12,6 +12,7 @@ import {
   MEDIA_EXECUTIVES,
   OUTREACH_EXECUTIVES,
   PROGRAMMING_EXECUTIVES,
+  PROJECT_EXECUTIVE_GROUPS,
   TeamsExecutives,
 } from "@/components/teams/TeamsExecutives";
 import { AiTeam } from "@/components/teams/AiTeam";
@@ -89,6 +90,12 @@ export default function TeamsPage() {
           <InteractiveGrid />
         </div>
         <ProjectsTeam />
+      </div>
+      <TeamsExecutives id="project-executives-heading" groups={PROJECT_EXECUTIVE_GROUPS} />
+      <div className="utc-teams-grid-section utc-teams-grid-section-after-light utc-teams-grid-section-before-light utc-teams-grid-section-trio-below-strip utc-teams-grid-section-trio-above-strip">
+        <div className="utc-teams-grid-layer" aria-hidden="true">
+          <InteractiveGrid />
+        </div>
         <ResearchOutreachTeam />
       </div>
       <TeamsExecutives id="outreach-executives-heading" executives={OUTREACH_EXECUTIVES} columns={3} />

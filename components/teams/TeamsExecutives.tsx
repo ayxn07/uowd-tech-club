@@ -79,15 +79,46 @@ export const OUTREACH_EXECUTIVES: Executive[] = [
   "Nikhil",
 ].map((name) => ({ name, role: "Outreach Executive" }));
 
+type ExecutiveGroup = { lead: string; executives: Executive[] };
+
+const placeholders = (count: number, role: string): Executive[] =>
+  ["One", "Two", "Three", "Four", "Five"].slice(0, count).map((number) => ({ name: `Member ${number}`, role }));
+
+// One column per Project Lead, under their cards (left to right), each
+// numbered on its own. Placeholders until the names arrive.
+export const PROJECT_EXECUTIVE_GROUPS: ExecutiveGroup[] = [
+  { lead: "Lloyd Lewis", executives: placeholders(4, "Project Executive") },
+  { lead: "Navnisha Konath", executives: placeholders(5, "Project Executive") },
+  { lead: "Maximuz Dias", executives: placeholders(4, "Project Executive") },
+];
+
+function ExecutiveList({ executives, columns }: { executives: Executive[]; columns: 1 | 3 | 4 }) {
+  return (
+    <ol className="utc-teams-executives-list" data-columns={columns}>
+      {executives.map(({ name, role }, index) => (
+        <li key={`${index}-${name}`}>
+          <span className="utc-teams-executives-number">
+            {String(index + 1).padStart(2, "0")} / {role}
+          </span>
+          <span className="utc-teams-executives-name">{name}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 /**
  * A plain white strip between two team boards, listing that team's
- * executives four to a row (or three, as a single row).
+ * executives four to a row (or three, as a single row), or in one column
+ * per group, each under its lead.
  */
-export function TeamsExecutives({ id, executives, columns = 4 }: {
+export function TeamsExecutives({ id, executives = [], columns = 4, groups }: {
   /** Id of the strip's heading, which labels it. */
   id: string;
-  executives: Executive[];
+  executives?: Executive[];
   columns?: 3 | 4;
+  /** Shown instead of `executives`: one column per group. */
+  groups?: ExecutiveGroup[];
 }) {
   return (
     <section className="section-light utc-teams-executives" aria-labelledby={id}>
@@ -95,16 +126,18 @@ export function TeamsExecutives({ id, executives, columns = 4 }: {
         <h2 id={id} className="utc-teams-executives-heading">
           The executives.
         </h2>
-        <ol className="utc-teams-executives-list" data-columns={columns}>
-          {executives.map(({ name, role }, index) => (
-            <li key={`${index}-${name}`}>
-              <span className="utc-teams-executives-number">
-                {String(index + 1).padStart(2, "0")} / {role}
-              </span>
-              <span className="utc-teams-executives-name">{name}</span>
-            </li>
-          ))}
-        </ol>
+        {groups ? (
+          <div className="utc-teams-executives-groups">
+            {groups.map(({ lead, executives }) => (
+              <section key={lead} className="utc-teams-executives-group" aria-label={`With ${lead}`}>
+                <h3 className="utc-teams-executives-group-title">Project Lead / {lead}</h3>
+                <ExecutiveList executives={executives} columns={1} />
+              </section>
+            ))}
+          </div>
+        ) : (
+          <ExecutiveList executives={executives} columns={columns} />
+        )}
       </div>
     </section>
   );
