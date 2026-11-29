@@ -4,6 +4,7 @@ import { InteractiveGrid } from "@/components/InteractiveGrid";
 import { TeamsHeading } from "@/components/teams/TeamsHeading";
 import { CoreTeam } from "@/components/teams/CoreTeam";
 import { ProgrammingTeam } from "@/components/teams/ProgrammingTeam";
+import { AiTeam } from "@/components/teams/AiTeam";
 import "./teams.css";
 
 export const metadata: Metadata = {
@@ -37,6 +38,7 @@ export default function TeamsPage() {
         </div>
         <CoreTeam />
         <ProgrammingTeam />
+        <AiTeam />
       </div>
     </main>
   );
