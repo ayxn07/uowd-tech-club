@@ -14,8 +14,14 @@
   position: absolute;
   z-index: 5;
   right: clamp(1rem, 2.6vw, 3rem);
-  /* Clear the floor fade and the grid section that overlaps the hero's foot. */
-  bottom: calc(var(--teams-floor-transition, 0px) + clamp(1.25rem, 3vh, 2.5rem));
+  /* Line the >_UTC octagon up with the Enable audio button (AudioToggle.css:
+     fixed --audio-gap above the screen's foot, 3.25rem tall) as the page
+     opens. The hero starts 3.75rem down, under the header, and its height
+     varies with the screen, so measure from its top: 100% is its height. */
+  --audio-gap: 1.5rem;
+  bottom: calc(
+    100% - (100svh - 3.75rem - var(--audio-gap) - 3.25rem / 2 - env(safe-area-inset-bottom, 0px)) - var(--toggle-size) / 2
+  );
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -199,6 +205,13 @@
     opacity: 0;
     visibility: hidden;
     transform: translateY(calc(var(--step) * (var(--team-size) + var(--team-gap)) + (var(--toggle-size) - var(--team-size)) / 2)) scale(0.5);
+  }
+}
+
+/* AudioToggle.css moves the audio button closer to the foot here. */
+@media (max-width: 600px) {
+  .utc-team-menu {
+    --audio-gap: 1rem;
   }
 }
 
