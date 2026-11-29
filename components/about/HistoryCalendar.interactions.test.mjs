@@ -199,7 +199,7 @@ test("single-event dates use category portraits while every shared date keeps th
     }
   }
   assert.equal(portraits.size, 7);
-  assert.equal(sharedDates.size, 3);
+  assert.equal(sharedDates.size, 4);
   for (const src of portraits) {
     const file = readFileSync(new URL(`../../public${src}`, import.meta.url));
     assert.equal(file.toString("ascii", 0, 4), "RIFF");

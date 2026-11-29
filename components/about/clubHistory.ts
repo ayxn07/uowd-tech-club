@@ -62,6 +62,16 @@ export const HISTORY_YEARS: readonly AcademicYear[] = [
     highlights: ["Best Event Award", "Innovation in Student Engagement Award"],
     featuredEventId: "uowd-ctf",
   },
+  {
+    id: "2026-27",
+    label: "2026–27",
+    startYear: 2026,
+    chapter: "Under way",
+    summary: "AI security, industry visits and a hackathon with the School of Computer Science opened the year.",
+    membership: "To be confirmed",
+    highlights: ["SecurityHQ and Dubai AI Festival visits", "Innovation Hackathon"],
+    featuredEventId: "innovation-hackathon",
+  },
 ];
 
 export const HISTORY_EVENTS: readonly HistoryEvent[] = [
@@ -124,4 +134,16 @@ export const HISTORY_EVENTS: readonly HistoryEvent[] = [
   { id: "mcp-build", title: "MCP Build Series", date: "2026-06-09", endDate: "2026-06-10", category: "AI", description: "Exploring MCP and agentic logic, followed by a next-day competition judged by professors.", location: "Online" },
   { id: "uowd-ctf", title: "UOWD Capture the Flag", date: "2026-06-22", category: "Cybersecurity", description: "The first UOWD CTF: a four-hour competition in partnership with DEF-X and HackTheBox.", location: "On campus" },
   { id: "isit224", title: "ISIT224 Pitch Presentations", date: "2026-06-27", category: "Community", description: "Supporting Professor Zeenath and the final student pitches for ISIT224.", location: "On campus" },
+  { id: "floor-wars", title: "Floor Wars", date: "2026-09-17", category: "Community", description: "An orientation week challenge: teams hunted for flags hidden across the university’s floors." },
+  { id: "llms-foundations", title: "LLMs Foundations", date: "2026-10-05", category: "AI", description: "An introduction to large language models and prompt engineering, with challenges in the LLM arena." },
+  { id: "vibe-coding", title: "Vibe Coding", date: "2026-10-08", category: "AI", description: "Building apps from natural language prompts with AI-assisted development, no coding experience needed." },
+  { id: "prompt-injection-offensive", title: "Prompt Injection: Offensive", date: "2026-10-12", category: "Cybersecurity", description: "Exploiting sandboxed AI systems with prompt injection and adversarial techniques." },
+  { id: "securityhq", title: "SecurityHQ Industry Visit", date: "2026-10-12", category: "Industry", description: "Inside SecurityHQ’s Security Operations Centre: offensive security, threat hunting, consultancy and careers." },
+  { id: "prompt-injection-defensive", title: "Prompt Injection: Defensive", date: "2026-10-19", category: "Cybersecurity", description: "Securing AI systems against prompt injection with better system prompts, guardrails and testing." },
+  { id: "dubai-ai-2026", title: "Dubai AI Festival Industry Visit", date: "2026-10-26", category: "Industry", description: "Keynotes, emerging AI technologies and networking with industry leaders." },
+  { id: "git-github-2026", title: "Git & GitHub Workshop", date: "2026-11-09", category: "Programming", description: "Version control for beginners: branching, pull requests and resolving merge conflicts." },
+  { id: "ai-101", title: "AI 101", date: "2026-11-12", category: "AI", description: "Modern AI tools, intelligent agents and workflow automation, beyond ChatGPT." },
+  { id: "ai-data-analytics", title: "AI & Data Analytics", date: "2026-11-16", category: "AI", description: "AI-assisted data analysis in Google Colab and Tableau dashboards, with the Business Analytics Society." },
+  { id: "innovation-hackathon", title: "Innovation Hackathon", date: "2026-11-18", category: "AI", description: "A four-hour AI-powered hackathon with the School of Computer Science, pitched to faculty judges." },
+  { id: "egg-drop-2026", title: "Egg Drop Challenge", date: "2026-11-26", category: "Engineering", description: "Teams designed and built structures to keep a raw egg intact when dropped from a height." },
 ];
