@@ -29,8 +29,8 @@ const HEAD: Member = {
 };
 
 const LEADS = placeTrio([
-  { name: "Lloyd Lewis", role: "Project Lead", slug: "lloyd", note: "builds it" },
-  { name: "Navnisha Konath", role: "Project Lead", slug: "navnisha", note: "makes pixels to purpose" },
+  { name: "Lloyd Lewis", role: "Project Lead", slug: "lloyd", note: "plans it out" },
+  { name: "Navnisha Konath", role: "Project Lead", slug: "navnisha", note: "builds from scratch" },
   { name: "Maximuz Dias", role: "Project Lead", slug: "maximuz", note: "makes it real" },
 ]);
 
