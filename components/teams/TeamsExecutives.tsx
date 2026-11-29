@@ -36,7 +36,7 @@ export const CYBER_EXECUTIVES: Executive[] = [
   "Muhammad Haseeb",
   "Kristine Ryana",
   "Lloyd Lewis",
-  "Himanshi Devkishan Mehtan",
+  "Himanshi Devkishan Mehtani",
   "Fatima Faiq",
   "Zafirah Fathima",
   "Burhauddin Raja",
