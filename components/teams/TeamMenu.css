@@ -1,6 +1,7 @@
-/* The team menu in the corner of the Teams hero: white octagons with cobalt
-   icons on the blue page, light blue on hover. The >_UTC octagon opens and
-   closes a column of team octagons above it, along the right-hand edge. */
+/* The Teams page's team menu, pinned to the screen's bottom-right corner:
+   white octagons with cobalt icons on the blue page, light blue on hover.
+   The >_UTC octagon opens and closes a column of team octagons above it,
+   along the right-hand edge. */
 .utc-team-menu {
   --menu-face: #ffffff;
   --menu-hover: #b3e4fc;
@@ -11,17 +12,14 @@
   --team-gap: clamp(6px, 0.9vh, 10px);
   --toggle-size: calc(var(--team-size) * 1.4);
   --octagon: polygon(29.29% 0, 70.71% 0, 100% 29.29%, 100% 70.71%, 70.71% 100%, 29.29% 100%, 0 70.71%, 0 29.29%);
-  position: absolute;
-  z-index: 5;
-  right: clamp(1rem, 2.6vw, 3rem);
-  /* Line the >_UTC octagon up with the Enable audio button (AudioToggle.css:
-     fixed --audio-gap above the screen's foot, 3.25rem tall) as the page
-     opens. The hero starts 3.75rem down, under the header, and its height
-     varies with the screen, so measure from its top: 100% is its height. */
+  /* Fixed like the Enable audio button (AudioToggle.css: --audio-gap above
+     the screen's foot, 3.25rem tall), with the >_UTC octagon centred on the
+     same line. */
   --audio-gap: 1.5rem;
-  bottom: calc(
-    100% - (100svh - 3.75rem - var(--audio-gap) - 3.25rem / 2 - env(safe-area-inset-bottom, 0px)) - var(--toggle-size) / 2
-  );
+  position: fixed;
+  z-index: 90;
+  right: clamp(1rem, 2.6vw, 3rem);
+  bottom: calc(var(--audio-gap) + env(safe-area-inset-bottom, 0px) + (3.25rem - var(--toggle-size)) / 2);
   display: flex;
   flex-direction: column;
   align-items: center;

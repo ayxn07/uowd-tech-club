@@ -36,7 +36,6 @@ export default function TeamsPage() {
           unoptimized
         />
         <div className="utc-teams-bottom-fade" aria-hidden="true" />
-        <TeamMenu />
       </section>
       {/* One grid backdrop behind every team board; each board is its own section. */}
       <div className="utc-teams-grid-section">
@@ -52,6 +51,8 @@ export default function TeamsPage() {
         <ProjectsTeam />
         <ResearchOutreachTeam />
       </div>
+      {/* Pinned to the screen's corner, like the Enable audio button, on every section. */}
+      <TeamMenu />
     </main>
   );
 }
