@@ -115,6 +115,8 @@
   text-align: center;
   text-transform: uppercase;
   letter-spacing: 0.02em;
+  /* Breathing room above the heading when the team menu jumps to it. */
+  scroll-margin-top: 2rem;
 }
 
 /* Pinboard: cards sit at their exact spots from the design, on a board that

@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { InteractiveGrid } from "@/components/InteractiveGrid";
 import { TeamsHeading } from "@/components/teams/TeamsHeading";
+import { TeamMenu } from "@/components/teams/TeamMenu";
 import { CoreTeam } from "@/components/teams/CoreTeam";
 import { ProgrammingTeam } from "@/components/teams/ProgrammingTeam";
 import { AiTeam } from "@/components/teams/AiTeam";
@@ -35,6 +36,7 @@ export default function TeamsPage() {
           unoptimized
         />
         <div className="utc-teams-bottom-fade" aria-hidden="true" />
+        <TeamMenu />
       </section>
       {/* One grid backdrop behind every team board; each board is its own section. */}
       <div className="utc-teams-grid-section">

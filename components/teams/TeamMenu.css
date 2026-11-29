@@ -1,0 +1,213 @@
+/* The team menu in the corner of the Teams hero: white octagons with cobalt
+   icons on the blue page, light blue on hover. The >_UTC octagon opens and
+   closes a column of team octagons above it, along the right-hand edge. */
+.utc-team-menu {
+  --menu-face: #ffffff;
+  --menu-hover: #b3e4fc;
+  --menu-ink: var(--utc-cobalt);
+  --menu-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Sized by height too, so all eight fit above the button on short screens. */
+  --team-size: clamp(40px, min(5.4vh, 4vw), 56px);
+  --team-gap: clamp(6px, 0.9vh, 10px);
+  --toggle-size: calc(var(--team-size) * 1.4);
+  --octagon: polygon(29.29% 0, 70.71% 0, 100% 29.29%, 100% 70.71%, 70.71% 100%, 29.29% 100%, 0 70.71%, 0 29.29%);
+  position: absolute;
+  z-index: 5;
+  right: clamp(1rem, 2.6vw, 3rem);
+  /* Clear the floor fade and the grid section that overlaps the hero's foot. */
+  bottom: calc(var(--teams-floor-transition, 0px) + clamp(1.25rem, 3vh, 2.5rem));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--team-gap);
+  filter: drop-shadow(0 8px 14px rgb(4 18 90 / 0.32)) drop-shadow(0 2px 3px rgb(4 18 90 / 0.22));
+}
+
+.utc-team-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--team-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.utc-team-menu__list li {
+  /* Opening: the team nearest the button rises first. */
+  transition:
+    transform 460ms var(--menu-ease) calc((var(--step) - 1) * 35ms),
+    opacity 260ms ease calc((var(--step) - 1) * 35ms),
+    visibility 0s linear 0s;
+}
+
+/* Closed: every team tucks down into the >_UTC octagon. */
+.utc-team-menu[data-open="false"] .utc-team-menu__list li {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(var(--step) * (var(--team-size) + var(--team-gap)) + (var(--toggle-size) - var(--team-size)) / 2)) scale(0.5);
+  /* Closing: the top team goes first, the nearest last. */
+  transition:
+    transform 380ms var(--menu-ease) calc((8 - var(--step)) * 25ms),
+    opacity 220ms ease calc((8 - var(--step)) * 25ms + 120ms),
+    visibility 0s linear calc((8 - var(--step)) * 25ms + 380ms);
+}
+
+.utc-team-menu__team {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--team-size);
+  aspect-ratio: 1;
+  color: var(--menu-ink);
+  outline: none;
+  text-decoration: none;
+}
+
+/* The octagon is drawn behind, so clipping it doesn't cut off the name tag. */
+.utc-team-menu__team::before,
+.utc-team-menu__toggle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--menu-face);
+  clip-path: var(--octagon);
+  transition:
+    background-color 180ms ease,
+    transform 320ms var(--menu-ease);
+}
+
+.utc-team-menu__team:hover,
+.utc-team-menu__team:focus-visible {
+  --menu-face: var(--menu-hover);
+}
+
+.utc-team-menu__team:hover::before,
+.utc-team-menu__team:focus-visible::before {
+  transform: scale(1.08);
+}
+
+/* clip-path would cut an outline off, so keyboard focus gets a dark octagon
+   just behind and outside the face. */
+.utc-team-menu__team:focus-visible::after,
+.utc-team-menu__toggle:focus-visible::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -4px;
+  background: var(--utc-ink);
+  clip-path: var(--octagon);
+}
+
+.utc-team-menu__icon {
+  position: relative;
+  width: 56%;
+  height: 56%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.utc-team-menu__solid {
+  fill: currentColor;
+  stroke: none;
+}
+
+.utc-team-menu__knockout {
+  fill: var(--menu-face);
+  transition: fill 180ms ease;
+}
+
+/* Name tag, to the left of the hovered team. */
+.utc-team-menu__tag {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 0.75rem);
+  padding: 0.45rem 0.75rem 0.4rem;
+  background: #ffffff;
+  color: var(--menu-ink);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  /* Pixel-stepped corners, like the rest of the brand. */
+  clip-path: polygon(
+    4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+    100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%,
+    4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 4px 4px
+  );
+  opacity: 0;
+  transform: translate(6px, -50%);
+  transition:
+    opacity 160ms ease,
+    transform 220ms var(--menu-ease);
+}
+
+.utc-team-menu__team:hover .utc-team-menu__tag,
+.utc-team-menu__team:focus-visible .utc-team-menu__tag {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+/* The >_UTC octagon: the same shape open or closed. */
+.utc-team-menu__toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--toggle-size);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--menu-ink);
+  cursor: pointer;
+}
+
+.utc-team-menu__toggle:hover,
+.utc-team-menu__toggle:focus-visible {
+  --menu-face: var(--menu-hover);
+}
+
+.utc-team-menu__toggle:active::before {
+  transform: scale(0.94);
+}
+
+.utc-team-menu__toggle:focus-visible {
+  outline: none;
+}
+
+.utc-team-menu__mark {
+  position: relative;
+  width: 64%;
+  height: auto;
+}
+
+/* Before the page knows the screen size, phones show the menu closed. */
+@media (max-width: 700px) {
+  .utc-team-menu {
+    --team-size: 42px;
+    --team-gap: 6px;
+    right: 0.75rem;
+  }
+
+  .utc-team-menu[data-open="auto"] .utc-team-menu__list li {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(calc(var(--step) * (var(--team-size) + var(--team-gap)) + (var(--toggle-size) - var(--team-size)) / 2)) scale(0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .utc-team-menu__list li,
+  .utc-team-menu[data-open="false"] .utc-team-menu__list li,
+  .utc-team-menu__team::before,
+  .utc-team-menu__toggle::before,
+  .utc-team-menu__tag {
+    transition: none;
+  }
+}
