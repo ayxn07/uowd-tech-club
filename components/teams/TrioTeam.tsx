@@ -14,6 +14,10 @@ const CARD_VERSION = "v6";
 
 export type TrioMember = { name: string; role: string; slug: string; note: string };
 
+/** Three members in the core second row's spots (core board coordinates), left to right. */
+export const placeTrio = (members: [TrioMember, TrioMember, TrioMember]): Member[] =>
+  members.map(({ note, ...who }, i) => ({ ...who, ...withNote(SECOND_ROW[i], note) }));
+
 export function TrioTeam({ id, heading, cardDir, members }: {
   id: string;
   heading: string;
@@ -22,9 +26,7 @@ export function TrioTeam({ id, heading, cardDir, members }: {
   /** Left to right, which is also the order on phones. */
   members: [TrioMember, TrioMember, TrioMember];
 }) {
-  const placed: Member[] = members.map(({ note, ...who }, i) => ({ ...who, ...withNote(SECOND_ROW[i], note) }));
-
   return (
-    <TeamBoard id={id} heading={heading} board={BOARD} members={placed} cardDir={cardDir} cardVersion={CARD_VERSION} />
+    <TeamBoard id={id} heading={heading} board={BOARD} members={placeTrio(members)} cardDir={cardDir} cardVersion={CARD_VERSION} />
   );
 }
