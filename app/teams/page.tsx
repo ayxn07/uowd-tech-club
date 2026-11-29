@@ -5,6 +5,7 @@ import { TeamsHeading } from "@/components/teams/TeamsHeading";
 import { CoreTeam } from "@/components/teams/CoreTeam";
 import { ProgrammingTeam } from "@/components/teams/ProgrammingTeam";
 import { AiTeam } from "@/components/teams/AiTeam";
+import { CyberTeam } from "@/components/teams/CyberTeam";
 import "./teams.css";
 
 export const metadata: Metadata = {
@@ -39,6 +40,7 @@ export default function TeamsPage() {
         <CoreTeam />
         <ProgrammingTeam />
         <AiTeam />
+        <CyberTeam />
       </div>
     </main>
   );
