@@ -18,15 +18,17 @@ export type TrioMember = { name: string; role: string; slug: string; note: strin
 export const placeTrio = (members: [TrioMember, TrioMember, TrioMember]): Member[] =>
   members.map(({ note, ...who }, i) => ({ ...who, ...withNote(SECOND_ROW[i], note) }));
 
-export function TrioTeam({ id, heading, cardDir, members }: {
+export function TrioTeam({ id, heading, cardDir, cardVersion = CARD_VERSION, members }: {
   id: string;
   heading: string;
   /** Public folder the card art is served from. */
   cardDir: string;
+  /** Card art filename version for this board (defaults to the Media Team's). */
+  cardVersion?: string;
   /** Left to right, which is also the order on phones. */
   members: [TrioMember, TrioMember, TrioMember];
 }) {
   return (
-    <TeamBoard id={id} heading={heading} board={BOARD} members={placeTrio(members)} cardDir={cardDir} cardVersion={CARD_VERSION} />
+    <TeamBoard id={id} heading={heading} board={BOARD} members={placeTrio(members)} cardDir={cardDir} cardVersion={cardVersion} />
   );
 }
