@@ -1,4 +1,14 @@
 .directional-cursor {
+  --cursor-blue: #1072eb;
+  --cursor-fill: var(--cursor-blue);
+  --cursor-outline: #ffffff;
+  --cursor-scale: 1;
+  --cursor-stretch: 1;
+  --ring-scale: 0.35;
+  --ring-opacity: 0;
+  --ring-fill: transparent;
+  --ring-style: solid;
+  --cursor-ease: cubic-bezier(0.22, 1.4, 0.36, 1);
   position: fixed;
   inset: 0 auto auto 0;
   z-index: 10000;
@@ -16,12 +26,128 @@
   display: block;
   width: 36px;
   height: 39px;
-  background: url("/utc-cursor.svg") center / contain no-repeat;
   transform-origin: 18px 4px;
+  will-change: transform;
+}
+
+.directional-cursor__arrow {
+  display: block;
+  width: 36px;
+  height: 39px;
+  overflow: visible;
+  transform-origin: 18px 4px;
+  /* Scale is applied after the JS rotation, so stretch runs along the
+     direction of travel while dragging. */
+  transform: scale(calc(var(--cursor-scale) / var(--cursor-stretch)), calc(var(--cursor-scale) * var(--cursor-stretch)));
+  transition: transform 220ms var(--cursor-ease);
   /* The white outline separates cobalt-on-cobalt; the ink edge separates
      white-on-white and keeps the arrow readable across detailed photos. */
   filter: drop-shadow(0 0 1px var(--utc-ink)) drop-shadow(0 2px 2px rgb(16 20 24 / 0.3));
-  will-change: transform;
+}
+
+.directional-cursor__fill {
+  fill: var(--cursor-fill);
+  transition: fill 140ms ease;
+}
+
+.directional-cursor__outline {
+  stroke: var(--cursor-outline);
+  transition: stroke 140ms ease;
+}
+
+/* A ring centred on the hotspot (the arrow tip). Hidden until a state calls for it. */
+.directional-cursor__ring,
+.directional-cursor__ripple {
+  position: absolute;
+  left: -18px;
+  top: -18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.directional-cursor__ring {
+  border: 2px var(--ring-style) var(--cursor-blue);
+  background: var(--ring-fill);
+  /* A drop-shadow (not box-shadow) so the white edge follows each dash and
+     the dashed ring stays distinct from the solid one on cobalt surfaces. */
+  filter: drop-shadow(0 0 0.6px #ffffff) drop-shadow(0 0 0.6px #ffffff);
+  opacity: var(--ring-opacity);
+  transform: scale(var(--ring-scale));
+  transition:
+    transform 260ms var(--cursor-ease),
+    opacity 160ms ease,
+    background-color 160ms ease;
+}
+
+.directional-cursor__ripple {
+  border: 2px solid var(--cursor-blue);
+  filter: drop-shadow(0 0 0.6px #ffffff) drop-shadow(0 0 0.6px #ffffff);
+  opacity: 0;
+}
+
+/* Hover: a clickable element. The arrow lifts and a solid ring locks on. */
+.directional-cursor[data-hover] {
+  --cursor-scale: 1.12;
+  --ring-scale: 1;
+  --ring-opacity: 1;
+}
+
+/* Grab: something draggable. The ring turns dashed. */
+.directional-cursor[data-grab] {
+  --cursor-scale: 1.05;
+  --ring-scale: 1;
+  --ring-opacity: 1;
+  --ring-style: dashed;
+}
+
+/* Pressed: the arrow inverts and compresses, the ring tightens and fills. */
+.directional-cursor[data-pressed] {
+  --cursor-fill: #ffffff;
+  --cursor-outline: var(--cursor-blue);
+  --cursor-scale: 0.82;
+  --ring-scale: 0.72;
+  --ring-opacity: 1;
+  --ring-fill: rgb(16 114 235 / 0.22);
+}
+
+/* Click ripple, replayed on every press by alternating keyframe names. */
+.directional-cursor[data-click="a"] .directional-cursor__ripple {
+  animation: directional-cursor-ripple-a 480ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.directional-cursor[data-click="b"] .directional-cursor__ripple {
+  animation: directional-cursor-ripple-b 480ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+/* Dragging: the arrow stretches along its path and the dashed ring spins. */
+.directional-cursor[data-dragging] {
+  --cursor-scale: 0.86;
+  --cursor-stretch: 1.14;
+  --ring-scale: 1.15;
+  --ring-opacity: 1;
+  --ring-style: dashed;
+  --ring-fill: rgb(16 114 235 / 0.12);
+}
+
+.directional-cursor[data-dragging] .directional-cursor__ring {
+  animation: directional-cursor-spin 1.6s linear infinite;
+}
+
+@keyframes directional-cursor-ripple-a {
+  from { opacity: 0.9; transform: scale(0.4); }
+  to { opacity: 0; transform: scale(1.9); }
+}
+
+@keyframes directional-cursor-ripple-b {
+  from { opacity: 0.9; transform: scale(0.4); }
+  to { opacity: 0; transform: scale(1.9); }
+}
+
+@keyframes directional-cursor-spin {
+  from { transform: scale(var(--ring-scale)) rotate(0deg); }
+  to { transform: scale(var(--ring-scale)) rotate(360deg); }
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
@@ -32,5 +158,17 @@
 
   .directional-cursor[data-visible] {
     opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .directional-cursor__arrow,
+  .directional-cursor__ring {
+    transition-duration: 0ms;
+  }
+
+  .directional-cursor__ripple,
+  .directional-cursor[data-dragging] .directional-cursor__ring {
+    animation: none !important;
   }
 }

@@ -17,13 +17,22 @@ function harness({ fine = true, reduced = false } = {}) {
   let effect;
   let nextFrame = 0;
   let time = 0;
+  // kind: true/"text" for a text field, "link" for a clickable, "grab" for a draggable.
   class Element {
-    constructor(text = false) { this.text = text; }
-    closest() { return this.text ? this : null; }
+    constructor(kind = false) { this.kind = kind === true ? "text" : kind; }
+    closest(selector) {
+      const matches = {
+        text: selector.includes("textarea"),
+        link: selector.includes("a[href]"),
+        grab: selector.includes(".sticker-peel-hit"),
+      };
+      return matches[this.kind] ? this : null;
+    }
   }
   let hit = new Element();
   const cursor = {
-    style: {}, attributes: new Set(),
+    style: {}, attributes: new Set(), values: new Map(),
+    setAttribute(name, value) { this.attributes.add(name); this.values.set(name, value); },
     toggleAttribute(name, value) {
       if (value) this.attributes.add(name);
       else this.attributes.delete(name);
@@ -75,12 +84,12 @@ function harness({ fine = true, reduced = false } = {}) {
   return {
     cursor, shape, pointer, motion, attributes, frames, tree, cleanup,
     windowEvents, documentEvents,
-    target: (text = false) => new Element(text),
+    target: (kind = false) => new Element(kind),
     setTarget: (target) => { hit = target; },
     event(name, options = {}) {
       if (options.target) hit = options.target;
       (windowEvents.get(name) ?? documentEvents.get(name))?.({
-        pointerType: "mouse", clientX: 100, clientY: 100, target: hit, ...options,
+        pointerType: "mouse", pointerId: 1, button: 0, buttons: 0, clientX: 100, clientY: 100, target: hit, ...options,
       });
     },
     flush() {
@@ -180,14 +189,91 @@ test("cleanup removes every listener and pending frame", () => {
   assert.equal(h.motion.change, undefined);
 });
 
+test("hover and grab states follow the element under the arrow", () => {
+  const h = harness();
+  h.event("pointermove", { target: h.target("link") });
+  assert.ok(h.cursor.attributes.has("data-hover"));
+  assert.ok(!h.cursor.attributes.has("data-grab"));
+  h.event("pointermove", { target: h.target("grab") });
+  assert.ok(h.cursor.attributes.has("data-grab"));
+  assert.ok(!h.cursor.attributes.has("data-hover"));
+  h.setTarget(h.target());
+  h.event("scroll");
+  assert.ok(!h.cursor.attributes.has("data-grab"));
+  assert.ok(!h.cursor.attributes.has("data-hover"));
+  h.cleanup();
+});
+
+test("a press shows the pressed state and replays the ripple on every click", () => {
+  const h = harness();
+  h.event("pointermove");
+  h.event("pointerdown", { buttons: 1 });
+  assert.ok(h.cursor.attributes.has("data-pressed"));
+  assert.equal(h.cursor.values.get("data-click"), "a");
+  h.event("pointerup");
+  assert.ok(!h.cursor.attributes.has("data-pressed"));
+  h.event("pointerdown", { buttons: 1 });
+  assert.equal(h.cursor.values.get("data-click"), "b");
+  h.event("pointerdown", { button: 2, buttons: 2 });
+  assert.equal(h.cursor.values.get("data-click"), "b");
+  h.cleanup();
+});
+
+test("moving a held pointer past the threshold becomes a drag until release", () => {
+  const h = harness();
+  h.event("pointermove");
+  h.event("pointerdown", { buttons: 1 });
+  h.event("pointermove", { clientX: 102, buttons: 1 });
+  assert.ok(!h.cursor.attributes.has("data-dragging"));
+  h.event("pointermove", { clientX: 110, buttons: 1 });
+  assert.ok(h.cursor.attributes.has("data-dragging"));
+  assert.ok(h.cursor.attributes.has("data-pressed"));
+  h.event("pointerup");
+  assert.ok(!h.cursor.attributes.has("data-dragging"));
+  assert.ok(!h.cursor.attributes.has("data-pressed"));
+
+  // A release the page never saw is cleared on the next move.
+  h.event("pointerdown", { buttons: 1 });
+  h.event("pointermove", { clientX: 150, buttons: 1 });
+  h.event("pointermove", { clientX: 160, buttons: 0 });
+  assert.ok(!h.cursor.attributes.has("data-dragging"));
+  h.cleanup();
+});
+
+test("touch presses never trigger pointer states", () => {
+  const h = harness();
+  h.event("pointerdown", { pointerType: "touch", buttons: 1 });
+  assert.ok(!h.cursor.attributes.has("data-pressed"));
+  h.cleanup();
+});
+
+test("hiding clears every interaction state", () => {
+  const h = harness();
+  h.event("pointermove", { target: h.target("link") });
+  h.event("pointerdown", { buttons: 1 });
+  h.event("pointermove", { clientX: 150, buttons: 1 });
+  h.event("blur");
+  for (const name of ["data-visible", "data-hover", "data-grab", "data-pressed", "data-dragging", "data-click"]) {
+    assert.ok(!h.cursor.attributes.has(name), name);
+  }
+  h.cleanup();
+});
+
 test("brand arrow has opaque cobalt, a white outline and an ink contrast edge without blending", () => {
   const svg = readFileSync(new URL("../../public/utc-cursor.svg", import.meta.url), "utf8");
   const css = readFileSync(new URL("./DirectionalCursor.css", import.meta.url), "utf8");
   const layout = readFileSync(new URL("../../app/layout.tsx", import.meta.url), "utf8");
-  assert.match(svg, /fill="#1072eb"/);
-  assert.match(svg, /stroke="#ffffff"/);
+  // The component inlines the same arrow so each state can recolour it.
+  const path = (name) => svg.match(new RegExp(`<path d="([^"]+)"[^>]*${name}`))[1];
+  assert.ok(source.includes(path("fill=")));
+  assert.ok(source.includes(path("stroke=")));
+  assert.match(css, /--cursor-blue: #1072eb/);
+  assert.match(css, /--cursor-outline: #ffffff/);
   assert.match(css, /drop-shadow\(0 0 1px var\(--utc-ink\)\)/);
   assert.match(css, /transform-origin: 18px 4px/);
+  for (const state of ["data-hover", "data-grab", "data-pressed", "data-dragging"]) {
+    assert.match(css, new RegExp(`\[${state}\]`));
+  }
   assert.doesNotMatch(css, /mix-blend-mode/);
   assert.match(layout, /<DirectionalCursor \/>/);
   assert.doesNotMatch(layout, /CircleCursor/);
