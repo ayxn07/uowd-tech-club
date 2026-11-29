@@ -5,6 +5,7 @@ import { TeamsHeading } from "@/components/teams/TeamsHeading";
 import { TeamMenu } from "@/components/teams/TeamMenu";
 import { CoreTeam } from "@/components/teams/CoreTeam";
 import { ProgrammingTeam } from "@/components/teams/ProgrammingTeam";
+import { TeamsExecutives } from "@/components/teams/TeamsExecutives";
 import { AiTeam } from "@/components/teams/AiTeam";
 import { CyberTeam } from "@/components/teams/CyberTeam";
 import { EventsTeam } from "@/components/teams/EventsTeam";
@@ -44,6 +45,13 @@ export default function TeamsPage() {
         </div>
         <CoreTeam />
         <ProgrammingTeam />
+      </div>
+      <TeamsExecutives />
+      {/* The boards carry on in cobalt below the white section. */}
+      <div className="utc-teams-grid-section utc-teams-grid-section-after-light">
+        <div className="utc-teams-grid-layer" aria-hidden="true">
+          <InteractiveGrid />
+        </div>
         <AiTeam />
         <CyberTeam />
         <EventsTeam />

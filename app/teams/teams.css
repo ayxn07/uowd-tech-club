@@ -92,6 +92,83 @@
   );
 }
 
+/* After the white executives section: plain cobalt, straight edge. */
+.utc-teams-grid-section-after-light {
+  --teams-grid-transition: 0px;
+  z-index: auto;
+  min-height: 0;
+  margin-top: 0;
+  background: var(--utc-cobalt);
+}
+
+.utc-teams-grid-section-after-light .utc-teams-grid-layer {
+  mask-image: none;
+}
+
+/* The executives: a short white strip with the light grid between the
+   boards, so the boards above and below stay in view with it. */
+.utc-teams-executives {
+  position: relative;
+  overflow-x: clip;
+}
+
+.utc-teams-executives-inner {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 3vw, 2.75rem) clamp(1.5rem, 4vw, 4.5rem);
+}
+
+.utc-teams-executives-heading {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  scroll-margin-top: 2rem;
+}
+
+.utc-teams-executives-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.utc-teams-executives-list li {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.85rem 0.5rem 0.8rem;
+  border-bottom: 1px solid rgb(16 66 214 / 0.28);
+}
+
+.utc-teams-executives-number {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(16 66 214 / 0.7);
+}
+
+.utc-teams-executives-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.4vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--utc-cobalt);
+}
+
+@media (max-width: 1000px) {
+  .utc-teams-executives-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .utc-core-team {
   position: relative;
   z-index: 1;
@@ -213,6 +290,10 @@
   .utc-core-team {
     padding-right: 16px;
     padding-left: 16px;
+  }
+
+  .utc-teams-executives-inner {
+    padding: 1.5rem 16px;
   }
 
   /* Phones: one card per row, each with its note above it. */
