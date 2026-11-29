@@ -105,8 +105,23 @@
   mask-image: none;
 }
 
-/* The executives: a short white strip with the light grid between the
-   boards, so the boards above and below stay in view with it. */
+/* Centre the executives strip between the Programming cards and the AI
+   heading: the board's padding below the cards is larger than the space
+   above the heading, so move --strip-shift of it from above to below. */
+.utc-teams {
+  --strip-shift: 2.2rem;
+}
+
+.utc-teams-grid-section-before-light > .utc-core-team:last-child {
+  padding-bottom: calc(7rem - var(--strip-shift));
+}
+
+.utc-teams-grid-section-after-light .utc-teams-grid-layer + .utc-core-team {
+  padding-top: calc(4rem + var(--strip-shift));
+}
+
+/* The executives: a short, plain white strip between the boards, so the
+   boards above and below stay in view with it. */
 .utc-teams-executives {
   position: relative;
   overflow-x: clip;
@@ -141,6 +156,7 @@
 
 .utc-teams-executives-list li {
   display: grid;
+  align-content: start;
   gap: 0.35rem;
   padding: 0.85rem 0.5rem 0.8rem;
   border-bottom: 1px solid rgb(16 66 214 / 0.28);
@@ -290,6 +306,10 @@
   .utc-core-team {
     padding-right: 16px;
     padding-left: 16px;
+  }
+
+  .utc-teams {
+    --strip-shift: 1.2rem;
   }
 
   .utc-teams-executives-inner {

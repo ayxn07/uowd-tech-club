@@ -38,8 +38,9 @@ export default function TeamsPage() {
         />
         <div className="utc-teams-bottom-fade" aria-hidden="true" />
       </section>
-      {/* One grid backdrop behind every team board; each board is its own section. */}
-      <div className="utc-teams-grid-section">
+      {/* One grid backdrop behind the team boards; each board is its own section.
+          The executives strip splits it in two. */}
+      <div className="utc-teams-grid-section utc-teams-grid-section-before-light">
         <div className="utc-teams-grid-layer" aria-hidden="true">
           <InteractiveGrid />
         </div>
