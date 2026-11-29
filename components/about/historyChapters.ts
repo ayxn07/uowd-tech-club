@@ -14,7 +14,7 @@ export const HISTORY_CHAPTERS = [
     membership: "~10 students",
     membershipNote: "Estimated membership",
     milestone: "An idea becomes a community",
-    logo: { src: "/images/about/history/utc-logo-2022-2023.png", width: 247, height: 133 },
+    logo: { src: "/images/about/history/utc-logo-2022-2023.png", width: 247, height: 133, cutCorners: true },
   },
   {
     id: "2023-2024",

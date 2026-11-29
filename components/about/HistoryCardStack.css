@@ -117,6 +117,20 @@
   object-fit: contain;
 }
 
+/* Rectangular logos take the card's own chamfered corners. */
+.utc-history-logo img.utc-history-logo-cut {
+  clip-path: polygon(
+    var(--history-cut) 0,
+    calc(100% - var(--history-cut)) 0,
+    100% var(--history-cut),
+    100% calc(100% - var(--history-cut)),
+    calc(100% - var(--history-cut)) 100%,
+    var(--history-cut) 100%,
+    0 calc(100% - var(--history-cut)),
+    0 var(--history-cut)
+  );
+}
+
 .utc-history-card-copy {
   min-width: 0;
 }
@@ -314,6 +328,11 @@
     width: auto;
   }
 
+  /* The small logo keeps the card's cut in proportion, clear of its artwork. */
+  .utc-history-logo img.utc-history-logo-cut {
+    --history-cut: 0.625rem;
+  }
+
   .utc-history-card-top {
     padding-bottom: 0.75rem;
   }
@@ -405,12 +424,18 @@
     align-items: start;
   }
 
+  /* A logo shorter than its copy, held back by the width cap, sits centred. */
+  .utc-history-logo {
+    align-self: center;
+  }
+
+  /* Width follows the copy height through the logo's own ratio, so the image
+     box always hugs the visible logo and corner cuts land on its corners. */
   .utc-history-logo img {
-    width: auto;
-    height: var(--history-logo-height, auto);
-    max-width: 19rem;
+    width: min(19rem, calc(var(--history-logo-height, 10rem) * var(--history-logo-ratio, 1)));
+    height: auto;
+    max-width: none;
     max-height: none;
-    object-fit: contain;
   }
 }
 

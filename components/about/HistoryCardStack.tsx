@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, type CSSProperties } from "react";
 import { HISTORY_CHAPTERS } from "./historyChapters";
 import { initHistoryCardStack } from "./initHistoryCardStack";
 import { matchHistoryLogoHeight } from "./matchHistoryLogoHeight";
@@ -45,6 +45,8 @@ export function HistoryCardStack() {
               <figure className="utc-history-logo">
                 <div className="utc-history-logo-frame">
                   <Image
+                    className={"cutCorners" in chapter.logo ? "utc-history-logo-cut" : undefined}
+                    style={{ "--history-logo-ratio": chapter.logo.width / chapter.logo.height } as CSSProperties}
                     src={chapter.logo.src}
                     alt={`UOWD Tech Club logo used in ${chapter.year}`}
                     width={chapter.logo.width}
