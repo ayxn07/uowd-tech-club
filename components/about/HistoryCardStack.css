@@ -432,7 +432,7 @@
   /* Width follows the copy height through the logo's own ratio, so the image
      box always hugs the visible logo and corner cuts land on its corners. */
   .utc-history-logo img {
-    width: min(19rem, calc(var(--history-logo-height, 10rem) * var(--history-logo-ratio, 1)));
+    width: min(19rem, calc(var(--history-logo-height, 15.5rem) * var(--history-logo-ratio, 1)));
     height: auto;
     max-width: none;
     max-height: none;
