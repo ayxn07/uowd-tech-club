@@ -10,11 +10,14 @@ export function HistoryCardStack() {
   const deckRef = useRef<HTMLOListElement>(null);
 
   useLayoutEffect(() => {
-    if (deckRef.current) return initHistoryCardStack(deckRef.current);
-  }, []);
-
-  useLayoutEffect(() => {
-    if (deckRef.current) return matchHistoryLogoHeight(deckRef.current);
+    const deck = deckRef.current;
+    if (!deck) return;
+    const releaseLogos = matchHistoryLogoHeight(deck);
+    const releaseStack = initHistoryCardStack(deck);
+    return () => {
+      releaseStack();
+      releaseLogos();
+    };
   }, []);
 
   return (

@@ -52,7 +52,10 @@ test("the supplied current logo is the fifth year, with no invented content", ()
 test("the rendered deck alternates logo sides, keeps oldest on top, and contains real text before effects", () => {
   let effect;
   let initialised = 0;
-  const cleanup = () => {};
+  let stackReleased = 0;
+  let logosMatched = 0;
+  let logosReleased = 0;
+  const cleanup = () => { stackReleased++; };
   const compiled = { exports: {} };
   const jsx = (type, props) => ({ type, props });
   vm.runInNewContext(compile("./HistoryCardStack.tsx"), {
@@ -66,6 +69,7 @@ test("the rendered deck alternates logo sides, keeps oldest on top, and contains
       if (name === "next/image") return () => null;
       if (name === "./historyChapters") return { HISTORY_CHAPTERS };
       if (name === "./initHistoryCardStack") return { initHistoryCardStack: () => { initialised++; return cleanup; } };
+      if (name === "./matchHistoryLogoHeight") return { matchHistoryLogoHeight: () => { logosMatched++; return () => { logosReleased++; }; } };
       throw new Error(`Unexpected import: ${name}`);
     },
   });
@@ -101,8 +105,12 @@ test("the rendered deck alternates logo sides, keeps oldest on top, and contains
     }
   }
   assert.equal(initialised, 0);
-  assert.equal(effect(), cleanup);
+  const release = effect();
   assert.equal(initialised, 1);
+  assert.equal(logosMatched, 1, "Logos are sized to their copy alongside the stack");
+  release();
+  assert.equal(stackReleased, 1);
+  assert.equal(logosReleased, 1);
 });
 
 test("the supplied motion equations raise and scale the deck in chronological order", () => {
