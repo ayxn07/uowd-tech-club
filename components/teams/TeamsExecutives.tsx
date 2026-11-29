@@ -11,11 +11,20 @@ export const PROGRAMMING_EXECUTIVES: Executive[] = [
   { name: "Sai Tenneti", role: "Programming Executive" },
 ];
 
-// Placeholders until the AI executives' names arrive; replace each in place.
 export const AI_EXECUTIVES: Executive[] = [
-  "One", "Two", "Three", "Four", "Five", "Six",
-  "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve",
-].map((number) => ({ name: `Member ${number}`, role: "AI Executive" }));
+  "Mathushawlika Muthukumar",
+  "Mohamed Ayoujil",
+  "Amina Fathima",
+  "Maximuz Dias",
+  "Hiya Chopra",
+  "Shuaib Parker",
+  "Heebah Qaiser",
+  "Siddhi Sharda",
+  "Imaad Imtyaz Kotadia",
+  "Nakul Malhotra",
+  "Tarishi Popli",
+  "Rose Maria Henry",
+].map((name) => ({ name, role: "AI Executive" }));
 
 /**
  * A plain white strip between two team boards, listing that team's
