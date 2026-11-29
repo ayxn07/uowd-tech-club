@@ -101,6 +101,11 @@
   pointer-events: none;
 }
 
+/* Boards after the first follow straight on, with no grid transition above. */
+.utc-core-team + .utc-core-team {
+  padding-top: 0;
+}
+
 .utc-core-team-heading {
   margin: 0 0 clamp(1rem, 2vw, 2rem);
   font-family: var(--font-display);
@@ -116,7 +121,7 @@
    keeps the design's proportions. */
 .utc-core-team-cards {
   position: relative;
-  /* BOARD.w / BOARD.h from CoreTeam.tsx. */
+  /* board.w / board.h, set by TeamBoard.tsx. */
   aspect-ratio: var(--board-aspect);
   margin: 0;
   padding: 0;

@@ -3,6 +3,7 @@ import Image from "next/image";
 import { InteractiveGrid } from "@/components/InteractiveGrid";
 import { TeamsHeading } from "@/components/teams/TeamsHeading";
 import { CoreTeam } from "@/components/teams/CoreTeam";
+import { ProgrammingTeam } from "@/components/teams/ProgrammingTeam";
 import "./teams.css";
 
 export const metadata: Metadata = {
@@ -29,12 +30,14 @@ export default function TeamsPage() {
         />
         <div className="utc-teams-bottom-fade" aria-hidden="true" />
       </section>
-      <section className="utc-teams-grid-section" aria-labelledby="core-team-heading">
+      {/* One grid backdrop behind every team board; each board is its own section. */}
+      <div className="utc-teams-grid-section">
         <div className="utc-teams-grid-layer" aria-hidden="true">
           <InteractiveGrid />
         </div>
         <CoreTeam />
-      </section>
+        <ProgrammingTeam />
+      </div>
     </main>
   );
 }
