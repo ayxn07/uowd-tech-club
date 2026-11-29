@@ -59,7 +59,7 @@ export const EVENTS_EXECUTIVES: Executive[] = [
 
 // Each column holds one role, read top to bottom.
 export const MEDIA_EXECUTIVES: Executive[] = [
-  { name: "Farida Younis", role: "Comms Officer" },
+  { name: "Khadeejah", role: "Comms Officer" },
   { name: "Aadith Nair", role: "Videographer" },
   { name: "Zane Dsouza", role: "Media Executive" },
   { name: "Samrath", role: "Graphic Designer" },
