@@ -4,12 +4,17 @@ import Image from "next/image";
 import { useLayoutEffect, useRef } from "react";
 import { HISTORY_CHAPTERS } from "./historyChapters";
 import { initHistoryCardStack } from "./initHistoryCardStack";
+import { matchHistoryLogoHeight } from "./matchHistoryLogoHeight";
 
 export function HistoryCardStack() {
   const deckRef = useRef<HTMLOListElement>(null);
 
   useLayoutEffect(() => {
     if (deckRef.current) return initHistoryCardStack(deckRef.current);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (deckRef.current) return matchHistoryLogoHeight(deckRef.current);
   }, []);
 
   return (
@@ -41,7 +46,7 @@ export function HistoryCardStack() {
                     alt={`UOWD Tech Club logo used in ${chapter.year}`}
                     width={chapter.logo.width}
                     height={chapter.logo.height}
-                    sizes="(max-width: 760px) 160px, 247px"
+                    sizes="(max-width: 760px) 160px, 304px"
                   />
                 </div>
               </figure>
