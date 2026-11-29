@@ -5,7 +5,7 @@ import { TeamsHeading } from "@/components/teams/TeamsHeading";
 import { TeamMenu } from "@/components/teams/TeamMenu";
 import { CoreTeam } from "@/components/teams/CoreTeam";
 import { ProgrammingTeam } from "@/components/teams/ProgrammingTeam";
-import { TeamsExecutives } from "@/components/teams/TeamsExecutives";
+import { AI_EXECUTIVES, PROGRAMMING_EXECUTIVES, TeamsExecutives } from "@/components/teams/TeamsExecutives";
 import { AiTeam } from "@/components/teams/AiTeam";
 import { CyberTeam } from "@/components/teams/CyberTeam";
 import { EventsTeam } from "@/components/teams/EventsTeam";
@@ -39,7 +39,7 @@ export default function TeamsPage() {
         <div className="utc-teams-bottom-fade" aria-hidden="true" />
       </section>
       {/* One grid backdrop behind the team boards; each board is its own section.
-          The executives strip splits it in two. */}
+          Each executives strip splits it, with the boards carrying on below. */}
       <div className="utc-teams-grid-section utc-teams-grid-section-before-light">
         <div className="utc-teams-grid-layer" aria-hidden="true">
           <InteractiveGrid />
@@ -47,13 +47,18 @@ export default function TeamsPage() {
         <CoreTeam />
         <ProgrammingTeam />
       </div>
-      <TeamsExecutives />
-      {/* The boards carry on in cobalt below the white section. */}
-      <div className="utc-teams-grid-section utc-teams-grid-section-after-light">
+      <TeamsExecutives id="programming-executives-heading" executives={PROGRAMMING_EXECUTIVES} />
+      <div className="utc-teams-grid-section utc-teams-grid-section-after-light utc-teams-grid-section-before-light">
         <div className="utc-teams-grid-layer" aria-hidden="true">
           <InteractiveGrid />
         </div>
         <AiTeam />
+      </div>
+      <TeamsExecutives id="ai-executives-heading" executives={AI_EXECUTIVES} />
+      <div className="utc-teams-grid-section utc-teams-grid-section-after-light">
+        <div className="utc-teams-grid-layer" aria-hidden="true">
+          <InteractiveGrid />
+        </div>
         <CyberTeam />
         <EventsTeam />
         <MediaTeam />

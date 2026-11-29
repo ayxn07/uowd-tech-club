@@ -1,4 +1,6 @@
-const EXECUTIVES = [
+type Executive = { name: string; role: string };
+
+export const PROGRAMMING_EXECUTIVES: Executive[] = [
   { name: "Valliammai Palaniappan", role: "Senior Programming Executive" },
   { name: "Muhsina Fathima", role: "Programming Executive" },
   { name: "Arwin Saji", role: "Programming Executive" },
@@ -9,17 +11,30 @@ const EXECUTIVES = [
   { name: "Sai Tenneti", role: "Programming Executive" },
 ];
 
-/** A plain white strip between the team boards, holding the executives' names. */
-export function TeamsExecutives() {
+// Placeholders until the AI executives' names arrive; replace each in place.
+export const AI_EXECUTIVES: Executive[] = [
+  "One", "Two", "Three", "Four", "Five", "Six",
+  "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve",
+].map((number) => ({ name: `Member ${number}`, role: "AI Executive" }));
+
+/**
+ * A plain white strip between two team boards, listing that team's
+ * executives four to a row.
+ */
+export function TeamsExecutives({ id, executives }: {
+  /** Id of the strip's heading, which labels it. */
+  id: string;
+  executives: Executive[];
+}) {
   return (
-    <section className="section-light utc-teams-executives" aria-labelledby="executives-heading">
+    <section className="section-light utc-teams-executives" aria-labelledby={id}>
       <div className="utc-teams-executives-inner">
-        <h2 id="executives-heading" className="utc-teams-executives-heading">
+        <h2 id={id} className="utc-teams-executives-heading">
           The executives.
         </h2>
         <ol className="utc-teams-executives-list">
-          {EXECUTIVES.map(({ name, role }, index) => (
-            <li key={name}>
+          {executives.map(({ name, role }, index) => (
+            <li key={`${index}-${name}`}>
               <span className="utc-teams-executives-number">
                 {String(index + 1).padStart(2, "0")} / {role}
               </span>

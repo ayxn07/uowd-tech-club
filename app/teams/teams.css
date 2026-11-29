@@ -92,7 +92,7 @@
   );
 }
 
-/* After the white executives section: plain cobalt, straight edge. */
+/* After a white executives strip: plain cobalt, straight edge. */
 .utc-teams-grid-section-after-light {
   --teams-grid-transition: 0px;
   z-index: auto;
@@ -105,9 +105,9 @@
   mask-image: none;
 }
 
-/* Centre the executives strip between the Programming cards and the AI
-   heading: the board's padding below the cards is larger than the space
-   above the heading, so move --strip-shift of it from above to below. */
+/* Centre each executives strip between the cards above it and the next
+   board's heading: the board's padding below the cards is larger than the
+   space above the heading, so move --strip-shift of it from above to below. */
 .utc-teams {
   --strip-shift: 2.2rem;
 }
@@ -120,8 +120,8 @@
   padding-top: calc(4rem + var(--strip-shift));
 }
 
-/* The executives: a short, plain white strip between the boards, so the
-   boards above and below stay in view with it. */
+/* The executives: a short, plain white strip between two boards, four to a
+   row, so the boards above and below stay in view with it. */
 .utc-teams-executives {
   position: relative;
   overflow-x: clip;
