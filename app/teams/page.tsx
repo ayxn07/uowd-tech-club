@@ -9,6 +9,8 @@ import {
   AI_EXECUTIVES,
   CYBER_EXECUTIVES,
   EVENTS_EXECUTIVES,
+  MEDIA_EXECUTIVES,
+  OUTREACH_EXECUTIVES,
   PROGRAMMING_EXECUTIVES,
   TeamsExecutives,
 } from "@/components/teams/TeamsExecutives";
@@ -75,13 +77,25 @@ export default function TeamsPage() {
         <EventsTeam />
       </div>
       <TeamsExecutives id="events-executives-heading" executives={EVENTS_EXECUTIVES} />
-      <div className="utc-teams-grid-section utc-teams-grid-section-after-light">
+      <div className="utc-teams-grid-section utc-teams-grid-section-after-light utc-teams-grid-section-before-light utc-teams-grid-section-trio-above-strip">
         <div className="utc-teams-grid-layer" aria-hidden="true">
           <InteractiveGrid />
         </div>
         <MediaTeam />
+      </div>
+      <TeamsExecutives id="media-executives-heading" executives={MEDIA_EXECUTIVES} />
+      <div className="utc-teams-grid-section utc-teams-grid-section-after-light utc-teams-grid-section-before-light utc-teams-grid-section-trio-below-strip utc-teams-grid-section-trio-above-strip">
+        <div className="utc-teams-grid-layer" aria-hidden="true">
+          <InteractiveGrid />
+        </div>
         <ProjectsTeam />
         <ResearchOutreachTeam />
+      </div>
+      <TeamsExecutives id="outreach-executives-heading" executives={OUTREACH_EXECUTIVES} columns={3} />
+      <div className="utc-teams-grid-section utc-teams-grid-section-after-light utc-teams-grid-section-end" aria-hidden="true">
+        <div className="utc-teams-grid-layer">
+          <InteractiveGrid />
+        </div>
       </div>
       {/* Pinned to the screen's corner, like the Enable audio button, on every section. */}
       <TeamMenu />

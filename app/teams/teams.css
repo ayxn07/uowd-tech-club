@@ -112,12 +112,28 @@
   --strip-shift: 2.2rem;
 }
 
+/* A three-card board's cards reach lower in it, so around the strip after
+   one, less moves: set on the section above that strip and the one below. */
+.utc-teams-grid-section-trio-above-strip {
+  --shift-above-strip: 1.25rem;
+}
+
+.utc-teams-grid-section-trio-below-strip {
+  --shift-below-strip: 1.25rem;
+}
+
 .utc-teams-grid-section-before-light > .utc-core-team:last-child {
-  padding-bottom: calc(7rem - var(--strip-shift));
+  padding-bottom: calc(7rem - var(--shift-above-strip, var(--strip-shift)));
 }
 
 .utc-teams-grid-section-after-light .utc-teams-grid-layer + .utc-core-team {
-  padding-top: calc(4rem + var(--strip-shift));
+  padding-top: calc(4rem + var(--shift-below-strip, var(--strip-shift)));
+}
+
+/* The page ends below the last strip on a short cobalt band, the size of
+   the gap above that strip. */
+.utc-teams-grid-section-end {
+  height: calc(7rem - 1.25rem);
 }
 
 /* The executives: a short, plain white strip between two boards, four to a
@@ -173,14 +189,20 @@
 
 .utc-teams-executives-name {
   font-family: var(--font-display);
-  font-size: clamp(1.1rem, 1.4vw, 1.35rem);
+  /* Small enough that the longest name stays on one line at every width. */
+  font-size: clamp(1.05rem, 1.35vw, 1.28rem);
   font-weight: 700;
   line-height: 1.1;
   color: var(--utc-cobalt);
 }
 
+/* A strip of three is a single row. */
+.utc-teams-executives-list[data-columns="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 @media (max-width: 1000px) {
-  .utc-teams-executives-list {
+  .utc-teams-executives-list:not([data-columns="3"]) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -312,8 +334,20 @@
     --strip-shift: 1.2rem;
   }
 
+  .utc-teams-grid-section-trio-above-strip {
+    --shift-above-strip: 1.35rem;
+  }
+
+  .utc-teams-grid-section-trio-below-strip {
+    --shift-below-strip: 1.35rem;
+  }
+
   .utc-teams-executives-inner {
     padding: 1.5rem 16px;
+  }
+
+  .utc-teams-executives-list[data-columns="3"] {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   /* Phones: one card per row, each with its note above it. */

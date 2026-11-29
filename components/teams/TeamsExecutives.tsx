@@ -57,14 +57,37 @@ export const EVENTS_EXECUTIVES: Executive[] = [
   "Rahil Akbar",
 ].map((name) => ({ name, role: "Events Executive" }));
 
+// Each column holds one role, read top to bottom.
+export const MEDIA_EXECUTIVES: Executive[] = [
+  { name: "Farida Younis", role: "Comms Officer" },
+  { name: "Aadith Nair", role: "Videographer" },
+  { name: "Zane Dsouza", role: "Media Executive" },
+  { name: "Samrath", role: "Graphic Designer" },
+  { name: "Yugashree", role: "Comms Officer" },
+  { name: "Harini", role: "Videographer" },
+  { name: "Enora Ferrao", role: "Media Executive" },
+  { name: "Isra", role: "Graphic Designer" },
+  { name: "Amen Navas", role: "Videographer" },
+  { name: "Akshith", role: "Videographer" },
+  { name: "Kelyn Kattekola", role: "Media Executive" },
+  { name: "Sanjana", role: "Graphic Designer" },
+];
+
+export const OUTREACH_EXECUTIVES: Executive[] = [
+  "Kahini Basu",
+  "Selaru Daniel",
+  "Nikhil",
+].map((name) => ({ name, role: "Outreach Executive" }));
+
 /**
  * A plain white strip between two team boards, listing that team's
- * executives four to a row.
+ * executives four to a row (or three, as a single row).
  */
-export function TeamsExecutives({ id, executives }: {
+export function TeamsExecutives({ id, executives, columns = 4 }: {
   /** Id of the strip's heading, which labels it. */
   id: string;
   executives: Executive[];
+  columns?: 3 | 4;
 }) {
   return (
     <section className="section-light utc-teams-executives" aria-labelledby={id}>
@@ -72,7 +95,7 @@ export function TeamsExecutives({ id, executives }: {
         <h2 id={id} className="utc-teams-executives-heading">
           The executives.
         </h2>
-        <ol className="utc-teams-executives-list">
+        <ol className="utc-teams-executives-list" data-columns={columns}>
           {executives.map(({ name, role }, index) => (
             <li key={`${index}-${name}`}>
               <span className="utc-teams-executives-number">
