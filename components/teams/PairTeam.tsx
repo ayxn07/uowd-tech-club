@@ -11,6 +11,9 @@ const BOARD = { x: 40, y: 0, w: 1610, h: 780 };
 // and notes (46 board px) come out the same size as Rohan's and Aaron's.
 const CARD = { x: 0, y: 0, w: 335, h: 494 };
 
+// Bump when this board's art changes (see CARD_ART_VERSION in TeamBoard.tsx).
+const CARD_VERSION = "v5";
+
 export type PairMember = { name: string; role: string; slug: string; note: string };
 
 export function PairTeam({ id, heading, cardDir, head, deputy }: {
@@ -49,5 +52,7 @@ export function PairTeam({ id, heading, cardDir, head, deputy }: {
     },
   ];
 
-  return <TeamBoard id={id} heading={heading} board={BOARD} members={members} cardDir={cardDir} />;
+  return (
+    <TeamBoard id={id} heading={heading} board={BOARD} members={members} cardDir={cardDir} cardVersion={CARD_VERSION} />
+  );
 }

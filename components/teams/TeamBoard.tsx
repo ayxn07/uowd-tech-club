@@ -48,6 +48,12 @@ export type Member = {
   phone?: { arrow: Arrow; note: Omit<Note, "text"> };
 };
 
+/** Where a card sits and how its arrow and note lie, without who it is. */
+export type Spot = Omit<Member, "name" | "role" | "slug" | "note"> & { note: Omit<Note, "text"> };
+
+/** A spot's layout with the note's words filled in. */
+export const withNote = (spot: Spot, text: string) => ({ ...spot, note: { ...spot.note, text } });
+
 // Part of the card and arrow filenames. next/image caches optimized images by URL (for
 // hours, and in the dev server's memory), so bump this and rename the files
 // whenever the card art changes, or the old art keeps being served.
@@ -75,7 +81,7 @@ function NoteMarks({ slug, arrow, note, text, className }: {
   );
 }
 
-export function TeamBoard({ id, heading, board, members, cardDir }: {
+export function TeamBoard({ id, heading, board, members, cardDir, cardVersion = CARD_ART_VERSION }: {
   /** Id of the heading, which labels the section. */
   id: string;
   heading: string;
@@ -85,6 +91,8 @@ export function TeamBoard({ id, heading, board, members, cardDir }: {
   members: Member[];
   /** Public folder the card art is served from. */
   cardDir: string;
+  /** Card art filename version for this board (bump it when that art changes; see CARD_ART_VERSION). */
+  cardVersion?: string;
 }) {
   return (
     <section className={`utc-core-team ${kalam.variable}`} aria-labelledby={id}>
@@ -112,7 +120,7 @@ export function TeamBoard({ id, heading, board, members, cardDir }: {
           >
             <div className="utc-core-team-card">
               <Image
-                src={`${cardDir}/${slug}-${CARD_ART_VERSION}.png`}
+                src={`${cardDir}/${slug}-${cardVersion}.png`}
                 alt={`${name}, ${role}`}
                 width={card.w * 2}
                 height={card.h * 2}
