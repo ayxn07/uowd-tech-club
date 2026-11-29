@@ -81,15 +81,24 @@ export const OUTREACH_EXECUTIVES: Executive[] = [
 
 type ExecutiveGroup = { lead: string; executives: Executive[] };
 
-const placeholders = (count: number, role: string): Executive[] =>
-  ["One", "Two", "Three", "Four", "Five"].slice(0, count).map((number) => ({ name: `Member ${number}`, role }));
+const projectExecutives = (names: string[]): Executive[] =>
+  names.map((name) => ({ name, role: "Project Executive" }));
 
 // One column per Project Lead, under their cards (left to right), each
-// numbered on its own. Placeholders until the names arrive.
+// numbered on its own.
 export const PROJECT_EXECUTIVE_GROUPS: ExecutiveGroup[] = [
-  { lead: "Lloyd Lewis", executives: placeholders(4, "Project Executive") },
-  { lead: "Navnisha Konath", executives: placeholders(5, "Project Executive") },
-  { lead: "Maximuz Dias", executives: placeholders(4, "Project Executive") },
+  {
+    lead: "Lloyd Lewis",
+    executives: projectExecutives(["Mark Thimotee", "Burhanuddin Raja", "Praveena Pradeep", "Samit R. Thapa"]),
+  },
+  {
+    lead: "Navnisha Konath",
+    executives: projectExecutives(["Siddhi Sharda", "Tarishi Popli", "Imaad Imtyaz Kotadia", "Nakul Malhotra", "Tanvi Mehta"]),
+  },
+  {
+    lead: "Maximuz Dias",
+    executives: projectExecutives(["Shuaib Parkar", "Maria Mustafa", "Ekman Kaur", "Sanmeet Singh"]),
+  },
 ];
 
 function ExecutiveList({ executives, columns }: { executives: Executive[]; columns: 1 | 3 | 4 }) {
