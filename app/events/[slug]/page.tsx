@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
@@ -7,6 +6,7 @@ import { InteractiveGrid } from "@/components/InteractiveGrid";
 import { EventArrow } from "@/components/events/EventCard";
 import { EventMarquee } from "@/components/events/EventMarquee";
 import { EventTicket } from "@/components/events/EventTicket";
+import { PosterZoom } from "@/components/events/PosterZoom";
 import { EVENTS, formatEventDate, formatEventDay } from "@/components/events/eventData";
 import "@/components/events/EventTicket.css";
 
@@ -56,7 +56,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
         <div className="utc-ticket-shadow">
           <EventTicket slug={event.slug} title={event.title} registerUrl={event.registerUrl} style={fit}>
             <div className="utc-ticket-stub">
-              <Image
+              <PosterZoom
                 src={`/images/events/posters/${event.slug}.webp`}
                 alt={`${event.title} ${event.type.toLowerCase()} poster`}
                 width={900}
