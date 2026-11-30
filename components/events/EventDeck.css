@@ -333,11 +333,12 @@
     var(--ink);
 }
 
-/* A frame: the title over black, the poster's colour wedge in the corner. */
+/* A frame: the title centred over black, the poster's colour wedge in the corner. */
 .utc-reel-frame {
   position: relative;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: center;
   height: var(--frame-h);
   overflow: hidden;
   padding: clamp(0.6rem, 1vw, 1rem);
@@ -345,7 +346,7 @@
   background: #121826;
   color: #ffffff;
   cursor: pointer;
-  text-align: left;
+  text-align: center;
   opacity: 0.72;
   clip-path: polygon(0 0, calc(100% - 0.7rem) 0, 100% 0.7rem, 100% 100%, 0.7rem 100%, 0 calc(100% - 0.7rem));
   transition: opacity 0.3s ease;
