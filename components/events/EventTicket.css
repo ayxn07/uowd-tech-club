@@ -67,6 +67,8 @@
 }
 
 .utc-ticket-main {
+  /* The title and summary size themselves against this column's width. */
+  container-type: inline-size;
   display: flex;
   min-width: 0;
   flex-direction: column;
@@ -101,6 +103,32 @@
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.3;
+}
+
+/* Side by side, the ticket keeps one height for every event: the title and
+   summary stay on one line each, in a line box the height of the largest
+   size, and longer ones scale down to fit the column. The sizes come from
+   the number of characters, allowing a little more than the widest letters
+   take (0.64em a character in the title, 0.5em in the summary). */
+@media (min-width: 901px) {
+  .utc-ticket-title,
+  .utc-ticket-lead {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .utc-ticket-title {
+    --title-max: clamp(3rem, 7.4vw, 7.9rem);
+    height: calc(var(--title-max) * 0.95);
+    font-size: min(var(--title-max), 100cqi / (var(--title-chars) * 0.64));
+  }
+
+  .utc-ticket-lead {
+    --lead-max: clamp(1.05rem, 1.72vw, 1.85rem);
+    height: calc(var(--lead-max) * 1.3);
+    font-size: min(var(--lead-max), 100cqi / (var(--lead-chars) * 0.5));
+  }
 }
 
 /* Date, time, location and seat in a row between two rules. */

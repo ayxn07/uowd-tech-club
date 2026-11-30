@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { CSSProperties } from "react";
 import { InteractiveGrid } from "@/components/InteractiveGrid";
 import { EventArrow } from "@/components/events/EventCard";
 import { BARCODE_HEIGHT, barcodeBars } from "@/components/events/eventBarcode";
@@ -34,6 +35,10 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
     { label: "Seat", value: "Open" },
   ];
 
+  // The title and summary each keep to one line, scaled down by their length
+  // when they would not fit, so every event's ticket is the same height.
+  const fit = { "--title-chars": event.title.length, "--lead-chars": event.summary.length } as CSSProperties;
+
   return (
     <main className="utc-events-page">
       <InteractiveGrid />
@@ -42,7 +47,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
 
         {/* The event as a ticket: poster stub, details, and a barcode strip. */}
         <div className="utc-ticket-shadow">
-          <article className="utc-ticket" aria-labelledby="utc-ticket-title">
+          <article className="utc-ticket" aria-labelledby="utc-ticket-title" style={fit}>
             <div className="utc-ticket-stub">
               <Image
                 src={`/images/events/posters/${event.slug}.webp`}
