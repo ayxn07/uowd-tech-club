@@ -18,8 +18,6 @@ export type ExpandItem = {
   action?: string;
 };
 
-// The brand's chamfer: 45-degree cuts off the top-right and bottom-left corners.
-const CHAMFER = "[clip-path:polygon(0_0,calc(100%-1.25rem)_0,100%_1.25rem,100%_100%,1.25rem_100%,0_calc(100%-1.25rem))]";
 
 // A soft spring rather than a fixed-length ease, so moving quickly across the
 // panels redirects the motion instead of restarting it.
@@ -93,7 +91,7 @@ const HoverExpand_001 = ({
               tabIndex={0}
               aria-label={image.title ?? image.alt}
               aria-expanded={active}
-              className={cn("group relative shrink-0 cursor-pointer overflow-hidden bg-[#0a2a8a] outline-none", CHAMFER)}
+              className={"group relative shrink-0 cursor-pointer overflow-hidden rounded-3xl bg-[#0a2a8a] outline-none"}
               initial={false}
               animate={{ width: active ? open : collapsed, height }}
               transition={SPRING}
@@ -169,8 +167,8 @@ const HoverExpand_001 = ({
                 )}
               </AnimatePresence>
 
-              {/* Keyboard focus ring, inside the chamfer so it isn't clipped. */}
-              <span aria-hidden className={cn("pointer-events-none absolute inset-0 border-2 border-white opacity-0 transition-opacity group-focus-visible:opacity-100", CHAMFER)} />
+              {/* Keyboard focus ring, inside the rounded panel so it isn't clipped. */}
+              <span aria-hidden className="pointer-events-none absolute inset-0 rounded-3xl border-2 border-white opacity-0 transition-opacity group-focus-visible:opacity-100" />
             </motion.div>
           );
         })}
