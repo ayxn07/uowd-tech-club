@@ -4,6 +4,8 @@ export type ClubEvent = {
   type: string;
   topic: "Development" | "AI & ML";
   date: string;
+  /** The colour of the wedge on the event's poster. */
+  accent: string;
   summary: string;
   description: string;
   /** Three short lines for the "What you'll do" list on the event's page. */
@@ -25,6 +27,7 @@ export const EVENTS: readonly ClubEvent[] = [
     type: "Workshop",
     topic: "Development",
     date: "2026-11-18",
+    accent: "#2ae29b",
     summary: "Turn an idea into a starting point with AI-assisted coding.",
     description: "Explore a different way to build: describe an idea, experiment with AI-generated code, and understand the result. A starting point for thinking about where AI fits into your development process.",
     steps: [
@@ -40,6 +43,7 @@ export const EVENTS: readonly ClubEvent[] = [
     type: "Workshop",
     topic: "Development",
     date: "2026-11-25",
+    accent: "#fc7412",
     summary: "Make changes. Keep track. Build better together.",
     description: "Get to know the tools behind collaborative development. Explore version control, repositories and the role Git and GitHub play in keeping a project organised as it grows.",
     steps: [
@@ -55,6 +59,7 @@ export const EVENTS: readonly ClubEvent[] = [
     type: "Workshop",
     topic: "AI & ML",
     date: "2026-12-02",
+    accent: "#fd2b90",
     summary: "Go beyond the prompt and explore large language models.",
     description: "Take a closer look at large language models and the ideas behind them. Explore how they relate to the wider world of AI, where they can help, and why understanding their limitations matters.",
     steps: [
@@ -70,6 +75,7 @@ export const EVENTS: readonly ClubEvent[] = [
     type: "Workshop",
     topic: "AI & ML",
     date: "2026-12-09",
+    accent: "#ffd303",
     summary: "Start with the fundamentals. Find your way into AI.",
     description: "Curious about artificial intelligence? Start with the core ideas, vocabulary and everyday applications that make the field easier to navigate. A first step towards exploring what you could build next.",
     steps: [
@@ -85,6 +91,7 @@ export const EVENTS: readonly ClubEvent[] = [
     type: "Workshop",
     topic: "Development",
     date: "2026-12-16",
+    accent: "#8c59f9",
     summary: "Write your first lines of Python. Make the computer do the boring part.",
     description: "Start programming with one of the most approachable languages there is. Get comfortable with variables, loops and functions, and finish with a small script that automates something real.",
     steps: [
@@ -100,6 +107,7 @@ export const EVENTS: readonly ClubEvent[] = [
     type: "Workshop",
     topic: "AI & ML",
     date: "2027-01-13",
+    accent: "#fd4747",
     summary: "Ask better. Get better answers from AI tools.",
     description: "Learn how to write prompts that get useful, reliable results. Explore structure, context and examples, and see why small changes in wording can make a big difference to what an AI model gives back.",
     steps: [
