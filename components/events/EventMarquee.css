@@ -1,16 +1,40 @@
-/* A full-width band of the other upcoming events' posters, scrolling left between
-   two white rules. It pauses while hovered or focused, and holds still (and
-   scrolls by hand instead) for reduced motion. */
+/* Under a white rule, ">_ More upcoming events" and how many, then a band of
+   small tickets for the other upcoming events scrolling left, ">_" between
+   them. It pauses while hovered or focused, and holds still (and scrolls by
+   hand instead) for reduced motion. */
 /* The space below the band, as padding: a margin here would fall outside
    the page and leave a strip with no grid above the footer. */
 .utc-marquee-wrap {
-  padding-bottom: 6rem;
+  --ticket-ink: #0b1020;
+  --mini-cut: 0.85rem;
+  padding-bottom: 5rem;
+}
+
+.utc-marquee-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+  margin-inline: clamp(1.25rem, 2vw, 2.5rem);
+  padding-top: clamp(2rem, 3.2vw, 3rem);
+  border-top: 2px solid rgb(255 255 255 / 0.85);
+}
+
+.utc-marquee-heading,
+.utc-marquee-count {
+  font-family: var(--font-mono);
+  font-size: clamp(0.9375rem, 1.45vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .utc-marquee {
   position: relative;
   overflow: hidden;
-  border-block: 2px solid rgb(255 255 255 / 0.85);
   /* The band fades out at both ends. */
   mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
@@ -18,7 +42,7 @@
 .utc-marquee-track {
   display: flex;
   width: max-content;
-  animation: utc-marquee-scroll var(--marquee-duration, 50s) linear infinite;
+  animation: utc-marquee-scroll var(--marquee-duration, 55s) linear infinite;
 }
 
 .utc-marquee:hover .utc-marquee-track,
@@ -42,40 +66,129 @@
   list-style: none;
 }
 
+/* Each ticket, then ">_" before the next. */
 .utc-marquee-item {
   display: flex;
+  align-items: center;
+}
+
+.utc-marquee-item::after {
+  content: ">_" / "";
+  padding-inline: clamp(0.75rem, 1.15vw, 1.2rem);
+  font-family: var(--font-mono);
+  font-size: clamp(0.9375rem, 1.3vw, 1.35rem);
+  font-weight: 500;
 }
 
 .utc-marquee-link {
   display: block;
-  padding: 1.75rem clamp(0.75rem, 1.2vw, 1.25rem);
+  padding-block: clamp(1.75rem, 2.8vw, 2.5rem);
+  color: var(--ticket-ink);
+  text-decoration: none;
+  /* The ticket's shadow, as a filter here: the ticket's own clip-path would
+     cut off a box-shadow, while the filter follows its outline. */
+  filter: drop-shadow(0 0 0 transparent);
+  transition: filter 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* The poster, with the brand cut, lifting a little on hover. */
-.utc-marquee-poster {
-  display: block;
-  width: clamp(8rem, 11vw, 12rem);
-  height: auto;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  object-position: top;
-  clip-path: polygon(0 0, calc(100% - 0.9rem) 0, 100% 0.9rem, 100% 100%, 0.9rem 100%, 0 calc(100% - 0.9rem));
+/* A white ticket with all four corners cut, like the one above. */
+.utc-marquee-ticket {
+  display: flex;
+  background: #ffffff;
+  clip-path: polygon(
+    var(--mini-cut) 0,
+    calc(100% - var(--mini-cut)) 0,
+    100% var(--mini-cut),
+    100% calc(100% - var(--mini-cut)),
+    calc(100% - var(--mini-cut)) 100%,
+    var(--mini-cut) 100%,
+    0 calc(100% - var(--mini-cut)),
+    0 var(--mini-cut)
+  );
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.utc-marquee-link:hover .utc-marquee-poster,
-.utc-marquee-link:focus-visible .utc-marquee-poster {
+.utc-marquee-link:hover,
+.utc-marquee-link:focus-visible {
+  filter: drop-shadow(0 14px 16px rgb(3 10 50 / 0.45));
+}
+
+.utc-marquee-link:hover .utc-marquee-ticket,
+.utc-marquee-link:focus-visible .utc-marquee-ticket {
   transform: translateY(-6px);
 }
 
 .utc-marquee-link:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: -2px;
+  outline: none;
+}
+
+.utc-marquee-link:focus-visible .utc-marquee-ticket {
+  outline: 3px solid var(--utc-cobalt);
+  outline-offset: -5px;
+}
+
+/* The poster as the stub, with the brand cut, past a dashed perforation. */
+.utc-marquee-stub {
+  display: flex;
+  padding: clamp(0.6rem, 0.8vw, 0.8rem);
+  border-right: 2px dashed var(--ticket-ink);
+}
+
+.utc-marquee-poster {
+  display: block;
+  width: clamp(5.5rem, 7.4vw, 7.75rem);
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top;
+  clip-path: polygon(0 0, calc(100% - 0.55rem) 0, 100% 0.55rem, 100% 100%, 0.55rem 100%, 0 calc(100% - 0.55rem));
+}
+
+/* Title, a rule, the date, and the barcode along the bottom. */
+.utc-marquee-details {
+  display: flex;
+  width: clamp(9.5rem, 12vw, 12.5rem);
+  flex-direction: column;
+  padding: clamp(0.75rem, 1vw, 1rem) clamp(0.85rem, 1.2vw, 1.25rem) clamp(0.7rem, 0.9vw, 0.9rem);
+}
+
+.utc-marquee-title {
+  display: block;
+  /* Two lines high, so every ticket's rule and date line up. */
+  min-height: calc(1.96em + 0.5rem);
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--utc-cobalt);
+  color: var(--utc-cobalt);
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.2vw, 1.3rem);
+  font-weight: 700;
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+
+.utc-marquee-date {
+  display: block;
+  margin-block: 0.6rem 0.75rem;
+  color: var(--utc-cobalt);
+  font-family: var(--font-mono);
+  font-size: clamp(0.75rem, 0.95vw, 1rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.utc-marquee-barcode {
+  display: block;
+  width: 100%;
+  height: clamp(1.4rem, 2vw, 2.1rem);
+  margin-top: auto;
+  fill: var(--ticket-ink);
 }
 
 @media (max-width: 900px) {
   .utc-marquee-wrap {
-    padding-bottom: 4rem;
+    padding-bottom: 3.5rem;
   }
 
   .utc-marquee-link {
@@ -93,7 +206,7 @@
     animation: none;
   }
 
-  /* Each poster once, to scroll through by hand. */
+  /* Each ticket once, to scroll through by hand. */
   .utc-marquee-group[aria-hidden],
   .utc-marquee-item[aria-hidden] {
     display: none;

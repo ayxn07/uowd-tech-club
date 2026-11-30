@@ -1,14 +1,46 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { EVENTS, type ClubEvent } from "./eventData";
+import { BARCODE_HEIGHT, barcodeBars } from "./eventBarcode";
+import { EVENTS, formatEventDate, type ClubEvent } from "./eventData";
 import "./EventMarquee.css";
 
-// Each copy of the list repeats the posters until it holds at least this
+// Each copy of the list repeats the tickets until it holds at least this
 // many, so it is wider than any screen and the band never shows an end.
-const MIN_POSTERS = 16;
-// Seconds each poster takes to pass, so the speed holds whatever the count.
-const SECONDS_PER_POSTER = 3.3;
+const MIN_TICKETS = 10;
+// Seconds each ticket takes to pass, so the speed holds whatever the count.
+const SECONDS_PER_TICKET = 5.5;
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/** A small ticket for one event: its poster as the stub, past a dashed
+    perforation its title and date, and a barcode drawn from its slug. */
+function MiniTicket({ event }: { event: ClubEvent }) {
+  return (
+    <span className="utc-marquee-ticket">
+      <span className="utc-marquee-stub">
+        <Image
+          src={`/images/events/posters/${event.slug}.webp`}
+          alt=""
+          width={900}
+          height={1350}
+          sizes="8rem"
+          className="utc-marquee-poster"
+        />
+      </span>
+      <span className="utc-marquee-details">
+        <span className="utc-marquee-title">{event.title}</span>
+        <time className="utc-marquee-date" dateTime={event.date}>{formatEventDate(event.date)}</time>
+        {/* The main ticket's barcode, turned to run across. */}
+        <svg className="utc-marquee-barcode" viewBox={`0 0 ${BARCODE_HEIGHT} 82`} preserveAspectRatio="none" aria-hidden="true">
+          {barcodeBars(event.slug).map((bar) => (
+            <rect key={bar.y} x={bar.y} y="0" width={bar.height} height="82" />
+          ))}
+        </svg>
+      </span>
+    </span>
+  );
+}
 
 function MarqueeItems({ events, count, copy }: { events: readonly ClubEvent[]; count: number; copy: boolean }) {
   return (
@@ -19,14 +51,7 @@ function MarqueeItems({ events, count, copy }: { events: readonly ClubEvent[]; c
         return (
           <li key={`${event.slug}-${index}`} className="utc-marquee-item" aria-hidden={(!copy && repeat) || undefined}>
             <Link href={`/events/${event.slug}`} className="utc-marquee-link" tabIndex={repeat ? -1 : undefined}>
-              <Image
-                src={`/images/events/posters/${event.slug}.webp`}
-                alt={`${event.title} ${event.type.toLowerCase()} poster`}
-                width={900}
-                height={1350}
-                sizes="12rem"
-                className="utc-marquee-poster"
-              />
+              <MiniTicket event={event} />
             </Link>
           </li>
         );
@@ -36,26 +61,36 @@ function MarqueeItems({ events, count, copy }: { events: readonly ClubEvent[]; c
 }
 
 /**
- * The other upcoming events' posters, scrolling past endlessly in a band:
- * from the one after `current` round to the one before it, over and over.
- * The list is drawn twice, each copy as wide as the screen or more, so
+ * The other upcoming events as small tickets, scrolling past endlessly in a
+ * band: from the one after `current` round to the one before it, over and
+ * over. The list is drawn twice, each copy as wide as the screen or more, so
  * moving the track by one copy's width loops without a seam.
  */
 export function EventMarquee({ current }: { current: string }) {
   const at = EVENTS.findIndex((event) => event.slug === current);
   const others = EVENTS.slice(at + 1).concat(EVENTS.slice(0, Math.max(at, 0)));
   if (!others.length) return null;
-  const run = Array.from({ length: Math.ceil(MIN_POSTERS / others.length) }, () => others).flat();
-  const speed = { "--marquee-duration": `${(run.length * SECONDS_PER_POSTER).toFixed(1)}s` } as CSSProperties;
+  const run = Array.from({ length: Math.ceil(MIN_TICKETS / others.length) }, () => others).flat();
+  const speed = { "--marquee-duration": `${(run.length * SECONDS_PER_TICKET).toFixed(1)}s` } as CSSProperties;
 
   return (
     // The space below sits inside the wrapper, so the page (and its grid)
     // reaches down to the footer rather than the gap falling outside it.
     <div className="utc-marquee-wrap">
-      <section className="utc-marquee" aria-label="More upcoming events" style={speed}>
-        <div className="utc-marquee-track">
-          <MarqueeItems events={run} count={others.length} copy={false} />
-          <MarqueeItems events={run} count={others.length} copy />
+      <section aria-labelledby="utc-marquee-title">
+        <div className="utc-marquee-head">
+          <h2 id="utc-marquee-title" className="utc-marquee-heading">
+            <span aria-hidden="true">&gt;_ </span>More upcoming events
+          </h2>
+          <p className="utc-marquee-count">
+            {pad(others.length)} {others.length === 1 ? "session" : "sessions"}
+          </p>
+        </div>
+        <div className="utc-marquee" style={speed}>
+          <div className="utc-marquee-track">
+            <MarqueeItems events={run} count={others.length} copy={false} />
+            <MarqueeItems events={run} count={others.length} copy />
+          </div>
         </div>
       </section>
     </div>
