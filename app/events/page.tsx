@@ -5,6 +5,7 @@ import { EventCollection } from "@/components/events/EventCollection";
 import { EventArrow } from "@/components/events/EventCard";
 import { EVENTS, formatEventDate } from "@/components/events/eventData"; */
 import { InteractiveGrid } from "@/components/InteractiveGrid";
+import { EventsShowcase } from "@/components/events/EventsShowcase";
 
 export const metadata: Metadata = {
   title: "Events | UOWD Tech Club",
@@ -17,6 +18,18 @@ export default function EventsPage() {
   return (
     <main className="utc-events-page">
       <InteractiveGrid />
+      <div className="utc-events-container utc-events-showcase">
+        <header className="utc-events-intro">
+          <div>
+            <p className="utc-events-eyebrow">&gt;_ THE CLUB CALENDAR / UPCOMING</p>
+            <h1>Show up.<br />Build something<span className="hero-underscore" aria-hidden="true" /></h1>
+          </div>
+          <div className="utc-events-intro-note">
+            <p>New skills. Shared ideas. Something you can actually build. Pick a poster to open it, then click it for the details.</p>
+          </div>
+        </header>
+        <EventsShowcase />
+      </div>
       {/* <div className="utc-events-container">
         <header className="utc-events-intro">
           <div>
