@@ -20,7 +20,9 @@
      span them exactly. */
   --side: clamp(17rem, 25vw, 25rem);
   --gap: clamp(2rem, 4vw, 4.5rem);
-  --proj-w: clamp(10.5rem, 16vw, 17rem);
+  /* As big as the column allows, while the projector (0.85 of its width
+     tall, under its drop) and the arrows below it still fit the stage. */
+  --proj-w: clamp(10.5rem, min(20vw, var(--stage-h) * 1.03 - 5.3rem), 21rem);
   /* The screen takes about four fifths of the height left over, so it sits
      with room around it rather than filling the space. */
   --stage-h: clamp(
@@ -158,9 +160,11 @@
   transform: translateX(5px);
 }
 
+/* In line with the left end of the projector's base (12/200 of its width in). */
 .utc-reel-arrows {
   display: flex;
   gap: 0.75rem;
+  padding-left: calc(var(--proj-w) * 0.06);
 }
 
 /* Square buttons with the brand cut: a white outline that fills on hover. */
@@ -431,6 +435,7 @@
 
   .utc-reel-arrows {
     justify-content: flex-end;
+    padding-left: 0;
   }
 
   .utc-reel-slide {
