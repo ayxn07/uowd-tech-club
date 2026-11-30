@@ -20,7 +20,6 @@
    one-line title lines up with the middle of a two-line one. */
 .utc-deck-details-frame {
   display: grid;
-  margin-top: clamp(1.25rem, 3vw, 2.25rem);
 }
 
 .utc-deck-details {
@@ -251,10 +250,6 @@
     align-content: start;
     gap: 2.5rem;
     min-height: 0;
-  }
-
-  .utc-deck-details-frame {
-    margin-top: 1rem;
   }
 
   .utc-deck-controls {

@@ -172,8 +172,6 @@ export function EventDeck() {
       style={cut}
     >
       <div className="utc-deck-copy">
-        <p className="utc-events-eyebrow">&gt;_ THE CLUB CALENDAR / UPCOMING</p>
-
         {/* Every event's details sit invisibly in the same spot, so this area
             is always as tall as the longest title and the controls below never
             move. The current event's details sit on top, centred in it. */}
