@@ -148,7 +148,7 @@ function StartupAnimation() {
       <div className="startup-center">
         <div ref={markRef} className="startup-mark" aria-hidden>
           <IntroPieces />
-          <div className="startup-mark-tint">
+          <div className="startup-mark-tint" style={{ position: "absolute", inset: 0, opacity: 0 }}>
             <UtcMark className="startup-mark-svg" />
           </div>
         </div>
@@ -169,7 +169,10 @@ function IntroPieces() {
   const view = UTC_MARK_VIEWBOX;
   const percent = (value: number, total: number) => `${(value / total) * 100}%`;
   return (
-    <div className="startup-mark-pieces">
+    // Layout lives inline, not in globals.css: if a stale or late stylesheet
+    // leaves these unstyled, each SVG would fall back to 300×150 and the mark
+    // would spill over the frame's corners.
+    <div className="startup-mark-pieces" style={{ position: "relative", aspectRatio: `${view.width} / ${view.height}` }}>
       {UTC_MARK_PIECES.map((piece, index) => {
         // A small margin keeps each window from shaving the shape's
         // anti-aliased edges, which sit exactly on its bounding box.
@@ -180,6 +183,8 @@ function IntroPieces() {
           piece.box[3] + PIECE_MARGIN * 2,
         ];
         const style = {
+          position: "absolute",
+          overflow: "hidden",
           left: percent(x - view.x, view.width),
           top: percent(y - view.y, view.height),
           width: percent(width, view.width),
@@ -188,8 +193,8 @@ function IntroPieces() {
         } as CSSProperties;
         return (
           <span className="startup-piece" style={style} key={piece.points}>
-            <span className="startup-piece-inner">
-              <svg viewBox={`${x} ${y} ${width} ${height}`} fill="currentColor">
+            <span className="startup-piece-inner" style={{ display: "block", width: "100%", height: "100%" }}>
+              <svg viewBox={`${x} ${y} ${width} ${height}`} width="100%" height="100%" fill="currentColor">
                 <polygon points={piece.points} />
               </svg>
             </span>
