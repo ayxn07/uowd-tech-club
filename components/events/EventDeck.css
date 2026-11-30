@@ -143,7 +143,7 @@
   background: var(--utc-cobalt);
   color: #ffffff;
   font-family: var(--font-mono);
-  font-size: min(1rem, var(--stage-h) * 0.04);
+  font-size: min(1rem * var(--copy-scale), var(--stage-h) * 0.04 * var(--copy-scale));
   font-weight: 500;
   letter-spacing: 0.1em;
   text-decoration: none;
@@ -164,6 +164,8 @@
 .utc-reel-arrows {
   display: flex;
   gap: 0.75rem;
+  /* As long as the projector's base: from 12/200 to 152/200 of its width. */
+  width: calc(var(--proj-w) * 0.76);
   padding-left: calc(var(--proj-w) * 0.06);
 }
 
@@ -173,7 +175,8 @@
   --arrow-cut: 0.85rem;
   position: relative;
   display: grid;
-  width: 3.5rem;
+  flex: 1 1 0;
+  min-width: 0;
   height: 3.5rem;
   place-items: center;
   border: 0;
@@ -275,13 +278,17 @@
   padding-left: calc(var(--stage-h) * 0.075);
   border-left: 2px dashed var(--ink);
   container-type: inline-size;
+  /* The ticket's copy, a touch larger than the screen's base sizes. It scales
+     the size and height caps only, never the fit-the-column limits, so a
+     narrow column still shrinks the copy rather than overflowing. */
+  --copy-scale: 1.08;
 }
 
 .utc-reel-eyebrow {
   color: var(--utc-cobalt);
   font-family: var(--font-mono);
   /* One line, shrinking to fit its column if it must. */
-  font-size: min(1.15rem, var(--stage-h) * 0.04, 100cqi / 19);
+  font-size: min(1.15rem * var(--copy-scale), var(--stage-h) * 0.04 * var(--copy-scale), 100cqi / 19);
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -296,7 +303,7 @@
   border-bottom: 2px solid var(--ink);
   color: var(--utc-cobalt);
   font-family: var(--font-display);
-  font-size: min(100cqi / (var(--word) * 0.64), var(--stage-h) * 0.15, 6.25rem);
+  font-size: min(100cqi / (var(--word) * 0.64), var(--stage-h) * 0.15 * var(--copy-scale), 6.25rem * var(--copy-scale));
   font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.01em;
@@ -309,7 +316,7 @@
   margin-top: calc(var(--stage-h) * 0.035);
   color: var(--utc-cobalt);
   font-family: var(--font-mono);
-  font-size: min(1.6rem, var(--stage-h) * 0.055, 100cqi / 12.5);
+  font-size: min(1.6rem * var(--copy-scale), var(--stage-h) * 0.055 * var(--copy-scale), 100cqi / 12.5);
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -450,7 +457,14 @@
 
   .utc-reel-arrows {
     justify-content: flex-end;
+    width: auto;
     padding-left: 0;
+  }
+
+  /* No projector to line up with here, so the arrows stay square. */
+  .utc-reel-arrow {
+    flex: none;
+    width: 3.5rem;
   }
 
   .utc-reel-slide {
@@ -470,18 +484,18 @@
   }
 
   .utc-reel-eyebrow {
-    font-size: 0.75rem;
+    font-size: calc(0.75rem * var(--copy-scale));
     white-space: normal;
   }
 
   .utc-reel-title {
-    font-size: min(100cqi / (var(--word) * 0.64), 3rem);
+    font-size: min(100cqi / (var(--word) * 0.64), 3rem * var(--copy-scale));
   }
 
   .utc-reel-cta {
     gap: 0.6rem;
     padding: 0.75rem 1rem;
-    font-size: 0.8125rem;
+    font-size: calc(0.8125rem * var(--copy-scale));
   }
 
   .utc-reel-strip {
