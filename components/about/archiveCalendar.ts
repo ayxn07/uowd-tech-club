@@ -82,6 +82,21 @@ export function selectionForMonth(
   };
 }
 
+// Step one month across the whole archive, crossing into the neighbouring
+// academic year (and its term) when the current year runs out. Returns null
+// only at the very first or last month of the archive.
+export function adjacentMonthSelection(
+  years: readonly AcademicYear[],
+  events: readonly HistoryEvent[],
+  month: string,
+  direction: -1 | 1,
+): ArchiveSelection | null {
+  const timeline = years.flatMap((year) => academicMonths(year).map((m) => ({ year, month: m })));
+  const index = timeline.findIndex((entry) => entry.month === month);
+  const next = index === -1 ? undefined : timeline[index + direction];
+  return next ? selectionForMonth(next.year, events, next.month) : null;
+}
+
 export function selectionForYear(year: AcademicYear, events: readonly HistoryEvent[]): ArchiveSelection {
   const featured = events.find((event) => event.id === year.featuredEventId);
   const selection = selectionForMonth(year, events, featured?.date.slice(0, 7) ?? academicMonths(year)[0]);

@@ -6,6 +6,7 @@ import { HISTORY_EVENTS, HISTORY_YEARS } from "./clubHistory";
 import {
   TERMS,
   academicMonths,
+  adjacentMonthSelection,
   calendarDays,
   eventsInMonth,
   eventsOnDate,
@@ -48,7 +49,8 @@ export function HistoryCalendar() {
   const [view, setView] = useState<"grid" | "list">("grid");
   const year = HISTORY_YEARS.find((year) => year.id === selection.yearId)!;
   const months = academicMonths(year);
-  const monthIndex = months.indexOf(selection.month);
+  const previousMonth = adjacentMonthSelection(HISTORY_YEARS, HISTORY_EVENTS, selection.month, -1);
+  const nextMonth = adjacentMonthSelection(HISTORY_YEARS, HISTORY_EVENTS, selection.month, 1);
   const monthEvents = eventsInMonth(HISTORY_EVENTS, selection.month);
   const selectedEvent = monthEvents.find((event) => event.id === selection.eventId);
   const sameDayEvents = selectedEvent ? eventsOnDate(monthEvents, selectedEvent.date) : [];
@@ -59,11 +61,6 @@ export function HistoryCalendar() {
   const term = termForMonth(selection.month);
   const days = calendarDays(selection.month);
   const weeks = Array.from({ length: days.length / 7 }, (_, index) => days.slice(index * 7, index * 7 + 7));
-
-  function moveMonth(direction: number) {
-    const month = months[monthIndex + direction];
-    if (month) setSelection(selectionForMonth(year, HISTORY_EVENTS, month));
-  }
 
   function selectEvent(id: string) {
     setSelection((current) => ({ ...current, eventId: id }));
@@ -130,8 +127,8 @@ export function HistoryCalendar() {
                 </select>
               </label>
               <div className="utc-archive-month-buttons">
-                <button type="button" aria-label="Previous month" disabled={monthIndex === 0} onClick={() => moveMonth(-1)}>←</button>
-                <button type="button" aria-label="Next month" disabled={monthIndex === months.length - 1} onClick={() => moveMonth(1)}>→</button>
+                <button type="button" aria-label="Previous month" disabled={!previousMonth} onClick={() => previousMonth && setSelection(previousMonth)}>←</button>
+                <button type="button" aria-label="Next month" disabled={!nextMonth} onClick={() => nextMonth && setSelection(nextMonth)}>→</button>
               </div>
             </div>
           </div>

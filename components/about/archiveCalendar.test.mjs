@@ -4,6 +4,7 @@ import { HISTORY_EVENTS, HISTORY_YEARS } from "./clubHistory.ts";
 import {
   TERMS,
   academicMonths,
+  adjacentMonthSelection,
   calendarDays,
   eventsInMonth,
   eventsOnDate,
@@ -103,4 +104,19 @@ test("archive records have unique IDs, valid source dates and a single academic 
   for (const year of HISTORY_YEARS) {
     assert.ok(HISTORY_EVENTS.some(({ id }) => id === year.featuredEventId));
   }
+});
+
+test("month arrows cross academic years and only stop at the ends of the archive", () => {
+  const forward = adjacentMonthSelection(HISTORY_YEARS, HISTORY_EVENTS, "2023-08", 1);
+  assert.equal(forward.yearId, "2023-24");
+  assert.equal(forward.month, "2023-09");
+  assert.equal(termForMonth(forward.month), "Autumn");
+
+  const back = adjacentMonthSelection(HISTORY_YEARS, HISTORY_EVENTS, "2023-09", -1);
+  assert.equal(back.yearId, "2022-23");
+  assert.equal(back.month, "2023-08");
+  assert.equal(termForMonth(back.month), "Spring");
+
+  assert.equal(adjacentMonthSelection(HISTORY_YEARS, HISTORY_EVENTS, academicMonths(HISTORY_YEARS[0])[0], -1), null);
+  assert.equal(adjacentMonthSelection(HISTORY_YEARS, HISTORY_EVENTS, academicMonths(HISTORY_YEARS.at(-1))[11], 1), null);
 });

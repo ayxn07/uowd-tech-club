@@ -238,14 +238,14 @@ test("every month renders complete event titles in grid and list views", () => {
   }
 });
 
-test("empty months display an honest empty state and year boundaries disable navigation", () => {
+test("empty months display an honest empty state and only the archive's ends disable navigation", () => {
   const { render, button, text } = calendarHarness();
   let nodes = render();
   button(nodes, "2023–24").props.onClick();
   nodes = render();
   button(nodes, "Autumn").props.onClick();
   nodes = render();
-  assert.equal(button(nodes, "Previous month").props.disabled, true);
+  assert.equal(button(nodes, "Previous month").props.disabled, false);
   assert.equal(text(nodes.find(({ props }) => props.id === "utc-archive-event-title")), "A quieter chapter.");
   assert.match(text(nodes.find(({ props }) => props.className === "utc-archive-event-description")), /Not every month has a recorded event/);
   assert.equal(nodes.find(({ props }) => props.id === "utc-archive-event").props["data-single-event"], undefined);
@@ -253,6 +253,38 @@ test("empty months display an honest empty state and year boundaries disable nav
 
   nodes.find(({ type }) => type === "select").props.onChange({ target: { value: "2024-08" } });
   nodes = render();
-  assert.equal(button(nodes, "Next month").props.disabled, true);
+  assert.equal(button(nodes, "Next month").props.disabled, false);
   assert.equal(text(nodes.find(({ props }) => props.id === "utc-archive-month")), "August 2024");
+
+  button(nodes, "2022–23").props.onClick();
+  nodes = render();
+  nodes.find(({ type }) => type === "select").props.onChange({ target: { value: "2022-09" } });
+  nodes = render();
+  assert.equal(button(nodes, "Previous month").props.disabled, true);
+
+  button(nodes, "2025–26").props.onClick();
+  nodes = render();
+  nodes.find(({ type }) => type === "select").props.onChange({ target: { value: "2026-08" } });
+  nodes = render();
+  assert.equal(button(nodes, "Next month").props.disabled, true);
+});
+
+test("the next-month arrow moves from August into the next academic year's Autumn term", () => {
+  const { render, button, text } = calendarHarness();
+  let nodes = render();
+  button(nodes, "2022–23").props.onClick();
+  nodes = render();
+  button(nodes, "Spring").props.onClick();
+  nodes = render();
+  while (text(nodes.find(({ props }) => props.id === "utc-archive-month")) !== "August 2023") {
+    button(nodes, "Next month").props.onClick();
+    nodes = render();
+  }
+  const next = button(nodes, "Next month");
+  assert.ok(!next.props.disabled);
+  next.props.onClick();
+  nodes = render();
+  assert.equal(text(nodes.find(({ props }) => props.id === "utc-archive-month")), "September 2023");
+  assert.equal(button(nodes, "2023–24").props["aria-pressed"], true);
+  assert.equal(button(nodes, "Autumn").props["aria-pressed"], true);
 });
