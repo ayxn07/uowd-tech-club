@@ -23,7 +23,7 @@
   height: calc((100% - var(--teams-content-offset)) * 1.1229);
   background:
     linear-gradient(180deg, rgb(16 66 214 / 0.35), rgb(16 66 214 / 0.16) 28%, rgb(16 66 214 / 0.05) 50%, transparent 75%),
-    url("/images/teams/teams-panorama-backdrop.png") center / 100% 100% no-repeat;
+    url("/images/teams/teams-panorama-backdrop.webp") center / 100% 100% no-repeat;
   pointer-events: none;
 }
 

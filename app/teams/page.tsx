@@ -1,5 +1,5 @@
 ﻿import type { Metadata } from "next";
-import Image from "next/image";
+import { preload } from "react-dom";
 import { InteractiveGrid } from "@/components/InteractiveGrid";
 import { TeamsHeading } from "@/components/teams/TeamsHeading";
 import { TeamMenu } from "@/components/teams/TeamMenu";
@@ -23,11 +23,19 @@ import { ProjectsTeam } from "@/components/teams/ProjectsTeam";
 import { ResearchOutreachTeam } from "@/components/teams/ResearchOutreachTeam";
 import "./teams.css";
 
+const CUTOUT = "/images/teams/utc-team-cutout-2026-27";
+const CUTOUT_WIDTHS = [960, 1440, 1920, 2560, 3200, 3840];
+// Mirrors .utc-teams-cutout's width in teams.css.
+const CUTOUT_SIZES = "(max-width: 700px) 100vw, min(calc(max(calc(100vh - 3.75rem), 50.12vw) * 1.1093), 96vw)";
+
 export const metadata: Metadata = {
   title: "Teams | UOWD Tech Club",
 };
 
 export default function TeamsPage() {
+  // The backdrop is a CSS background, which the browser would otherwise only
+  // find after the stylesheet loads. Fetch it alongside the HTML instead.
+  preload("/images/teams/teams-panorama-backdrop.webp", { as: "image", fetchPriority: "high" });
   return (
     <main className="utc-teams">
       {/* The navbar only shows over the hero; it stays hidden for the sections below. */}
@@ -35,15 +43,20 @@ export default function TeamsPage() {
         <div className="utc-teams-backdrop" aria-hidden="true" />
         <h1 id="teams-heading" className="sr-only">Meet the team — 2026–27</h1>
         <TeamsHeading />
-        <Image
+        {/* Pre-sized WebP copies of the 27 MB, 6000px PNG, so the browser
+            picks the smallest one that is sharp at the photo's displayed
+            width. They are static files: nothing is resized on request. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
           className="utc-teams-cutout"
-          src="/images/teams/utc-team-cutout-2026-27.png"
+          src={`${CUTOUT}-1920.webp`}
+          srcSet={CUTOUT_WIDTHS.map((width) => `${CUTOUT}-${width}.webp ${width}w`).join(", ")}
+          sizes={CUTOUT_SIZES}
           alt="The fourteen members of the 2026–27 UOWD Tech Club team."
           width={6000}
           height={3375}
           loading="eager"
           fetchPriority="high"
-          unoptimized
         />
         <div className="utc-teams-bottom-fade" aria-hidden="true" />
       </section>
