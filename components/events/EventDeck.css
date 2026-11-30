@@ -16,7 +16,8 @@
 }
 
 /* All events' details share one grid cell: the hidden copies set the
-   height (the longest title), the current one sits along the bottom. */
+   height (the longest title), the current one is centred in it, so a
+   one-line title lines up with the middle of a two-line one. */
 .utc-deck-details-frame {
   display: grid;
   margin-top: clamp(1.25rem, 3vw, 2.25rem);
@@ -33,7 +34,7 @@
 }
 
 .utc-deck-current {
-  align-self: end;
+  align-self: center;
 }
 
 /* The big index, drawn as an outline. */

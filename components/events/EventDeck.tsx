@@ -168,7 +168,7 @@ export function EventDeck() {
 
         {/* Every event's details sit invisibly in the same spot, so this area
             is always as tall as the longest title and the controls below never
-            move. The current event's details sit on top, along the bottom. */}
+            move. The current event's details sit on top, centred in it. */}
         <div className="utc-deck-details-frame">
           {EVENTS.map((item, index) => (
             <div key={item.slug} className="utc-deck-details utc-deck-sizer" aria-hidden="true">
