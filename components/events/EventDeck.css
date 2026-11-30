@@ -167,7 +167,8 @@
   padding-left: calc(var(--proj-w) * 0.06);
 }
 
-/* Square buttons with the brand cut: a white outline that fills on hover. */
+/* Square white buttons with the brand cut. On hover the arrow nudges the way
+   it points, like the ticket's other buttons. */
 .utc-reel-arrow {
   --arrow-cut: 0.85rem;
   position: relative;
@@ -177,27 +178,10 @@
   place-items: center;
   border: 0;
   background: #ffffff;
-  color: #ffffff;
+  color: var(--utc-cobalt);
   cursor: pointer;
   clip-path: polygon(0 0, calc(100% - var(--arrow-cut)) 0, 100% var(--arrow-cut), 100% 100%, var(--arrow-cut) 100%, 0 calc(100% - var(--arrow-cut)));
-  transition: color 0.25s ease, transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
-}
-
-.utc-reel-arrow::before {
-  content: "";
-  position: absolute;
-  inset: 2px;
-  background: var(--utc-cobalt);
-  clip-path: polygon(0 0, calc(100% - var(--arrow-cut) + 1px) 0, 100% calc(var(--arrow-cut) - 1px), 100% 100%, calc(var(--arrow-cut) - 1px) 100%, 0 calc(100% - var(--arrow-cut) + 1px));
-  transition: opacity 0.25s ease;
-}
-
-.utc-reel-arrow:hover {
-  color: var(--utc-cobalt);
-}
-
-.utc-reel-arrow:hover::before {
-  opacity: 0;
+  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 
 .utc-reel-arrow:active {
@@ -212,6 +196,15 @@
   stroke: currentColor;
   stroke-width: 1.8;
   stroke-linecap: square;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.utc-reel-arrow:first-child:hover svg {
+  transform: translateX(-5px);
+}
+
+.utc-reel-arrow:last-child:hover svg {
+  transform: translateX(5px);
 }
 
 /* The screen: a white ticket with all four corners cut. */
