@@ -926,6 +926,13 @@ const StickerPeel = ({
     };
 
     const onPointerMove = event => {
+      // Measuring the parent forces a style recalc mid-frame, which stalls
+      // drags elsewhere on the page. Off screen, the pointer can't be near
+      // the sticker anyway.
+      if (!visible) {
+        state.pointer.inside = false;
+        return;
+      }
       const point = toParent(event);
       state.pointer.x = point.x;
       state.pointer.y = point.y;
