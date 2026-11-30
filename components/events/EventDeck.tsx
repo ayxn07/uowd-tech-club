@@ -10,7 +10,7 @@ import { FAN_SIZE, depthOf, fanPose, fanWidth, spreadFor, stepBetween, wrapsDuri
 import "./EventDeck.css";
 
 const COUNT = EVENTS.length;
-const MAX_CARD = 420;
+const MAX_CARD = 480;
 const SPRING: Transition = { type: "spring", stiffness: 170, damping: 24, mass: 0.9 };
 // The deal round the front of the deck: out, then in at its new place.
 const DEAL: Transition = { duration: 0.72, ease: [0.65, 0, 0.35, 1], times: [0, 0.45, 1] };
@@ -103,7 +103,7 @@ export function EventDeck() {
   const compact = stage.width > 0 && stage.width < 560;
   const spread = spreadFor(compact);
   const cardW = stage.width
-    ? Math.round(Math.min(MAX_CARD, stage.width / fanWidth(COUNT, spread), stage.height * 0.6 * 0.75))
+    ? Math.round(Math.min(MAX_CARD, stage.width / fanWidth(COUNT, spread), stage.height * 0.65 * 0.75))
     : 0;
   const cardH = Math.round((cardW * 4) / 3);
   const step = stepBetween(previous, active, COUNT);

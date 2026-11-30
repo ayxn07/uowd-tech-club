@@ -64,6 +64,13 @@ test("all six upcoming events show in the fan; any more wait hidden behind the l
   assert.equal(fanWidth(8, spread), fanWidth(6, spread));
 });
 
+test("the top card leads: each card behind is clearly smaller, down to about half size", () => {
+  const spread = spreadFor(false);
+  assert.ok(fanPose(1, spread).scale <= 0.9);
+  const last = fanPose(5, spread).scale;
+  assert.ok(last > 0.45 && last < 0.6);
+});
+
 test("six cards fan out within about two card widths, so the cards stay large", () => {
   assert.ok(fanWidth(6, spreadFor(false)) < 2.2);
   assert.ok(fanWidth(6, spreadFor(true)) < 1.8);
