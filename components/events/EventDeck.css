@@ -378,13 +378,35 @@
   opacity: 1;
 }
 
+/* The border is a ring cut from the frame's own outline, so it follows the
+   cut corners too. The inner edge sits the border's width in all round; on
+   the 45° cuts that moves each end along by (√2 − 1) × the width. */
 .utc-reel-frame[aria-current]::before {
+  --frame-cut: 0.7rem;
+  --ring: 3px;
+  --slant: calc(var(--ring) * 0.4142);
   content: "";
   position: absolute;
   z-index: 2;
   inset: 0;
-  border: 3px solid #ffffff;
-  clip-path: inherit;
+  background: #ffffff;
+  clip-path: polygon(
+    evenodd,
+    0 0,
+    calc(100% - var(--frame-cut)) 0,
+    100% var(--frame-cut),
+    100% 100%,
+    var(--frame-cut) 100%,
+    0 calc(100% - var(--frame-cut)),
+    0 0,
+    var(--ring) var(--ring),
+    var(--ring) calc(100% - var(--frame-cut) - var(--slant)),
+    calc(var(--frame-cut) + var(--slant)) calc(100% - var(--ring)),
+    calc(100% - var(--ring)) calc(100% - var(--ring)),
+    calc(100% - var(--ring)) calc(var(--frame-cut) + var(--slant)),
+    calc(100% - var(--frame-cut) - var(--slant)) var(--ring),
+    var(--ring) var(--ring)
+  );
   pointer-events: none;
 }
 
