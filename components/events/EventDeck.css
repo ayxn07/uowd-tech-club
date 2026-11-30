@@ -70,13 +70,13 @@
   margin-top: 2rem;
 }
 
-/* White tab with the brand cut, like the other calls to action. */
+/* Brand light-blue tab (#b3e4fc, as on the Teams and About pages) with the brand cut. */
 .utc-deck-cta {
   display: inline-flex;
   align-items: center;
   gap: 0.9rem;
   padding: 1rem 1.6rem;
-  background: #ffffff;
+  background: #b3e4fc;
   color: var(--utc-cobalt);
   font-family: var(--font-mono);
   font-size: 1rem;
