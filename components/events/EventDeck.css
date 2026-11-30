@@ -78,8 +78,8 @@
 
 /* From the lens, its whole height (its front edge is 89% across the
    projector and runs 0.5 to 0.81 of the projector's width below its top),
-   to the screen's left edge, widening to meet the top and bottom corners of
-   that edge. Placed in the projector's column, so it moves with it when the
+   to the screen's left edge, widening to its full height: the top-left and
+   bottom-left corners of the ticket's outline, past its cut corners. Placed in the projector's column, so it moves with it when the
    two columns are centred in the page. */
 .utc-reel-beam {
   --lens-x: calc(var(--proj-w) * 0.89);
@@ -100,8 +100,8 @@
     linear-gradient(90deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.16) 65%, rgb(255 255 255 / 0.1));
   clip-path: polygon(
     0 calc(var(--lens-y) - var(--lens-r)),
-    100% var(--cut),
-    100% calc(100% - var(--cut)),
+    100% 0,
+    100% 100%,
     0 calc(var(--lens-y) + var(--lens-r))
   );
   pointer-events: none;
