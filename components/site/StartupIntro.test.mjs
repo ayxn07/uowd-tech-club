@@ -33,7 +33,11 @@ function loadIntro(storage = new Map(), storageDisabled = false) {
     module: compiledModule, exports: compiledModule.exports,
     require(name) {
       if (name === "react/jsx-runtime") return { jsx, jsxs: jsx };
-      if (name === "@/components/brand/UtcMark") return { UtcMark: () => null };
+      if (name === "@/components/brand/UtcMark") return {
+        UtcMark: () => null,
+        UTC_MARK_PIECES: [],
+        UTC_MARK_VIEWBOX: { x: 0, y: 0, width: 1, height: 1 },
+      };
       if (name === "./motionEvents") return { STARTUP_INTRO_FINISHED_EVENT };
       if (name === "react") return {
         useState: (initial) => {

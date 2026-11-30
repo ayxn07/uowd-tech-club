@@ -85,6 +85,7 @@ function harness({ fine = true, forced = false, documentHeight = 3200 } = {}) {
         useEffect: (callback) => { effect = callback; },
       };
       if (name === "./scrollbarGeometry") return geometry;
+      if (name === "./motionEvents") return { STARTUP_INTRO_FINISHED_EVENT: "utc:startup-intro-finished" };
       if (name === "./AdaptiveScrollbar.css") return {};
       throw new Error(`Unexpected import: ${name}`);
     },
@@ -93,6 +94,7 @@ function harness({ fine = true, forced = false, documentHeight = 3200 } = {}) {
       documentElement: root, body: {},
       elementsFromPoint: (x, y) => [track, typeof hit === "function" ? hit(x, y) : hit],
       querySelectorAll: () => surfaces,
+      querySelector: () => null,
     },
     window,
     getComputedStyle: (element) => ({ backgroundColor: element.backgroundColor }),

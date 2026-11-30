@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { STARTUP_INTRO_FINISHED_EVENT } from "./motionEvents";
 import { getScrollbarMetrics } from "./scrollbarGeometry";
 import "./AdaptiveScrollbar.css";
 
@@ -102,7 +103,20 @@ export function AdaptiveScrollbar() {
     }
 
     function schedule() {
+      // The intro covers the page; sample once it has gone.
+      if (document.querySelector(".startup-intro[data-playing]")) return;
       if (!frame) frame = requestAnimationFrame(update);
+    }
+
+    // Grid cells flash a hover highlight on every mouse move. Only a change
+    // to a cell's fill, or to anything else's class, can recolour the rail.
+    function mutated(records?: MutationRecord[]) {
+      const relevant = !records || records.some((record) => {
+        const target = record.target as Element;
+        if (record.type !== "attributes" || !target.classList?.contains("block")) return true;
+        return /\bfill\b/.test(record.oldValue ?? "") !== target.classList.contains("fill");
+      });
+      if (relevant) schedule();
     }
 
     function scrollToPointer(clientY: number) {
@@ -159,16 +173,18 @@ export function AdaptiveScrollbar() {
     resize.observe(root);
     resize.observe(document.body);
     // Layouts persist across navigation; refresh for the new route's content.
-    const mutations = new MutationObserver(schedule);
+    const mutations = new MutationObserver(mutated);
     mutations.observe(document.body, {
       childList: true,
       subtree: true,
       attributes: true,
       attributeFilter: ["class"],
+      attributeOldValue: true,
     });
     document.addEventListener("transitionend", schedule);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    window.addEventListener(STARTUP_INTRO_FINISHED_EVENT, schedule);
     window.addEventListener("blur", stopDrag);
     track.addEventListener("pointerdown", pointerDown);
     track.addEventListener("pointermove", pointerMove);
@@ -187,6 +203,7 @@ export function AdaptiveScrollbar() {
       document.removeEventListener("transitionend", schedule);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      window.removeEventListener(STARTUP_INTRO_FINISHED_EVENT, schedule);
       window.removeEventListener("blur", stopDrag);
       track.removeEventListener("pointerdown", pointerDown);
       track.removeEventListener("pointermove", pointerMove);

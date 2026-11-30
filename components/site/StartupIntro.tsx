@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { UtcMark } from "@/components/brand/UtcMark";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { UTC_MARK_PIECES, UTC_MARK_VIEWBOX, UtcMark } from "@/components/brand/UtcMark";
 import { STARTUP_INTRO_FINISHED_EVENT } from "./motionEvents";
 
 const HOLD_MS = 1450;
+const PIECE_MARGIN = 3;
 const DOCK_MS = 1100;
 // This guard lasts only for the current document. A refresh creates a fresh
 // module instance and plays the intro again; client navigation does not.
@@ -72,19 +73,27 @@ function StartupAnimation() {
         const y = to.top + to.height / 2 - (from.top + from.height / 2);
         const scale = to.width / from.width;
         const destination = `translate(${x}px, ${y}px) scale(${scale})`;
-        const docking = mark.animate(
-          [
-            { transform: "translate(0, 0) scale(1)", color: "#ffffff" },
-            { transform: destination, color: getComputedStyle(target).color },
-          ],
-          {
-            delay: HOLD_MS,
-            duration: DOCK_MS,
-            easing: "cubic-bezier(0.76, 0, 0.24, 1)",
-            fill: "forwards",
-          },
+        const docking = {
+          delay: HOLD_MS,
+          duration: DOCK_MS,
+          easing: "cubic-bezier(0.76, 0, 0.24, 1)",
+          fill: "forwards",
+        } as const;
+        // Transform and opacity only, so the browser's compositor runs the
+        // move even while the page underneath is still busy starting up.
+        // Animating `color` would pin the whole move to the main thread.
+        const move = mark.animate(
+          [{ transform: "translate(0, 0) scale(1)" }, { transform: destination }],
+          docking,
         );
-        animations.push(docking);
+        animations.push(move);
+
+        // The white mark turns navbar-coloured by fading in a tinted copy.
+        const tint = root.querySelector<HTMLElement>(".startup-mark-tint");
+        if (tint) {
+          tint.style.color = getComputedStyle(target).color;
+          animations.push(tint.animate([{ opacity: 0 }, { opacity: 1 }], docking));
+        }
 
         const backdrop = root.querySelector<HTMLElement>(".startup-backdrop");
         if (backdrop) {
@@ -100,7 +109,7 @@ function StartupAnimation() {
           ));
         }
 
-        docking.finished.then(dismiss).catch(() => {
+        move.finished.then(dismiss).catch(() => {
           // Cancellation is expected when skipping or unmounting.
         });
       } catch {
@@ -130,14 +139,63 @@ function StartupAnimation() {
   return (
     <div ref={rootRef} className="startup-intro">
       <div className="startup-backdrop" aria-hidden />
-      <div className="startup-frame" data-intro-detail aria-hidden />
+      {/* The fade-outs run on wrappers: an element with both its CSS
+          entrance and a scripted fade can't be animated by the compositor. */}
+      <div className="startup-frame-fade" data-intro-detail aria-hidden>
+        <div className="startup-frame" />
+      </div>
 
       <div className="startup-center">
         <div ref={markRef} className="startup-mark" aria-hidden>
-          <UtcMark className="startup-mark-svg" />
+          <IntroPieces />
+          <div className="startup-mark-tint">
+            <UtcMark className="startup-mark-svg" />
+          </div>
         </div>
-        <p className="startup-wordmark" data-intro-detail>UOWD TECH CLUB</p>
+        <div data-intro-detail>
+          <p className="startup-wordmark">UOWD TECH CLUB</p>
+        </div>
       </div>
+    </div>
+  );
+}
+
+// The mark's pieces as separate boxes laid over the mark's own area, each in
+// its own SVG. Each piece rises into view through a window that sweeps up
+// over it. Both moves are transforms on HTML elements, which the compositor
+// can run while the page underneath is still hydrating; animating the SVG
+// shapes themselves (or a clip-path) would stall with the main thread.
+function IntroPieces() {
+  const view = UTC_MARK_VIEWBOX;
+  const percent = (value: number, total: number) => `${(value / total) * 100}%`;
+  return (
+    <div className="startup-mark-pieces">
+      {UTC_MARK_PIECES.map((piece, index) => {
+        // A small margin keeps each window from shaving the shape's
+        // anti-aliased edges, which sit exactly on its bounding box.
+        const [x, y, width, height] = [
+          piece.box[0] - PIECE_MARGIN,
+          piece.box[1] - PIECE_MARGIN,
+          piece.box[2] + PIECE_MARGIN * 2,
+          piece.box[3] + PIECE_MARGIN * 2,
+        ];
+        const style = {
+          left: percent(x - view.x, view.width),
+          top: percent(y - view.y, view.height),
+          width: percent(width, view.width),
+          height: percent(height, view.height),
+          "--piece-delay": `${index * 90}ms`,
+        } as CSSProperties;
+        return (
+          <span className="startup-piece" style={style} key={piece.points}>
+            <span className="startup-piece-inner">
+              <svg viewBox={`${x} ${y} ${width} ${height}`} fill="currentColor">
+                <polygon points={piece.points} />
+              </svg>
+            </span>
+          </span>
+        );
+      })}
     </div>
   );
 }

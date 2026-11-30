@@ -43,7 +43,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <style>{`
             .startup-intro { display: none !important; }
             body { overflow: auto !important; }
-            .site-shell { pointer-events: auto !important; }
             .site-brand { visibility: visible !important; }
           `}</style>
         </noscript>
