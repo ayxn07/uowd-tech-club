@@ -6,6 +6,10 @@ export type ClubEvent = {
   date: string;
   summary: string;
   description: string;
+  /** Three short lines for the "What you'll do" list on the event's page. */
+  steps: readonly [string, string, string];
+  /** Where "Register interest" goes, once a booking link is supplied. */
+  registerUrl?: string;
 };
 
 // The demo workshop lineup already shown on the homepage. Logistics and booking
@@ -19,6 +23,11 @@ export const EVENTS: readonly ClubEvent[] = [
     date: "2026-11-18",
     summary: "Turn an idea into a starting point with AI-assisted coding.",
     description: "Explore a different way to build: describe an idea, experiment with AI-generated code, and understand the result. A starting point for thinking about where AI fits into your development process.",
+    steps: [
+      "Turn an idea into a working starting point with AI",
+      "Experiment with AI-generated code and shape it",
+      "Understand the result and where AI fits your process",
+    ],
   },
   {
     slug: "git-github",
@@ -28,6 +37,11 @@ export const EVENTS: readonly ClubEvent[] = [
     date: "2026-11-25",
     summary: "Make changes. Keep track. Build better together.",
     description: "Get to know the tools behind collaborative development. Explore version control, repositories and the role Git and GitHub play in keeping a project organised as it grows.",
+    steps: [
+      "Learn what version control is and why it matters",
+      "Create a repository, commit changes and push them",
+      "Collaborate on one project with branches and pull requests",
+    ],
   },
   {
     slug: "ai-llms",
@@ -37,6 +51,11 @@ export const EVENTS: readonly ClubEvent[] = [
     date: "2026-12-02",
     summary: "Go beyond the prompt and explore large language models.",
     description: "Take a closer look at large language models and the ideas behind them. Explore how they relate to the wider world of AI, where they can help, and why understanding their limitations matters.",
+    steps: [
+      "Understand what LLMs are and how they work",
+      "Explore real use cases and practical applications",
+      "Discuss capabilities, limitations, and responsible use",
+    ],
   },
   {
     slug: "ai-101",
@@ -46,6 +65,11 @@ export const EVENTS: readonly ClubEvent[] = [
     date: "2026-12-09",
     summary: "Start with the fundamentals. Find your way into AI.",
     description: "Curious about artificial intelligence? Start with the core ideas, vocabulary and everyday applications that make the field easier to navigate. A first step towards exploring what you could build next.",
+    steps: [
+      "Learn the core ideas and vocabulary of AI",
+      "See where AI shows up in everyday applications",
+      "Take a first step towards building with AI",
+    ],
   },
   {
     slug: "python-basics",
@@ -55,6 +79,11 @@ export const EVENTS: readonly ClubEvent[] = [
     date: "2026-12-16",
     summary: "Write your first lines of Python. Make the computer do the boring part.",
     description: "Start programming with one of the most approachable languages there is. Get comfortable with variables, loops and functions, and finish with a small script that automates something real.",
+    steps: [
+      "Get comfortable with variables, loops and functions",
+      "Write and run your first Python programs",
+      "Finish with a small script that automates a real task",
+    ],
   },
   {
     slug: "prompt-engineering",
@@ -64,6 +93,11 @@ export const EVENTS: readonly ClubEvent[] = [
     date: "2027-01-13",
     summary: "Ask better. Get better answers from AI tools.",
     description: "Learn how to write prompts that get useful, reliable results. Explore structure, context and examples, and see why small changes in wording can make a big difference to what an AI model gives back.",
+    steps: [
+      "Structure prompts with context and examples",
+      "See how small changes in wording alter the answer",
+      "Write prompts that get useful, reliable results",
+    ],
   },
 ];
 
