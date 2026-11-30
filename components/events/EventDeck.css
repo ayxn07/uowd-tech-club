@@ -1,9 +1,17 @@
 /* Events page as a cinema: a projector at the top left throws the current
    event onto a white screen, a ticket with its poster as the stub; the
    controls sit under the projector, and a film strip of every event runs
-   along the bottom. Everything fits in one screen under the navbar. */
+   along the bottom. Everything fits in one screen under the navbar, the
+   strip running to the bottom edge of the screen. */
+
+/* The page is one screen less the header above it (measured in
+   EventDeck.tsx), so nothing is left showing below the strip. */
+.utc-events-page:has(.utc-reel) {
+  min-height: calc(100svh - var(--events-top, 3.75rem));
+}
+
 .utc-reel {
-  --nav-h: 4.9rem;
+  --nav-h: var(--events-top, 3.75rem);
   --pad-top: clamp(1.25rem, 4svh, 3rem);
   --row-gap: clamp(1.25rem, 4.5svh, 3.25rem);
   --frame-h: clamp(5rem, 13svh, 9rem);
@@ -403,8 +411,6 @@
     --frame-h: 5.5rem;
     /* What the ticket's spacing and type are sized from here. */
     --stage-h: 20rem;
-    min-height: 0;
-    padding-bottom: 3rem;
   }
 
   .utc-reel-stage {

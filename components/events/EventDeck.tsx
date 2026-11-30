@@ -4,7 +4,7 @@ import { motion, useReducedMotion, type PanInfo } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type RefObject } from "react";
 import { STARTUP_INTRO_FINISHED_EVENT } from "@/components/site/motionEvents";
 import { EVENTS, formatEventDate, formatEventDay } from "./eventData";
 import "./EventDeck.css";
@@ -33,6 +33,25 @@ function useIntroDone() {
     };
   }, []);
   return done;
+}
+
+/** Keeps `--events-top` on the events page at how far down the document it
+    starts (the header's height, less the overlap of its chipped corners), so
+    the page can be exactly one screen tall beneath the header. */
+function useEventsTop(ref: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const page = ref.current?.closest<HTMLElement>(".utc-events-page");
+    const header = document.querySelector<HTMLElement>(".site-header");
+    if (!page || !header) return;
+    const measure = () => page.style.setProperty("--events-top", `${page.getBoundingClientRect().top + window.scrollY}px`);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(header);
+    return () => {
+      observer.disconnect();
+      page.style.removeProperty("--events-top");
+    };
+  }, [ref]);
 }
 
 /** One reel: a ring with a cross of small squares for spokes, turning by `turns`. */
@@ -73,6 +92,8 @@ export function EventDeck() {
   const router = useRouter();
   const reduced = useReducedMotion() ?? false;
   const play = useIntroDone();
+  const sectionRef = useRef<HTMLElement>(null);
+  useEventsTop(sectionRef);
   // How far through the list the reels have wound: a step forward or back per move.
   // `moves` counts every change, so the beam knows whether it is first coming on.
   const [{ active, turns, moves }, setReel] = useState({ active: 0, turns: 0, moves: 0 });
@@ -115,6 +136,7 @@ export function EventDeck() {
 
   return (
     <section
+      ref={sectionRef}
       className="utc-reel"
       aria-roledescription="carousel"
       aria-label="Upcoming events"
