@@ -33,9 +33,9 @@
 .utc-reel-stage {
   position: relative;
   display: grid;
-  /* The screen keeps a ticket's proportions; the projector and screen
-     together sit centred in the page. */
-  grid-template-columns: var(--side) minmax(0, calc(var(--stage-h) * 1.95));
+  /* The screen keeps a long ticket's proportions (narrower only when the
+     page is); the projector and screen together sit centred in the page. */
+  grid-template-columns: var(--side) minmax(0, calc(var(--stage-h) * 2.3));
   justify-content: center;
   /* One row exactly the stage's height, so the screen and the poster in it
      are held to it rather than growing to the poster's own size. */
@@ -111,12 +111,12 @@
   align-self: flex-start;
   align-items: center;
   gap: 0.9rem;
-  margin-top: clamp(1.1rem, 3svh, 2rem);
-  padding: 1rem 1.6rem;
+  margin-top: calc(var(--stage-h) * 0.05);
+  padding: 0.95em 1.55em;
   background: var(--utc-cobalt);
   color: #ffffff;
   font-family: var(--font-mono);
-  font-size: 1rem;
+  font-size: min(1rem, var(--stage-h) * 0.04);
   font-weight: 500;
   letter-spacing: 0.1em;
   text-decoration: none;
@@ -216,8 +216,10 @@
   grid-area: 1 / 1;
   min-width: 0;
   min-height: 0;
-  padding: clamp(1rem, 2.2svh, 1.75rem) clamp(1.25rem, 2.6vw, 2.75rem);
-  gap: clamp(1.25rem, 2.6vw, 2.75rem);
+  /* Spacing in step with the screen's height, so a smaller screen is the
+     same ticket scaled down rather than the same type crammed in. */
+  padding: calc(var(--stage-h) * 0.055) calc(var(--stage-h) * 0.075);
+  gap: calc(var(--stage-h) * 0.075);
 }
 
 .utc-reel-slide[aria-hidden] {
@@ -248,7 +250,7 @@
   flex: 1;
   flex-direction: column;
   justify-content: center;
-  padding-left: clamp(1.25rem, 2.6vw, 2.75rem);
+  padding-left: calc(var(--stage-h) * 0.075);
   border-left: 2px dashed var(--ink);
   container-type: inline-size;
 }
@@ -256,21 +258,23 @@
 .utc-reel-eyebrow {
   color: var(--utc-cobalt);
   font-family: var(--font-mono);
-  font-size: clamp(0.8rem, 1.15vw, 1.2rem);
+  /* One line, shrinking to fit its column if it must. */
+  font-size: min(1.15rem, var(--stage-h) * 0.04, 100cqi / 19);
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 /* As big as fits: sized so the title's longest word (--word letters) still
    sits on one line, so short titles run large over two lines. */
 .utc-reel-title {
-  margin-top: 0.4em;
+  margin-top: 0.35em;
   padding-bottom: 0.25em;
   border-bottom: 2px solid var(--ink);
   color: var(--utc-cobalt);
   font-family: var(--font-display);
-  font-size: min(100cqi / (var(--word) * 0.64), var(--stage-h) * 0.18, 6.25rem);
+  font-size: min(100cqi / (var(--word) * 0.64), var(--stage-h) * 0.15, 6.25rem);
   font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.01em;
@@ -278,14 +282,16 @@
   text-wrap: balance;
 }
 
+/* "18 Nov 2026 / Wed" on one line, shrinking to fit its column if it must. */
 .utc-reel-when {
-  margin-top: 1rem;
+  margin-top: calc(var(--stage-h) * 0.035);
   color: var(--utc-cobalt);
   font-family: var(--font-mono);
-  font-size: clamp(0.95rem, 1.6vw, 1.6rem);
+  font-size: min(1.6rem, var(--stage-h) * 0.055, 100cqi / 12.5);
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 /* Across the full width: black film with a row of sprocket holes along
@@ -378,6 +384,8 @@
 @media (max-width: 900px) {
   .utc-reel {
     --frame-h: 5.5rem;
+    /* What the ticket's spacing and type are sized from here. */
+    --stage-h: 20rem;
     min-height: 0;
     padding-bottom: 3rem;
   }
@@ -415,6 +423,11 @@
 
   .utc-reel-text {
     padding-left: 0.9rem;
+  }
+
+  .utc-reel-eyebrow {
+    font-size: 0.75rem;
+    white-space: normal;
   }
 
   .utc-reel-title {
