@@ -26,17 +26,12 @@
 
 /* The ticket, in two pieces cut to one outline with cut corners all round:
    the body (poster stub and details) and the barcode strip that tears off
-   it. Their shared edge is straight while whole and ragged once torn (the
-   outlines come from ticketTear.ts, with --tear as the depth of the teeth). */
+   it along the dashed cut line (EventTicket.tsx). */
 .utc-ticket {
-  --tear: 0px;
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(7.5rem, 10.5vw, 11rem);
   color: var(--ticket-ink);
-}
-
-.utc-ticket[data-torn] {
-  --tear: 0.45rem;
 }
 
 .utc-ticket-body {
@@ -44,12 +39,41 @@
   grid-template-columns: clamp(12rem, 19vw, 20rem) minmax(0, 1fr);
   grid-area: 1 / 1;
   background: #ffffff;
-  clip-path: var(--clip-body-side);
+  clip-path: polygon(
+    var(--ticket-cut) 0,
+    100% 0,
+    100% 100%,
+    var(--ticket-cut) 100%,
+    0 calc(100% - var(--ticket-cut)),
+    0 var(--ticket-cut)
+  );
+}
+
+/* The paper fibres stretched across the cut line as the strip is pulled,
+   between the two pieces. */
+.utc-ticket-fibres {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.utc-ticket-fibres path {
+  fill: none;
+  stroke: #ffffff;
+  stroke-linecap: round;
+  opacity: 0;
 }
 
 /* A soft shadow on the grid. It sits on a wrapper, as the pieces' own
    clip-paths would cut it off; the filter follows their outlines. */
 .utc-ticket-shadow {
+  /* Above what follows, so the torn strip falls in front of it. */
+  position: relative;
+  z-index: 2;
   margin-top: 1.6rem;
   filter: drop-shadow(0 0.9rem 1.6rem rgb(3 10 40 / 0.35));
 }
@@ -176,9 +200,10 @@
 }
 
 /* The tear-off strip: a barcode and ADMIT ONE, past a dashed cut line.
-   Pulled away, it turns about the corner that still holds on: the bottom
-   left here, so its top peels off first. */
+   Pulled away, it turns about the end of the line still holding on. */
 .utc-ticket-strip {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -188,22 +213,25 @@
   padding: 2rem 1rem;
   border-left: 2px dashed var(--ticket-ink);
   background: #ffffff;
-  clip-path: var(--clip-strip-side);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--ticket-cut)) 0,
+    100% var(--ticket-cut),
+    100% calc(100% - var(--ticket-cut)),
+    calc(100% - var(--ticket-cut)) 100%,
+    0 100%
+  );
   cursor: grab;
-  transform-origin: 0% 100%;
-  touch-action: pan-y;
+  will-change: transform;
+  touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.utc-ticket-strip:active {
+.utc-ticket[data-grabbing] .utc-ticket-strip {
   cursor: grabbing;
-}
-
-/* Torn, the dashes go with the tear. */
-.utc-ticket[data-torn] .utc-ticket-strip {
-  border-color: transparent;
-  cursor: default;
 }
 
 /* A focus ring inside the strip, as its outline would be clipped. */
@@ -219,7 +247,7 @@
    the strip is torn off. */
 .utc-ticket-scissors {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   display: block;
   grid-area: 1 / 2;
   align-self: start;
@@ -243,7 +271,7 @@
   stroke-linejoin: round;
 }
 
-.utc-ticket[data-torn] .utc-ticket-scissors {
+.utc-ticket:is([data-free], [data-torn]) .utc-ticket-scissors {
   opacity: 0;
 }
 
@@ -388,7 +416,14 @@
 
   .utc-ticket-body {
     grid-template-columns: minmax(0, 1fr);
-    clip-path: var(--clip-body-stacked);
+    clip-path: polygon(
+      var(--ticket-cut) 0,
+      calc(100% - var(--ticket-cut)) 0,
+      100% var(--ticket-cut),
+      100% 100%,
+      0 100%,
+      0 var(--ticket-cut)
+    );
   }
 
   .utc-ticket-stub {
@@ -421,8 +456,8 @@
     border-left: 2px solid var(--ticket-ink);
   }
 
-  /* Below the body, the strip is pulled down, turning about its top
-     right corner, so its left end peels off first. */
+  /* Below the body, the strip is pulled down, turning about the right end
+     of the cut line, so its left end peels off first. */
   .utc-ticket-strip {
     flex-direction: row;
     gap: 1.25rem;
@@ -430,9 +465,14 @@
     padding: 1.25rem 1.5rem;
     border-top: 2px dashed var(--ticket-ink);
     border-left: 0;
-    clip-path: var(--clip-strip-stacked);
-    transform-origin: 100% 0%;
-    touch-action: pan-x;
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - var(--ticket-cut)),
+      calc(100% - var(--ticket-cut)) 100%,
+      var(--ticket-cut) 100%,
+      0 calc(100% - var(--ticket-cut))
+    );
   }
 
   /* The cut line runs across here, so the scissors turn to cut along it. */

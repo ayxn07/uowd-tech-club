@@ -1,32 +1,70 @@
 "use client";
 
-import { animate, motion, useMotionValue, useReducedMotion, type AnimationPlaybackControls } from "framer-motion";
+import { motion, useReducedMotion, useSpring } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { BARCODE_HEIGHT, barcodeBars } from "./eventBarcode";
-import { tearClips } from "./ticketTear";
 
-// How far the strip is pulled before it tears off, and how long after it
-// tears the page waits before going to the registration form.
-const TEAR_AT = 120;
+// The tear is the one from React Bits' TearTicket (reactbits.dev), on this
+// ticket's own pieces: the strip turns about one end of the cut line as it is
+// pulled, held back by the paper bridges along the perforation. The bridges
+// stretch into fibres and snap one by one, the far ones first; once the last
+// gives, the strip hangs from the pointer, and let go, it drops under gravity
+// and fades. A second after it is gone, the page goes to the registration form.
+
 const REDIRECT_MS = 1000;
-// Teeth along the torn edge.
-const TEETH = 28;
-const SPRING = { type: "spring", stiffness: 420, damping: 22 } as const;
-const STACKED = "(max-width: 900px)";
-
+// Paper bridges along the cut line.
+const BRIDGES = 13;
+// Degrees of pull at which the last bridge gives way.
+const TEAR_ANGLE = 30;
+// How far a bridge stretches before it snaps, in px.
+const STRETCH = 30;
+// How much the intact bridges hold the strip back, 0 to 1.
+const RESISTANCE = 0.45;
+const GRAVITY = 2400;
+// How long a snapped bridge's fibres take to spring back, in s.
+const RETRACT = 0.17;
 // The scissors' start along the cut line, and the gap they keep from its far end.
 const SCISSORS_INSET = 44;
+const STACKED = "(max-width: 900px)";
 
-type Pull = { id: number; x: number; y: number; stacked: boolean; moved: boolean; travel: number };
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+const rad = (deg: number) => (deg * Math.PI) / 180;
+const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
+const f = (n: number) => n.toFixed(2);
+
+type Point = { x: number; y: number };
+type Bridge = Point & { mid: number };
+/** The cut line, in the ticket's own pixels: down the strip's left edge side by side, along its top stacked. */
+type Line = { stacked: boolean; bridges: Bridge[]; hinge: Point; hingeV: number; sign: number; travel: number; origin: Point };
+type Phase = "idle" | "held" | "free" | "drop" | "return";
+
+function measureLine(strip: HTMLElement): Line {
+  const stacked = window.matchMedia(STACKED).matches;
+  const cross = stacked ? strip.offsetWidth : strip.offsetHeight;
+  const at = (v: number): Point => (stacked ? { x: v, y: strip.offsetTop } : { x: strip.offsetLeft, y: v });
+  const bridges = Array.from({ length: BRIDGES }, (_, i) => {
+    const mid = ((i + 0.5) * cross) / BRIDGES;
+    return { mid, ...at(mid) };
+  });
+  // The strip turns about the end of the line away from the scissors, so the
+  // tear runs the way they cut: down from the top side by side, and right
+  // from the left stacked.
+  const hinge = at(cross);
+  return {
+    stacked,
+    bridges,
+    hinge,
+    hingeV: cross,
+    sign: stacked ? -1 : 1,
+    travel: Math.max(0, cross - SCISSORS_INSET * 2),
+    origin: { x: hinge.x - strip.offsetLeft, y: hinge.y - strip.offsetTop },
+  };
+}
 
 /**
  * The event as a ticket: the body (passed in as children) and a barcode strip
- * past a dashed cut line. Dragging the strip away peels it off the body from
- * one end while the scissors run along the cut line, cutting as it goes;
- * pulled far enough, it tears off along a ragged edge and falls away,
- * and a second later the page goes to the event's registration form. Side by
- * side the strip is pulled to the right; stacked on small screens, it hangs
- * below the body and is pulled down. Enter or Space tears it from the keyboard.
+ * past a dashed cut line, which tears off to go to the registration form.
+ * Enter or Space tears it from the keyboard.
  */
 export function EventTicket({
   slug,
@@ -41,57 +79,240 @@ export function EventTicket({
   style?: CSSProperties;
   children: ReactNode;
 }) {
-  const reduced = useReducedMotion() ?? false;
+  const reduce = useReducedMotion() ?? false;
   const [torn, setTorn] = useState(false);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const rotate = useMotionValue(0);
-  const opacity = useMotionValue(1);
-  // How far along the cut line the scissors have run.
-  const cut = useMotionValue(0);
-  const strip = useRef<HTMLDivElement>(null);
-  const pull = useRef<Pull | null>(null);
-  const running = useRef<AnimationPlaybackControls[]>([]);
+  const [grabbing, setGrabbing] = useState(false);
+  const ticketRef = useRef<HTMLElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
+  const fibres = useRef<(SVGPathElement | null)[]>([]);
   const bars = useMemo(() => barcodeBars(slug), [slug]);
-  const clips = useMemo(() => tearClips(TEETH), []);
+  // How far along the cut line the scissors have run: as far as the tear has gone.
+  const cut = useSpring(0, { stiffness: 260, damping: 30 });
 
-  const play = useCallback((controls: AnimationPlaybackControls[]) => {
-    running.current.forEach((control) => control.stop());
-    running.current = controls;
-  }, []);
+  const sim = useRef({
+    raf: 0,
+    last: 0,
+    phase: "idle" as Phase,
+    id: null as number | null,
+    line: null as Line | null,
+    grab: { x: 0, y: 0 },
+    start: { x: 0, y: 0 },
+    point: { x: 0, y: 0 },
+    a0: 0,
+    theta: 0,
+    thetaV: 0,
+    sx: 0,
+    sy: 0,
+    vx: 0,
+    vy: 0,
+    spin: 0,
+    pvx: 0,
+    pvy: 0,
+    pt: 0,
+    fade: 1,
+    age: 0,
+    bx: 0,
+    bv: 0,
+    snapped: [] as boolean[],
+    snapAt: [] as number[],
+    span: [] as number[],
+  });
+  const reduceRef = useRef(reduce);
+  useEffect(() => {
+    reduceRef.current = reduce;
+  }, [reduce]);
 
-  const settle = useCallback(() => {
-    play([animate(x, 0, SPRING), animate(y, 0, SPRING), animate(rotate, 0, SPRING), animate(cut, 0, SPRING)]);
-  }, [play, x, y, rotate, cut]);
-
-  /** How far the scissors run: the length of the cut line, less their insets. */
-  const travelFor = useCallback((stacked: boolean) => {
-    const box = strip.current?.getBoundingClientRect();
-    return box ? Math.max(0, (stacked ? box.width : box.height) - SCISSORS_INSET * 2) : 0;
-  }, []);
-
-  const tear = useCallback(() => {
-    if (torn) return;
-    pull.current = null;
-    setTorn(true);
-    if (reduced) {
-      play([animate(opacity, 0, { duration: 0.3 })]);
-      return;
+  /** Draws the strip, the body's recoil, and the fibres of every bridge. Returns whether fibres are still springing back. */
+  const paint = useCallback((now: number) => {
+    const s = sim.current;
+    const line = s.line;
+    const strip = stripRef.current;
+    const body = bodyRef.current;
+    if (strip) {
+      const turn = (s.theta * (line?.sign ?? 1) * 180) / Math.PI;
+      strip.style.transform = s.theta || s.sx || s.sy ? `translate(${f(s.sx)}px, ${f(s.sy)}px) rotate(${turn.toFixed(3)}deg)` : "";
+      strip.style.opacity = s.fade < 1 ? s.fade.toFixed(3) : "";
     }
-    // The scissors finish the cut, and the strip, torn free, drops away,
-    // turning as it goes, and fades out.
-    const stacked = window.matchMedia(STACKED).matches;
-    const fall = { duration: 0.85, ease: [0.45, 0, 0.9, 0.6] } as const;
-    play([
-      animate(cut, travelFor(stacked), { duration: 0.15, ease: "easeOut" }),
-      animate(x, x.get() + (stacked ? 40 : 150), fall),
-      animate(y, y.get() + (stacked ? 220 : 260), fall),
-      animate(rotate, stacked ? -16 : 26, fall),
-      animate(opacity, 0, { duration: 0.45, delay: 0.4 }),
-    ]);
-  }, [torn, reduced, play, x, y, rotate, opacity, cut, travelFor]);
+    if (body) body.style.transform = s.bx ? `translate${line?.stacked ? "Y" : "X"}(${f(s.bx)}px)` : "";
+    if (!line) return false;
+    const cos = Math.cos(s.theta * line.sign);
+    const sin = Math.sin(s.theta * line.sign);
+    const lx = line.stacked ? 1.6 : 0;
+    const ly = line.stacked ? 0 : 1.6;
+    const live = s.phase !== "idle" && !reduceRef.current;
+    let busy = false;
+    line.bridges.forEach((b, i) => {
+      const near = fibres.current[i * 2];
+      const far = fibres.current[i * 2 + 1];
+      if (!near || !far) return;
+      const dx = b.x - line.hinge.x;
+      const dy = b.y - line.hinge.y;
+      const tx = line.hinge.x + dx * cos - dy * sin + s.sx;
+      const ty = line.hinge.y + dx * sin + dy * cos + s.sy;
+      const ox = b.x + (line.stacked ? 0 : s.bx);
+      const oy = b.y + (line.stacked ? s.bx : 0);
+      const gx = tx - ox;
+      const gy = ty - oy;
+      const gap = Math.hypot(gx, gy);
+      if (!s.snapped[i]) {
+        // Still holding: two fibres stretch across the gap, thinning as they go.
+        if (!live || gap < 0.35) {
+          near.style.opacity = "0";
+          far.style.opacity = "0";
+          return;
+        }
+        const k = clamp(gap / STRETCH, 0, 1);
+        const sag = gap * 0.18;
+        const w = (1.7 - 1.15 * k).toFixed(2);
+        const mx = (line.stacked ? sag : 0) + gx / 2;
+        const my = (line.stacked ? 0 : sag) + gy / 2;
+        near.setAttribute("d", `M${f(ox - lx)},${f(oy - ly)}Q${f(ox - lx + mx)},${f(oy - ly + my)} ${f(tx - lx)},${f(ty - ly)}`);
+        far.setAttribute("d", `M${f(ox + lx)},${f(oy + ly)}Q${f(ox + lx + gx - mx)},${f(oy + ly + gy - my)} ${f(tx + lx)},${f(ty + ly)}`);
+        near.style.strokeWidth = w;
+        far.style.strokeWidth = w;
+        near.style.opacity = "1";
+        far.style.opacity = "1";
+        s.span[i] = gap;
+        return;
+      }
+      // Snapped: the two ends spring back to their own pieces.
+      const t = (now - s.snapAt[i]) / 1000 / RETRACT;
+      if (!live || t >= 1 || !s.snapAt[i]) {
+        near.style.opacity = "0";
+        far.style.opacity = "0";
+        return;
+      }
+      busy = true;
+      const left = (1 - t) * (1 - t);
+      const len = (s.span[i] || STRETCH) * 0.5 * left;
+      const ux = gap > 0.01 ? gx / gap : 1;
+      const uy = gap > 0.01 ? gy / gap : 0;
+      near.setAttribute("d", `M${f(ox)},${f(oy)}L${f(ox + ux * len)},${f(oy + uy * len)}`);
+      far.setAttribute("d", `M${f(tx)},${f(ty)}L${f(tx - ux * len)},${f(ty - uy * len)}`);
+      near.style.strokeWidth = "0.9";
+      far.style.strokeWidth = "0.9";
+      near.style.opacity = left.toFixed(2);
+      far.style.opacity = left.toFixed(2);
+    });
+    return busy;
+  }, []);
 
-  // A second after the tear, off to the form.
+  /** The strip has come free and gone. */
+  const finish = useCallback(() => {
+    if (stripRef.current) stripRef.current.style.visibility = "hidden";
+    setTorn(true);
+  }, []);
+
+  // The simulation loop, kept in a ref so each frame can schedule the next.
+  const stepRef = useRef<(now: number) => void>(() => {});
+  useEffect(() => {
+    stepRef.current = (now: number) => {
+      const s = sim.current;
+      const line = s.line;
+      const dt = clamp((now - s.last) / 1000, 0.001, 0.034);
+      s.last = now;
+      const limit = rad(TEAR_ANGLE);
+      if (line && s.phase === "held") {
+        // The strip follows the pull about the hinge, held back by the bridges still intact.
+        const count = line.bridges.length;
+        const intact = line.bridges.filter((_, i) => !s.snapped[i]).length;
+        const follow = 0.92 * (1 - clamp(RESISTANCE, 0, 0.95) * (intact / count));
+        const angle = Math.atan2(s.point.y - line.hinge.y, s.point.x - line.hinge.x);
+        const want = clamp(wrap(angle - s.a0) * line.sign * follow, 0, limit + 0.1);
+        s.theta += (want - s.theta) * (1 - Math.exp(-dt / 0.035));
+        const away = clamp(((line.stacked ? s.point.y - s.start.y : s.point.x - s.start.x) || 0) * 0.05, -2, 4);
+        const side = clamp(((line.stacked ? s.point.x - s.start.x : s.point.y - s.start.y) || 0) * 0.05, -3, 3);
+        const px = line.stacked ? side : away;
+        const py = line.stacked ? away : side;
+        s.sx += (px - s.sx) * (1 - Math.exp(-dt / 0.05));
+        s.sy += (py - s.sy) * (1 - Math.exp(-dt / 0.05));
+        const slack = Math.hypot(s.sx, s.sy);
+        let left = 0;
+        line.bridges.forEach((b, i) => {
+          if (s.snapped[i]) return;
+          const d = Math.abs(b.mid - line.hingeV);
+          if (2 * d * Math.sin(s.theta / 2) + slack > STRETCH || s.theta >= limit) {
+            s.snapped[i] = true;
+            s.snapAt[i] = now;
+            s.bv -= 560 / count;
+          } else left += 1;
+        });
+        cut.set(((count - left) / count) * line.travel);
+        if (left === 0) {
+          s.phase = "free";
+          s.bv -= 150;
+          if (ticketRef.current) ticketRef.current.dataset.free = "";
+        }
+      } else if (line && s.phase === "free") {
+        // Torn free, it hangs from the pointer.
+        const cos = Math.cos(s.theta * line.sign);
+        const sin = Math.sin(s.theta * line.sign);
+        const gx = s.grab.x - line.hinge.x;
+        const gy = s.grab.y - line.hinge.y;
+        const wx = s.point.x - line.hinge.x - (gx * cos - gy * sin);
+        const wy = s.point.y - line.hinge.y - (gx * sin + gy * cos);
+        s.sx += (wx - s.sx) * (1 - Math.exp(-dt / 0.045));
+        s.sy += (wy - s.sy) * (1 - Math.exp(-dt / 0.045));
+        const hang = limit * 0.55 + clamp(s.pvx * 0.0009 * line.sign, -0.3, 0.3);
+        s.theta += (hang - s.theta) * (1 - Math.exp(-dt / 0.12));
+      } else if (s.phase === "drop") {
+        // Let go, it falls, turning, and fades.
+        s.age += dt;
+        s.vy += GRAVITY * dt;
+        s.sx += s.vx * dt;
+        s.sy += s.vy * dt;
+        s.theta += s.spin * dt;
+        if (s.age > 0.16) s.fade = clamp(1 - (s.age - 0.16) / 0.42, 0, 1);
+        if (s.fade <= 0) {
+          s.phase = "idle";
+          finish();
+        }
+      } else if (s.phase === "return") {
+        // Let go while still held on: it swings back into place.
+        s.thetaV += (-300 * s.theta - 24 * s.thetaV) * dt;
+        s.theta += s.thetaV * dt;
+        s.sx += (0 - s.sx) * (1 - Math.exp(-dt / 0.07));
+        s.sy += (0 - s.sy) * (1 - Math.exp(-dt / 0.07));
+        if (Math.abs(s.theta) < 0.0008 && Math.abs(s.thetaV) < 0.01 && Math.hypot(s.sx, s.sy) < 0.05) {
+          Object.assign(s, { theta: 0, thetaV: 0, sx: 0, sy: 0, phase: "idle" });
+        }
+      }
+      // The body recoils a little as bridges snap.
+      s.bv += (-520 * s.bx - 30 * s.bv) * dt;
+      s.bx += s.bv * dt;
+      const busy = paint(now);
+      const moving = Math.abs(s.bx) > 0.02 || Math.abs(s.bv) > 0.5;
+      if (s.phase !== "idle" || moving || busy) s.raf = requestAnimationFrame((t) => stepRef.current(t));
+      else {
+        s.bx = 0;
+        s.bv = 0;
+        paint(now);
+        s.raf = 0;
+      }
+    };
+  }, [cut, finish, paint]);
+
+  const run = () => {
+    const s = sim.current;
+    if (s.raf) return;
+    s.last = performance.now();
+    s.raf = requestAnimationFrame((t) => stepRef.current(t));
+  };
+
+  /** Mends the ticket: the strip back in place, every bridge whole. */
+  const reset = useCallback(() => {
+    const s = sim.current;
+    cancelAnimationFrame(s.raf);
+    Object.assign(s, { raf: 0, phase: "idle", id: null, theta: 0, thetaV: 0, sx: 0, sy: 0, fade: 1, age: 0, bx: 0, bv: 0, snapped: [], snapAt: [], span: [] });
+    if (stripRef.current) stripRef.current.style.visibility = "";
+    if (ticketRef.current) delete ticketRef.current.dataset.free;
+    cut.jump(0);
+    setTorn(false);
+    paint(performance.now());
+  }, [cut, paint]);
+
+  // A second after the strip is gone, off to the form.
   useEffect(() => {
     if (!torn) return;
     const timer = window.setTimeout(() => window.location.assign(registerUrl), REDIRECT_MS);
@@ -101,86 +322,129 @@ export function EventTicket({
   // Coming back from the form restores the page as it was left, torn; mend it.
   useEffect(() => {
     const mend = (event: PageTransitionEvent) => {
-      if (!event.persisted) return;
-      play([]);
-      setTorn(false);
-      x.set(0);
-      y.set(0);
-      rotate.set(0);
-      opacity.set(1);
-      cut.set(0);
+      if (event.persisted) reset();
     };
     window.addEventListener("pageshow", mend);
     return () => window.removeEventListener("pageshow", mend);
-  }, [play, x, y, rotate, opacity, cut]);
+  }, [reset]);
+
+  useEffect(() => {
+    const s = sim.current;
+    return () => cancelAnimationFrame(s.raf);
+  }, []);
+
+  const local = (event: PointerEvent): Point => {
+    const box = ticketRef.current!.getBoundingClientRect();
+    return { x: event.clientX - box.left, y: event.clientY - box.top };
+  };
+
+  /** Tears it at once, from the keyboard or with reduced motion. */
+  const tearNow = () => {
+    const s = sim.current;
+    cancelAnimationFrame(s.raf);
+    s.raf = 0;
+    s.phase = "idle";
+    finish();
+  };
 
   function onPointerDown(event: PointerEvent<HTMLDivElement>) {
-    if (torn || event.button !== 0) return;
-    event.currentTarget.setPointerCapture(event.pointerId);
-    play([]);
-    const stacked = window.matchMedia(STACKED).matches;
-    pull.current = { id: event.pointerId, x: event.clientX, y: event.clientY, stacked, moved: false, travel: travelFor(stacked) };
+    const s = sim.current;
+    const strip = stripRef.current;
+    if (torn || !strip || event.button !== 0 || s.id !== null || s.phase === "drop") return;
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    } catch {}
+    const p = local(event);
+    s.id = event.pointerId;
+    s.start = p;
+    s.point = p;
+    s.pt = performance.now();
+    s.pvx = 0;
+    s.pvy = 0;
+    if (s.theta < 0.01 || !s.line) {
+      s.line = measureLine(strip);
+      strip.style.transformOrigin = `${s.line.origin.x}px ${s.line.origin.y}px`;
+    }
+    const line = s.line;
+    const cos = Math.cos(-s.theta * line.sign);
+    const sin = Math.sin(-s.theta * line.sign);
+    const ux = p.x - s.sx - line.hinge.x;
+    const uy = p.y - s.sy - line.hinge.y;
+    s.grab = { x: line.hinge.x + ux * cos - uy * sin, y: line.hinge.y + ux * sin + uy * cos };
+    s.a0 = Math.atan2(s.grab.y - line.hinge.y, s.grab.x - line.hinge.x) - (s.theta * line.sign) / 0.92;
+    s.phase = "held";
+    s.thetaV = 0;
+    setGrabbing(true);
+    run();
   }
 
   function onPointerMove(event: PointerEvent<HTMLDivElement>) {
-    const current = pull.current;
-    if (!current || current.id !== event.pointerId) return;
-    const distance = Math.max(0, current.stacked ? event.clientY - current.y : event.clientX - current.x);
-    if (distance > 4) current.moved = true;
-    const progress = distance / TEAR_AT;
-    if (progress >= 1) {
-      tear();
-      return;
+    const s = sim.current;
+    if (s.id !== event.pointerId) return;
+    const p = local(event);
+    const now = performance.now();
+    const dt = Math.max(0.004, (now - s.pt) / 1000);
+    s.pvx += ((p.x - s.point.x) / dt - s.pvx) * 0.35;
+    s.pvy += ((p.y - s.point.y) / dt - s.pvy) * 0.35;
+    s.pt = now;
+    s.point = p;
+    if (reduceRef.current && Math.hypot(p.x - s.start.x, p.y - s.start.y) > 28) {
+      s.id = null;
+      setGrabbing(false);
+      tearNow();
     }
-    // The far end lifts first, as paper peels from a perforation: the strip
-    // turns about the corner still holding on, while the scissors run along
-    // the cut line, as far as the tear has gone.
-    rotate.set(current.stacked ? -progress * 6 : progress * 9);
-    cut.set(progress * current.travel);
   }
 
   function onPointerUp(event: PointerEvent<HTMLDivElement>) {
-    const current = pull.current;
-    if (!current || current.id !== event.pointerId) return;
-    pull.current = null;
-    if (current.moved || reduced) {
-      settle();
-      return;
+    const s = sim.current;
+    if (s.id !== event.pointerId) return;
+    s.id = null;
+    try {
+      if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+    } catch {}
+    setGrabbing(false);
+    if (s.phase === "free") {
+      const still = performance.now() - s.pt > 80;
+      s.vx = still ? 0 : clamp(s.pvx, -1600, 1600);
+      s.vy = still ? 0 : clamp(s.pvy, -1600, 1200);
+      s.spin = clamp(s.vx * 0.004, -6, 6) + 1.2 * (s.line?.sign ?? 1);
+      s.age = 0;
+      s.phase = "drop";
+    } else if (s.phase === "held") {
+      s.phase = "return";
     }
-    // A tap without a pull: peel back a touch to show it comes away.
-    const stacked = current.stacked;
-    play([
-      animate(rotate, stacked ? [0, -3, 0] : [0, 4, 0], { duration: 0.5, ease: "easeInOut" }),
-      animate(stacked ? y : x, [0, 6, 0], { duration: 0.5, ease: "easeInOut" }),
-    ]);
-  }
-
-  function onPointerCancel() {
-    if (!pull.current) return;
-    pull.current = null;
-    settle();
+    run();
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    if (event.key !== "Enter" && event.key !== " ") return;
+    if (torn || (event.key !== "Enter" && event.key !== " ")) return;
     event.preventDefault();
-    tear();
+    if (!event.repeat) tearNow();
   }
 
-  const outlines = {
-    ...style,
-    "--clip-body-side": clips.bodySide,
-    "--clip-strip-side": clips.stripSide,
-    "--clip-body-stacked": clips.bodyStacked,
-    "--clip-strip-stacked": clips.stripStacked,
-  } as CSSProperties;
-
   return (
-    <article className="utc-ticket" aria-labelledby="utc-ticket-title" data-torn={torn || undefined} style={outlines}>
-      <div className="utc-ticket-body">{children}</div>
+    <article
+      ref={ticketRef}
+      className="utc-ticket"
+      aria-labelledby="utc-ticket-title"
+      data-torn={torn || undefined}
+      data-grabbing={grabbing || undefined}
+      style={style}
+    >
+      <div ref={bodyRef} className="utc-ticket-body">{children}</div>
 
-      {/* Scissors on the dashed line, pointing along it: the strip tears off
-          like a real ticket's, and they run down the line as it is pulled. */}
+      {/* The paper fibres that stretch across the cut line as the strip is pulled. */}
+      <svg className="utc-ticket-fibres" aria-hidden="true">
+        {Array.from({ length: BRIDGES }, (_, i) => (
+          <g key={i}>
+            <path ref={(el) => { fibres.current[i * 2] = el; }} />
+            <path ref={(el) => { fibres.current[i * 2 + 1] = el; }} />
+          </g>
+        ))}
+      </svg>
+
+      {/* Scissors on the dashed line, pointing along it: they run down the
+          line as far as the tear has gone. */}
       <span className="utc-ticket-scissors" aria-hidden="true">
         <motion.svg viewBox="0 0 24 24" style={{ x: cut }}>
           <circle cx="6" cy="6" r="3" />
@@ -189,20 +453,21 @@ export function EventTicket({
         </motion.svg>
       </span>
 
-      <motion.div
-        ref={strip}
+      <div
+        ref={stripRef}
         className="utc-ticket-strip"
         role="button"
         tabIndex={torn ? -1 : 0}
         aria-label={`Tear off the ticket to register for ${title}`}
         aria-disabled={torn || undefined}
         data-cursor="grab"
-        style={{ x, y, rotate, opacity }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
-        onPointerCancel={onPointerCancel}
+        onPointerCancel={onPointerUp}
+        onLostPointerCapture={onPointerUp}
         onKeyDown={onKeyDown}
+        onDragStart={(event) => event.preventDefault()}
       >
         <svg className="utc-ticket-barcode" viewBox={`0 0 82 ${BARCODE_HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
           {bars.map((bar) => (
@@ -210,7 +475,8 @@ export function EventTicket({
           ))}
         </svg>
         <span aria-hidden="true">Admit one</span>
-      </motion.div>
+      </div>
+      <span className="sr-only" role="status">{torn ? "Ticket torn. Opening the registration form." : ""}</span>
     </article>
   );
 }
