@@ -10,8 +10,8 @@ const ITEMS: ExpandItem[] = EVENTS.map((event) => ({
   src: `/images/events/posters/${event.slug}.webp`,
   alt: `${event.title} ${event.type.toLowerCase()} poster`,
   code: `${event.type} / ${formatEventDate(event.date)}`,
-  // The posters carry their own titles, so the overlay doesn't repeat them.
-  meta: event.summary,
+  // The posters carry their own titles, so the overlay shows only the type,
+  // date and link.
   action: "View event",
 }));
 
