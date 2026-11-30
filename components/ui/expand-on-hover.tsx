@@ -19,6 +19,11 @@ export type ExpandItem = {
 };
 
 
+// The brand corner (globals.css .chamfer): 45-degree cuts off the top-right and
+// bottom-left corners. Its size is set inline (that rule is unlayered, so it
+// outranks Tailwind utilities) and shrinks with the slim phone panels.
+const CORNERS = "chamfer";
+
 // A soft spring rather than a fixed-length ease, so moving quickly across the
 // panels redirects the motion instead of restarting it.
 const SPRING: Transition = { type: "spring", stiffness: 210, damping: 30, mass: 0.9 };
@@ -66,6 +71,7 @@ const HoverExpand_001 = ({
     ? Math.max(160, Math.min(440, rowWidth - (images.length - 1) * (collapsed + gap)))
     : 440;
   const height = Math.round(open * 1.2);
+  const cut = { "--cut": compact ? "0.75rem" : "1.5rem" } as React.CSSProperties;
   // A narrow open panel has room for its label and action, not a summary.
   const roomy = open >= 300;
 
@@ -91,7 +97,8 @@ const HoverExpand_001 = ({
               tabIndex={0}
               aria-label={image.title ?? image.alt}
               aria-expanded={active}
-              className={"group relative shrink-0 cursor-pointer overflow-hidden rounded-3xl bg-[#0a2a8a] outline-none"}
+              className={cn("group relative shrink-0 cursor-pointer overflow-hidden bg-[#0a2a8a] outline-none", CORNERS)}
+              style={cut}
               initial={false}
               animate={{ width: active ? open : collapsed, height }}
               transition={SPRING}
@@ -167,8 +174,8 @@ const HoverExpand_001 = ({
                 )}
               </AnimatePresence>
 
-              {/* Keyboard focus ring, inside the rounded panel so it isn't clipped. */}
-              <span aria-hidden className="pointer-events-none absolute inset-0 rounded-3xl border-2 border-white opacity-0 transition-opacity group-focus-visible:opacity-100" />
+              {/* Keyboard focus ring, cut to the same corners so it isn't clipped. */}
+              <span aria-hidden style={cut} className={cn("pointer-events-none absolute inset-0 border-2 border-white opacity-0 transition-opacity group-focus-visible:opacity-100", CORNERS)} />
             </motion.div>
           );
         })}
