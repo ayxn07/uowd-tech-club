@@ -4,12 +4,17 @@ import { useEffect, useRef, useState } from "react";
 import { STARTUP_INTRO_FINISHED_EVENT } from "./motionEvents";
 import "./AudioToggle.css";
 
+// An unanswered prompt tidies itself away after this long, silently.
+const PROMPT_TIMEOUT_MS = 10_000;
+
 export function AudioToggle() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const interactedRef = useRef(false);
   const requestedRef = useRef(false);
   const attemptRef = useRef(0);
+  // Set up by the effect: starts or holds the ignored-prompt countdown.
+  const autoCloseRef = useRef({ arm: () => {}, hold: () => {} });
   const [expanded, setExpanded] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState("");
@@ -17,7 +22,21 @@ export function AudioToggle() {
   useEffect(() => {
     const audio = audioRef.current;
     const attempt = attemptRef;
+    const autoClose = autoCloseRef.current;
     let timeout: number | undefined;
+    let closeTimeout: number | undefined;
+
+    // Close the prompt if it's ignored. Pointing at or focusing the pill
+    // holds the countdown; leaving it starts a fresh one. Closing never plays
+    // audio or moves focus, and the prompt doesn't come back.
+    autoClose.hold = () => window.clearTimeout(closeTimeout);
+    autoClose.arm = () => {
+      window.clearTimeout(closeTimeout);
+      closeTimeout = window.setTimeout(() => {
+        interactedRef.current = true;
+        setExpanded(false);
+      }, PROMPT_TIMEOUT_MS);
+    };
 
     function schedulePrompt() {
       window.clearTimeout(timeout);
@@ -26,6 +45,7 @@ export function AudioToggle() {
         // Let the existing startup overlay finish before opening the pill.
         if (!interactedRef.current && !document.querySelector(".startup-intro[data-playing]")) {
           setExpanded(true);
+          autoClose.arm();
         }
       }, 1000);
     }
@@ -35,6 +55,7 @@ export function AudioToggle() {
     window.addEventListener(STARTUP_INTRO_FINISHED_EVENT, schedulePrompt);
     return () => {
       window.clearTimeout(timeout);
+      autoClose.hold();
       window.removeEventListener("load", schedulePrompt);
       window.removeEventListener(STARTUP_INTRO_FINISHED_EVENT, schedulePrompt);
       requestedRef.current = false;
@@ -43,9 +64,13 @@ export function AudioToggle() {
     };
   }, []);
 
+  const holdAutoClose = () => autoCloseRef.current.hold();
+  const armAutoClose = () => autoCloseRef.current.arm();
+
   async function toggleAudio() {
     const audio = audioRef.current;
     if (!audio) return;
+    holdAutoClose();
 
     interactedRef.current = true;
     requestedRef.current = !requestedRef.current;
@@ -72,6 +97,7 @@ export function AudioToggle() {
   }
 
   function dismissPrompt() {
+    holdAutoClose();
     interactedRef.current = true;
     requestedRef.current = false;
     attemptRef.current++;
@@ -93,7 +119,15 @@ export function AudioToggle() {
   }
 
   return (
-    <div className="audio-toggle">
+    <div
+      className="audio-toggle"
+      onPointerEnter={holdAutoClose}
+      onPointerLeave={() => { if (expanded) armAutoClose(); }}
+      onFocus={holdAutoClose}
+      onBlur={(event) => {
+        if (expanded && !event.currentTarget.contains(event.relatedTarget as Node | null)) armAutoClose();
+      }}
+    >
       <audio
         ref={audioRef}
         src="/audio/tech-club-ambient.mp3"

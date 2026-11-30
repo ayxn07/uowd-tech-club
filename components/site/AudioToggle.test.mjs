@@ -71,6 +71,7 @@ function harness({ loaded = true, introPlaying = false } = {}) {
   const cleanup = effect();
   return {
     audio, document, timers, listeners, cleanup, toggleButton: button,
+    get root() { render(); return tree.props; },
     get button() { render(); return tree.props.children[1].props; },
     get media() { render(); return tree.props.children[0].props; },
     get dismiss() { render(); return tree.props.children[2]?.props; },
@@ -243,4 +244,46 @@ test("the supplied music is bundled and mounted once in the shared layout", () =
   assert.match(css, /\.audio-toggle__label:hover/);
   assert.match(css, /text-decoration-line: underline/);
   assert.match(css, /prefers-reduced-motion: reduce/);
+});
+
+test("an ignored prompt closes itself after ten seconds without playing or stealing focus", () => {
+  const h = harness();
+  h.flushTimers();
+  assert.equal(h.button["data-expanded"], "");
+  assert.deepEqual([...h.timers.values()].map(({ delay }) => delay), [10_000]);
+  h.flushTimers();
+  assert.equal(h.button["data-expanded"], undefined);
+  assert.equal(h.dismiss, undefined);
+  assert.equal(h.audio.playCalls, 0);
+  assert.equal(h.toggleButton.focused, false);
+  // It doesn't reopen later, and the icon still works.
+  h.finishIntro();
+  h.load();
+  assert.equal(h.timers.size, 0);
+  h.cleanup();
+});
+
+test("pointing at or focusing the prompt holds the countdown; leaving restarts it", () => {
+  const h = harness();
+  h.flushTimers();
+  h.root.onPointerEnter();
+  assert.equal(h.timers.size, 0);
+  h.root.onPointerLeave();
+  assert.deepEqual([...h.timers.values()].map(({ delay }) => delay), [10_000]);
+  h.root.onFocus();
+  assert.equal(h.timers.size, 0);
+  h.root.onBlur({ currentTarget: { contains: () => false }, relatedTarget: null });
+  assert.equal(h.timers.size, 1);
+  h.flushTimers();
+  assert.equal(h.button["data-expanded"], undefined);
+  assert.equal(h.audio.playCalls, 0);
+  h.cleanup();
+});
+
+test("answering the prompt cancels the countdown", async () => {
+  const h = harness();
+  h.flushTimers();
+  await h.click();
+  assert.equal(h.timers.size, 0);
+  h.cleanup();
 });
