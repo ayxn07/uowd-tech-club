@@ -129,3 +129,10 @@ export function findEvents(query: string, topic: string) {
     return (topic === "All" || event.topic === topic) && words.every((word) => text.includes(word));
   });
 }
+
+const dayFormat = new Intl.DateTimeFormat("en-GB", { weekday: "short", timeZone: "Asia/Dubai" });
+
+/** The event's day of the week, short: "Wed". */
+export function formatEventDay(date: string) {
+  return dayFormat.format(new Date(`${date}T12:00:00+04:00`));
+}

@@ -7,7 +7,7 @@ import { InteractiveGrid } from "@/components/InteractiveGrid";
 import { EventArrow } from "@/components/events/EventCard";
 import { EventMarquee } from "@/components/events/EventMarquee";
 import { EventTicket } from "@/components/events/EventTicket";
-import { EVENTS, formatEventDate } from "@/components/events/eventData";
+import { EVENTS, formatEventDate, formatEventDay } from "@/components/events/eventData";
 import "@/components/events/EventTicket.css";
 
 export function generateStaticParams() {
@@ -31,9 +31,9 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
   // Time and place have not been supplied for any event yet.
   const fields = [
     { label: "Date", value: <time dateTime={event.date}>{formatEventDate(event.date)}</time> },
+    { label: "Day", value: formatEventDay(event.date) },
     { label: "Time", value: "TBA" },
     { label: "Location", value: "TBA" },
-    { label: "Seat", value: "Open" },
   ];
 
   // The title and summary each keep to one line, scaled down by their length
