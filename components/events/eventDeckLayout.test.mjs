@@ -27,7 +27,7 @@ test("going forward deals the front cards to the back; going back brings the bac
 
 test("cards further back sit right, smaller, turned and darker", () => {
   const spread = spreadFor(false);
-  const poses = [0, 1, 2, 3].map((depth) => fanPose(depth, spread));
+  const poses = [0, 1, 2, 3, 4, 5].map((depth) => fanPose(depth, spread));
   for (let depth = 1; depth < poses.length; depth++) {
     assert.ok(poses[depth].x > poses[depth - 1].x);
     assert.ok(poses[depth].scale < poses[depth - 1].scale);
@@ -40,8 +40,8 @@ test("cards further back sit right, smaller, turned and darker", () => {
 test("every card behind the top one still shows a strip, and the fan fits its width", () => {
   for (const compact of [false, true]) {
     const spread = spreadFor(compact);
-    const width = fanWidth(4, spread);
-    for (let depth = 1; depth < 4; depth++) {
+    const width = fanWidth(6, spread);
+    for (let depth = 1; depth < 6; depth++) {
       const behind = fanPose(depth, spread);
       const front = fanPose(depth - 1, spread);
       assert.ok(behind.x + behind.scale > front.x + front.scale, `card ${depth} peeks out (compact ${compact})`);
@@ -50,16 +50,21 @@ test("every card behind the top one still shows a strip, and the fan fits its wi
   }
 });
 
-test("six events still fan four cards; the rest wait hidden behind the last", () => {
+test("all six upcoming events show in the fan; any more wait hidden behind the last", () => {
   const spread = spreadFor(false);
-  assert.equal(FAN_SIZE, 4);
-  assert.equal(fanWidth(6, spread), fanWidth(4, spread));
-  const last = fanPose(3, spread);
-  for (const depth of [4, 5]) {
+  assert.equal(FAN_SIZE, 6);
+  for (let depth = 0; depth < 6; depth++) assert.equal(fanPose(depth, spread).shown, true);
+  const last = fanPose(5, spread);
+  for (const depth of [6, 7]) {
     const pose = fanPose(depth, spread);
     assert.equal(pose.shown, false);
     assert.equal(pose.x, last.x);
     assert.equal(pose.scale, last.scale);
   }
-  assert.equal(last.shown, true);
+  assert.equal(fanWidth(8, spread), fanWidth(6, spread));
+});
+
+test("six cards fan out within about two card widths, so the cards stay large", () => {
+  assert.ok(fanWidth(6, spreadFor(false)) < 2.2);
+  assert.ok(fanWidth(6, spreadFor(true)) < 1.8);
 });

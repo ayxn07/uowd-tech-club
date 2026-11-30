@@ -17,11 +17,15 @@ export function stepBetween(from: number, to: number, count: number) {
 }
 
 /** How many cards the fan shows; any further back wait hidden behind the last. */
-export const FAN_SIZE = 4;
+export const FAN_SIZE = 6;
+
+// Each card further back is this much smaller and more turned.
+const SHRINK = 0.07;
+const TURN = 2.2;
 
 /** Share of a card's width that each card behind is shifted to the right. */
 export function spreadFor(compact: boolean) {
-  return compact ? 0.3 : 0.42;
+  return compact ? 0.22 : 0.3;
 }
 
 /**
@@ -32,9 +36,9 @@ export function fanPose(depth: number, spread: number) {
   const place = Math.min(depth, FAN_SIZE - 1);
   return {
     x: place * spread,
-    scale: 1 - place * 0.1,
-    rotate: place * 3,
-    shade: Math.min(0.45, place * 0.14),
+    scale: 1 - place * SHRINK,
+    rotate: place * TURN,
+    shade: Math.min(0.45, place * 0.1),
     shown: depth < FAN_SIZE,
   };
 }
