@@ -430,9 +430,11 @@
   }
 
   /* Width follows the copy height through the logo's own ratio, so the image
-     box always hugs the visible logo and corner cuts land on its corners. */
+     box always hugs the visible logo and corner cuts land on its corners. A
+     logo that fills its whole box (a solid square) can be scaled down so it
+     carries the same visual weight as the round ones. */
   .utc-history-logo img {
-    width: min(19rem, calc(var(--history-logo-height, 15.5rem) * var(--history-logo-ratio, 1)));
+    width: calc(min(19rem, calc(var(--history-logo-height, 15.5rem) * var(--history-logo-ratio, 1))) * var(--history-logo-scale, 1));
     height: auto;
     max-width: none;
     max-height: none;

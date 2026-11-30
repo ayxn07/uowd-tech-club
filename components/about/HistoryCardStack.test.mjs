@@ -33,16 +33,18 @@ test("four sourced years retain their correct original logo assets and document 
   assert.equal(HISTORY_CHAPTERS[0].logo.height, 133, "The first logo must not include the stray banner below Word's crop");
 });
 
-test("the supplied current logo is the fifth year, with no invented content", () => {
+test("the current year is the fifth card, shaped like the others, with no invented footer", () => {
   assert.equal(HISTORY_CHAPTERS.length, 5);
   const chapter = HISTORY_CHAPTERS.at(-1);
   assert.equal(chapter.id, "2026-present");
   assert.equal(chapter.year, "2026 – PRESENT");
-  assert.equal(chapter.title, "");
-  assert.equal(chapter.summary, "");
-  assert.deepEqual(chapter.highlights, []);
-  assert.equal(chapter.membership, "");
-  assert.equal(chapter.milestone, "");
+  assert.ok(chapter.title.endsWith("."));
+  assert.match(chapter.summary, /Floor Wars.*SecurityHQ.*Dubai AI Festival/);
+  assert.equal(chapter.highlights.length, 3);
+  assert.match(chapter.highlights.join(" "), /prompt injection.*Business Analytics Society.*Innovation Hackathon.*Egg Drop/);
+  assert.equal(chapter.membership, "", "No membership figure was supplied");
+  assert.equal(chapter.milestone, "", "No milestone was supplied");
+  assert.ok(chapter.logo.scale < 1, "The solid square logo is scaled down to match the round ones");
   const logo = readFileSync(new URL(`../../public${chapter.logo.src}`, import.meta.url));
   assert.equal(logo.subarray(1, 4).toString(), "PNG");
   assert.equal(logo.readUInt32BE(16), 1254);
@@ -89,20 +91,13 @@ test("the rendered deck alternates logo sides, keeps oldest on top, and contains
     const logo = figure.props.children.props.children;
     const copy = body.props.children[1];
     assert.equal(logo.props.src, chapter.logo.src);
-    if (chapter.title) {
-      assert.equal(copy.props.children[0].props.children, chapter.title);
-      assert.equal(copy.props.children[1].props.children, chapter.summary);
-      assert.equal(copy.props.children[2].props.children.length, 3);
-    } else {
-      assert.equal(card.props["data-pending"], true);
-      assert.equal(card.props["data-logo-side"], "left");
-      assert.equal(card.props["aria-labelledby"], "utc-chapter-year-2026-present");
-      assert.equal(card.props.children[0].props.children[0].props.id, "utc-chapter-year-2026-present");
-      assert.equal(copy.props.children[0], "");
-      assert.equal(copy.props.children[1], "");
-      assert.equal(copy.props.children[2], false);
-      assert.equal(card.props.children[2], null);
-    }
+    assert.equal(card.props["data-pending"], undefined);
+    assert.equal(card.props["aria-labelledby"], `utc-chapter-${chapter.id}`);
+    assert.equal(copy.props.children[0].props.children, chapter.title);
+    assert.equal(copy.props.children[1].props.children, chapter.summary);
+    assert.equal(copy.props.children[2].props.children.length, 3);
+    assert.equal(logo.props.style["--history-logo-scale"], "scale" in chapter.logo ? chapter.logo.scale : undefined);
+    if (!chapter.membership && !chapter.milestone) assert.equal(card.props.children[2], null);
   }
   assert.equal(initialised, 0);
   const release = effect();

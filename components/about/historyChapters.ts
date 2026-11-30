@@ -62,15 +62,19 @@ export const HISTORY_CHAPTERS = [
     logo: { src: "/images/about/history/utc-logo-2025-2026.png", width: 203, height: 202 },
   },
   {
-    // The supplied current logo is ready; copy will be provided separately.
+    // No membership figure or milestone was supplied, so the card has no footer.
     id: "2026-present",
     year: "2026 – PRESENT",
-    title: "",
-    summary: "",
-    highlights: [],
+    title: "Hands-on from day one.",
+    summary: "The year opened with a Floor Wars flag hunt across campus, followed by visits to SecurityHQ’s Security Operations Centre and the Dubai AI Festival.",
+    highlights: [
+      "Workshops covered LLMs, vibe coding, prompt injection attacks and defences, and AI automation.",
+      "Git & GitHub and AI data analytics with the Business Analytics Society built practical skills.",
+      "A four-hour Innovation Hackathon and the Egg Drop Challenge put new ideas to the test.",
+    ],
     membership: "",
     membershipNote: "",
     milestone: "",
-    logo: { src: "/images/about/history/utc-logo-2026-present.png", width: 1254, height: 1254, cutCorners: true },
+    logo: { src: "/images/about/history/utc-logo-2026-present.png", width: 1254, height: 1254, cutCorners: true, scale: 0.92 },
   },
 ] as const;

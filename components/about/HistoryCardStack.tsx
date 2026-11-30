@@ -33,7 +33,7 @@ export function HistoryCardStack() {
             className="utc-history-card"
             data-logo-side={index % 2 === 0 ? "left" : "right"}
             data-pending={!chapter.title || undefined}
-            aria-labelledby={chapter.title ? `utc-chapter-${chapter.id}` : `utc-chapter-year-${chapter.id}`}
+            aria-labelledby={`utc-chapter-${chapter.id}`}
             style={{ zIndex: HISTORY_CHAPTERS.length - index }}
           >
             <div className="utc-history-card-top">
@@ -46,7 +46,10 @@ export function HistoryCardStack() {
                 <div className="utc-history-logo-frame">
                   <Image
                     className={"cutCorners" in chapter.logo ? "utc-history-logo-cut" : undefined}
-                    style={{ "--history-logo-ratio": chapter.logo.width / chapter.logo.height } as CSSProperties}
+                    style={{
+                      "--history-logo-ratio": chapter.logo.width / chapter.logo.height,
+                      ...("scale" in chapter.logo && { "--history-logo-scale": chapter.logo.scale }),
+                    } as CSSProperties}
                     src={chapter.logo.src}
                     alt={`UOWD Tech Club logo used in ${chapter.year}`}
                     width={chapter.logo.width}
