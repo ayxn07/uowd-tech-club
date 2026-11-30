@@ -23,8 +23,12 @@ const RESISTANCE = 0.45;
 const GRAVITY = 2400;
 // How long a snapped bridge's fibres take to spring back, in s.
 const RETRACT = 0.17;
-// The scissors' start along the cut line, and the gap they keep from its far end.
-const SCISSORS_INSET = 44;
+// How far the scissors travel for each snip (close and open again), in px,
+// and how wide each blade opens from the closed position, in degrees.
+const SNIP = 22;
+const OPEN = 16;
+// The scissors' pivot, in their drawing's own units.
+const PIVOT = "13 12";
 const STACKED = "(max-width: 900px)";
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
@@ -38,7 +42,7 @@ type Bridge = Point & { mid: number };
 type Line = { stacked: boolean; bridges: Bridge[]; hinge: Point; hingeV: number; sign: number; travel: number; origin: Point };
 type Phase = "idle" | "held" | "free" | "drop" | "return";
 
-function measureLine(strip: HTMLElement): Line {
+function measureLine(strip: HTMLElement, scissors: HTMLElement | null): Line {
   const stacked = window.matchMedia(STACKED).matches;
   const cross = stacked ? strip.offsetWidth : strip.offsetHeight;
   const at = (v: number): Point => (stacked ? { x: v, y: strip.offsetTop } : { x: strip.offsetLeft, y: v });
@@ -56,7 +60,8 @@ function measureLine(strip: HTMLElement): Line {
     hinge,
     hingeV: cross,
     sign: stacked ? -1 : 1,
-    travel: Math.max(0, cross - SCISSORS_INSET * 2),
+    // The scissors start at the near end of the line and stop with their tips at the far end.
+    travel: Math.max(0, cross - (scissors?.offsetWidth ?? 0)),
     origin: { x: hinge.x - strip.offsetLeft, y: hinge.y - strip.offsetTop },
   };
 }
@@ -86,9 +91,24 @@ export function EventTicket({
   const bodyRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
   const fibres = useRef<(SVGPathElement | null)[]>([]);
+  const scissorsRef = useRef<HTMLSpanElement>(null);
+  const upperHalf = useRef<SVGGElement>(null);
+  const lowerHalf = useRef<SVGGElement>(null);
   const bars = useMemo(() => barcodeBars(slug), [slug]);
   // How far along the cut line the scissors have run: as far as the tear has gone.
   const cut = useSpring(0, { stiffness: 260, damping: 30 });
+
+  // The blades snip as the scissors move: closing and opening again every
+  // SNIP pixels of travel, and resting open.
+  useEffect(() => {
+    const snip = (travelled: number) => {
+      const open = OPEN * (0.5 + 0.5 * Math.cos((travelled / SNIP) * Math.PI * 2));
+      upperHalf.current?.setAttribute("transform", `rotate(${(-open).toFixed(2)} ${PIVOT})`);
+      lowerHalf.current?.setAttribute("transform", `rotate(${open.toFixed(2)} ${PIVOT})`);
+    };
+    snip(cut.get());
+    return cut.on("change", snip);
+  }, [cut]);
 
   const sim = useRef({
     raf: 0,
@@ -362,7 +382,7 @@ export function EventTicket({
     s.pvx = 0;
     s.pvy = 0;
     if (s.theta < 0.01 || !s.line) {
-      s.line = measureLine(strip);
+      s.line = measureLine(strip, scissorsRef.current);
       strip.style.transformOrigin = `${s.line.origin.x}px ${s.line.origin.y}px`;
     }
     const line = s.line;
@@ -443,13 +463,23 @@ export function EventTicket({
         ))}
       </svg>
 
-      {/* Scissors on the dashed line, pointing along it: they run down the
-          line as far as the tear has gone. */}
-      <span className="utc-ticket-scissors" aria-hidden="true">
-        <motion.svg viewBox="0 0 24 24" style={{ x: cut }}>
-          <circle cx="6" cy="6" r="3" />
-          <circle cx="6" cy="18" r="3" />
-          <path d="M8.12 8.12 12 12M20 4 8.12 15.88M14.8 14.8 20 20" />
+      {/* Scissors on the dashed line, pointing along it from its start: they
+          run along the line as far as the tear has gone, snipping as they
+          go. Each half is a handle and the blade across the pivot from it,
+          so opening the blades spreads the handles too. */}
+      <span ref={scissorsRef} className="utc-ticket-scissors" aria-hidden="true">
+        <motion.svg viewBox="0 0 32 24" style={{ x: cut }}>
+          <g ref={upperHalf}>
+            <circle className="utc-ticket-scissors-ring" cx="5.5" cy="18.5" r="3.4" />
+            <path className="utc-ticket-scissors-arm" d="M8.3 16.4 13 12" />
+            <path className="utc-ticket-scissors-blade" d="M11.5 9.4 31 11.8 11.5 12.6Z" />
+          </g>
+          <g ref={lowerHalf}>
+            <circle className="utc-ticket-scissors-ring" cx="5.5" cy="5.5" r="3.4" />
+            <path className="utc-ticket-scissors-arm" d="M8.3 7.6 13 12" />
+            <path className="utc-ticket-scissors-blade" d="M11.5 11.4 31 12.2 11.5 14.6Z" />
+          </g>
+          <circle className="utc-ticket-scissors-pivot" cx="13" cy="12" r="1.3" />
         </motion.svg>
       </span>
 
