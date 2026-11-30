@@ -44,7 +44,12 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
     <main className="utc-events-page">
       <InteractiveGrid />
       <div className="utc-events-container utc-ticket-page">
-        <Link href="/events" className="utc-ticket-back"><EventArrow back /> All events</Link>
+        {/* Back to the list on the left; on the right, in line with the
+            ticket's right edge, how to tear off its strip. */}
+        <div className="utc-ticket-bar">
+          <Link href="/events" className="utc-ticket-back"><EventArrow back /> All events</Link>
+          <p className="utc-ticket-hint" aria-hidden="true">Drag to tear</p>
+        </div>
 
         {/* The event as a ticket: poster stub and details, and a barcode
             strip that tears off to go to the registration form. */}

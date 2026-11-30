@@ -7,16 +7,34 @@
   padding-block: 3.3rem 4.5rem;
 }
 
-.utc-ticket-back {
-  display: inline-flex;
+/* The ticket spans the page's width, so the hint at the bar's right end
+   lines up with the ticket's right edge. */
+.utc-ticket-bar {
+  display: flex;
   align-items: center;
-  gap: 1.1rem;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.utc-ticket-back,
+.utc-ticket-hint {
   font-family: var(--font-mono);
   font-size: clamp(0.875rem, 1.05vw, 1.0625rem);
   font-weight: 500;
   letter-spacing: 0.08em;
   line-height: 1.5;
   text-transform: uppercase;
+}
+
+.utc-ticket-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.utc-ticket-hint {
+  margin: 0;
+  text-align: right;
 }
 
 .utc-ticket-back:hover {
