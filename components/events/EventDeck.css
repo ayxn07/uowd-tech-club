@@ -13,6 +13,10 @@
 
 .utc-deck-copy {
   min-width: 0;
+  /* Keeps the space the "club calendar" line above the details used to
+     take (its 1.2rem line plus the gap below it), so the details sit where
+     they did beside the deck. */
+  padding-top: calc(1.2rem + clamp(1.25rem, 3vw, 2.25rem));
 }
 
 /* All events' details share one grid cell: the hidden copies set the
@@ -250,6 +254,11 @@
     align-content: start;
     gap: 2.5rem;
     min-height: 0;
+  }
+
+  /* Stacked on small screens, the copy starts right at the top. */
+  .utc-deck-copy {
+    padding-top: 0;
   }
 
   .utc-deck-controls {
