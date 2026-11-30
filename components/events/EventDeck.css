@@ -78,8 +78,8 @@
 
 /* From the lens, its whole height (its front edge is 89% across the
    projector and runs 0.5 to 0.81 of the projector's width below its top),
-   to the screen's left edge, widening to its full height: the top-left and
-   bottom-left corners of the ticket's outline, past its cut corners. Placed in the projector's column, so it moves with it when the
+   to the ticket, widening to its full height where its cut corners meet its
+   top and bottom edges. Placed in the projector's column, so it moves with it when the
    two columns are centred in the page. */
 .utc-reel-beam {
   --lens-x: calc(var(--proj-w) * 0.89);
@@ -93,8 +93,9 @@
   top: 0;
   bottom: 0;
   left: var(--lens-x);
-  /* On under the ticket by the depth of its cut corners, so the light fills
-     them; the ticket covers the rest. */
+  /* On under the ticket by the depth of its cut corners: each edge runs
+     straight from the lens to where a cut corner meets the ticket's top or
+     bottom edge, so the light fills the cuts; the ticket covers the rest. */
   width: calc(100% + var(--gap) - var(--lens-x) + var(--cut));
   background:
     radial-gradient(circle, rgb(255 255 255 / 0.85) 0 1px, transparent 1.6px) 7px 11px / 37px 29px,
@@ -102,10 +103,8 @@
     linear-gradient(90deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.16) 65%, rgb(255 255 255 / 0.1));
   clip-path: polygon(
     0 calc(var(--lens-y) - var(--lens-r)),
-    calc(100% - var(--cut)) 0,
     100% 0,
     100% 100%,
-    calc(100% - var(--cut)) 100%,
     0 calc(var(--lens-y) + var(--lens-r))
   );
   pointer-events: none;
