@@ -139,7 +139,7 @@ const HoverExpand_001 = ({
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.3 }}
-                    className="absolute inset-0 bg-linear-to-t from-[#06205f]/90 via-[#1042d6]/25 to-transparent"
+                    className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 via-40% to-transparent"
                   />
                 )}
               </AnimatePresence>
