@@ -58,6 +58,18 @@ function useStageSize() {
   return [ref, size] as const;
 }
 
+function DeckDetails({ index, title, type, date }: { index: number; title: string; type: string; date: string }) {
+  return (
+    <>
+      <p className="utc-deck-index" aria-hidden="true">{pad(index + 1)}</p>
+      <h2 className="utc-deck-title">{title}</h2>
+      <p className="utc-deck-meta">
+        {type} / <time dateTime={date}>{formatEventDate(date)}</time>
+      </p>
+    </>
+  );
+}
+
 export function EventDeck() {
   const router = useRouter();
   const reduced = useReducedMotion() ?? false;
@@ -154,27 +166,33 @@ export function EventDeck() {
       <div className="utc-deck-copy">
         <p className="utc-events-eyebrow">&gt;_ THE CLUB CALENDAR / UPCOMING</p>
 
-        <AnimatePresence mode="wait" initial={false} custom={step}>
-          <motion.div
-            key={active}
-            className="utc-deck-details"
-            custom={step}
-            variants={{
-              enter: (dir: number) => ({ opacity: 0, y: dir < 0 ? -18 : 18 }),
-              shown: { opacity: 1, y: 0, transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] } },
-              leave: (dir: number) => ({ opacity: 0, y: dir < 0 ? 14 : -14, transition: { duration: 0.16 } }),
-            }}
-            initial="enter"
-            animate={play ? "shown" : "enter"}
-            exit="leave"
-          >
-            <p className="utc-deck-index" aria-hidden="true">{pad(active + 1)}</p>
-            <h2 className="utc-deck-title">{event.title}</h2>
-            <p className="utc-deck-meta">
-              {event.type} / <time dateTime={event.date}>{formatEventDate(event.date)}</time>
-            </p>
-          </motion.div>
-        </AnimatePresence>
+        {/* Every event's details sit invisibly in the same spot, so this area
+            is always as tall as the longest title and the controls below never
+            move. The current event's details sit on top, along the bottom. */}
+        <div className="utc-deck-details-frame">
+          {EVENTS.map((item, index) => (
+            <div key={item.slug} className="utc-deck-details utc-deck-sizer" aria-hidden="true">
+              <DeckDetails index={index} title={item.title} type={item.type} date={item.date} />
+            </div>
+          ))}
+          <AnimatePresence mode="wait" initial={false} custom={step}>
+            <motion.div
+              key={active}
+              className="utc-deck-details utc-deck-current"
+              custom={step}
+              variants={{
+                enter: (dir: number) => ({ opacity: 0, y: dir < 0 ? -18 : 18 }),
+                shown: { opacity: 1, y: 0, transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] } },
+                leave: (dir: number) => ({ opacity: 0, y: dir < 0 ? 14 : -14, transition: { duration: 0.16 } }),
+              }}
+              initial="enter"
+              animate={play ? "shown" : "enter"}
+              exit="leave"
+            >
+              <DeckDetails index={active} title={event.title} type={event.type} date={event.date} />
+            </motion.div>
+          </AnimatePresence>
+        </div>
 
         <motion.div
           className="utc-deck-actions"
