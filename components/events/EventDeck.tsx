@@ -78,6 +78,14 @@ export function EventDeck() {
   // `previous` is where the deck was before the latest move; it decides which
   // cards travel round the front. Once a move has settled the two agree again.
   const [{ active, previous }, setDeck] = useState({ active: 0, previous: 0 });
+  // Next keeps this page alive (React <Activity>) while another page is open,
+  // and the details block comes back reset to its hidden starting pose. A new
+  // key each time the page is shown again lets it play its entrance instead.
+  const [visit, setVisit] = useState(0);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setVisit((count) => count + 1));
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   const go = useCallback((to: number) => {
     setDeck((deck) => {
@@ -177,7 +185,7 @@ export function EventDeck() {
           ))}
           <AnimatePresence mode="wait" initial={false} custom={step}>
             <motion.div
-              key={active}
+              key={`${visit}-${active}`}
               className="utc-deck-details utc-deck-current"
               custom={step}
               variants={{
