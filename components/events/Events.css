@@ -11,10 +11,6 @@
   z-index: -1;
 }
 
-.utc-events-showcase {
-  padding-bottom: clamp(4rem, 8vw, 7rem);
-}
-
 .utc-events-page *,
 .utc-events-page *::before,
 .utc-events-page *::after {

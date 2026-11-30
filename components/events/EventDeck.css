@@ -1,0 +1,249 @@
+/* Events page: event details on the left, a fanned deck of posters on the right. */
+.utc-deck {
+  --deck-cut: 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  min-height: max(36rem, calc(100svh - 3.75rem));
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  outline: none;
+}
+
+.utc-deck-copy {
+  min-width: 0;
+}
+
+.utc-deck-details {
+  margin-top: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+/* The big index, drawn as an outline. */
+.utc-deck-index {
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 6vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px #ffffff;
+}
+
+.utc-deck-title {
+  margin-top: 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 5.6vw, 5.75rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.utc-deck-meta {
+  margin-top: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.85rem, 1.1vw, 1rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.utc-deck-actions {
+  margin-top: 2rem;
+}
+
+/* White tab with the brand cut, like the other calls to action. */
+.utc-deck-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.6rem;
+  background: #ffffff;
+  color: var(--utc-cobalt);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, calc(100% - 0.85rem) 0, 100% 0.85rem, 100% 100%, 0.85rem 100%, 0 calc(100% - 0.85rem));
+}
+
+.utc-deck-cta span {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.utc-deck-cta:hover span {
+  transform: translateX(5px);
+}
+
+.utc-deck-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem clamp(2rem, 6vw, 5rem);
+  margin-top: 2.5rem;
+}
+
+.utc-deck-dots {
+  display: flex;
+  gap: 0.9rem;
+}
+
+.utc-deck-dot {
+  position: relative;
+  width: 1.15rem;
+  height: 1.15rem;
+  padding: 0;
+  border: 2px solid #ffffff;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+/* A bigger hit area than the square itself. */
+.utc-deck-dot::after {
+  content: "";
+  position: absolute;
+  inset: -0.5rem;
+}
+
+.utc-deck-dot:hover {
+  transform: scale(1.15);
+}
+
+.utc-deck-dot[aria-current] {
+  background: #ffffff;
+}
+
+.utc-deck-arrows {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* Square buttons with the brand cut: a white outline that fills on hover. */
+.utc-deck-arrow {
+  --arrow-cut: 0.85rem;
+  position: relative;
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border: 0;
+  background: #ffffff;
+  color: #ffffff;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - var(--arrow-cut)) 0, 100% var(--arrow-cut), 100% 100%, var(--arrow-cut) 100%, 0 calc(100% - var(--arrow-cut)));
+  transition: color 0.25s ease, transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.utc-deck-arrow::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: var(--utc-cobalt);
+  clip-path: polygon(0 0, calc(100% - var(--arrow-cut) + 1px) 0, 100% calc(var(--arrow-cut) - 1px), 100% 100%, calc(var(--arrow-cut) - 1px) 100%, 0 calc(100% - var(--arrow-cut) + 1px));
+  transition: opacity 0.25s ease;
+}
+
+.utc-deck-arrow:hover {
+  color: var(--utc-cobalt);
+}
+
+.utc-deck-arrow:hover::before {
+  opacity: 0;
+}
+
+.utc-deck-arrow:active {
+  transform: scale(0.94);
+}
+
+.utc-deck-arrow svg {
+  position: relative;
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: square;
+}
+
+/* The fan. Cards pivot on their left edge so the stack fans out to the right. */
+.utc-deck-stage {
+  position: relative;
+  width: 100%;
+}
+
+.utc-deck-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: pointer;
+  transform-origin: 0% 50%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.utc-deck-card[data-top] {
+  cursor: grab;
+}
+
+.utc-deck-card[data-top]:active {
+  cursor: grabbing;
+}
+
+.utc-deck-face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b1020;
+  clip-path: polygon(0 0, calc(100% - var(--deck-cut)) 0, 100% var(--deck-cut), 100% 100%, var(--deck-cut) 100%, 0 calc(100% - var(--deck-cut)));
+}
+
+.utc-deck-face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  pointer-events: none;
+}
+
+/* Cards further back sit a little darker, so the top card leads. */
+.utc-deck-shade {
+  position: absolute;
+  inset: 0;
+  background: #06164a;
+  pointer-events: none;
+}
+
+.utc-deck :is(a, button):focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 5px;
+}
+
+@media (max-width: 900px) {
+  .utc-deck {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 2.5rem;
+    min-height: 0;
+  }
+
+  .utc-deck-details {
+    margin-top: 1rem;
+  }
+
+  .utc-deck-controls {
+    justify-content: space-between;
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .utc-deck-cta {
+    width: 100%;
+    justify-content: center;
+  }
+}
