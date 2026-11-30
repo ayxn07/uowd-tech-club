@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { InteractiveGrid } from "@/components/InteractiveGrid";
 import { EventArrow } from "@/components/events/EventCard";
-import { BARCODE_HEIGHT, barcodeBars } from "@/components/events/eventBarcode";
+import { EventTicket } from "@/components/events/EventTicket";
 import { EVENTS, formatEventDate } from "@/components/events/eventData";
 import "@/components/events/EventTicket.css";
 
@@ -45,9 +45,10 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
       <div className="utc-events-container utc-ticket-page">
         <Link href="/events" className="utc-ticket-back"><EventArrow back /> All events</Link>
 
-        {/* The event as a ticket: poster stub, details, and a barcode strip. */}
+        {/* The event as a ticket: poster stub and details, and a barcode
+            strip that tears off to go to the registration form. */}
         <div className="utc-ticket-shadow">
-          <article className="utc-ticket" aria-labelledby="utc-ticket-title" style={fit}>
+          <EventTicket slug={event.slug} title={event.title} registerUrl={event.registerUrl} style={fit}>
             <div className="utc-ticket-stub">
               <Image
                 src={`/images/events/posters/${event.slug}.webp`}
@@ -71,33 +72,12 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
                 ))}
               </dl>
             </div>
-            <div className="utc-ticket-strip" aria-hidden="true">
-              {/* Scissors on the dashed line: the strip tears off like a real ticket's. */}
-              <svg className="utc-ticket-scissors" viewBox="0 0 24 24">
-                <circle cx="6" cy="6" r="3" />
-                <circle cx="6" cy="18" r="3" />
-                <path d="M8.12 8.12 12 12M20 4 8.12 15.88M14.8 14.8 20 20" />
-              </svg>
-              <svg className="utc-ticket-barcode" viewBox={`0 0 82 ${BARCODE_HEIGHT}`} preserveAspectRatio="none">
-                {barcodeBars(event.slug).map((bar) => (
-                  <rect key={bar.y} x="0" y={bar.y} width="82" height={bar.height} />
-                ))}
-              </svg>
-              <span>Admit one</span>
-            </div>
-          </article>
+          </EventTicket>
         </div>
 
-        {/* No booking link has been supplied yet, so the button waits inert until one is. */}
-        {event.registerUrl ? (
-          <a href={event.registerUrl} className="utc-ticket-register">
-            Register interest <span aria-hidden="true">→</span>
-          </a>
-        ) : (
-          <a className="utc-ticket-register" aria-disabled="true" title="Registration opens soon">
-            Register interest <span aria-hidden="true">→</span>
-          </a>
-        )}
+        <a href={event.registerUrl} className="utc-ticket-register">
+          Register interest <span aria-hidden="true">→</span>
+        </a>
 
         <div className="utc-ticket-info">
           <section aria-labelledby="utc-ticket-about">

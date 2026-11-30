@@ -8,9 +8,13 @@ export type ClubEvent = {
   description: string;
   /** Three short lines for the "What you'll do" list on the event's page. */
   steps: readonly [string, string, string];
-  /** Where "Register interest" goes, once a booking link is supplied. */
-  registerUrl?: string;
+  /** The event's registration form, where tearing the ticket and "Register interest" go. */
+  registerUrl: string;
 };
+
+// A stand-in until each workshop has its own registration form: swap in the
+// real form's link on each event below.
+const PLACEHOLDER_FORM = "https://www.google.com/";
 
 // The demo workshop lineup already shown on the homepage. Logistics and booking
 // links have not been supplied, so those remain unconfirmed in the event UI.
@@ -28,6 +32,7 @@ export const EVENTS: readonly ClubEvent[] = [
       "Experiment with AI-generated code and shape it",
       "Understand the result and where AI fits your process",
     ],
+    registerUrl: PLACEHOLDER_FORM,
   },
   {
     slug: "git-github",
@@ -42,6 +47,7 @@ export const EVENTS: readonly ClubEvent[] = [
       "Create a repository, commit changes and push them",
       "Collaborate on one project with branches and pull requests",
     ],
+    registerUrl: PLACEHOLDER_FORM,
   },
   {
     slug: "ai-llms",
@@ -56,6 +62,7 @@ export const EVENTS: readonly ClubEvent[] = [
       "Explore real use cases and practical applications",
       "Discuss capabilities, limitations, and responsible use",
     ],
+    registerUrl: PLACEHOLDER_FORM,
   },
   {
     slug: "ai-101",
@@ -70,6 +77,7 @@ export const EVENTS: readonly ClubEvent[] = [
       "See where AI shows up in everyday applications",
       "Take a first step towards building with AI",
     ],
+    registerUrl: PLACEHOLDER_FORM,
   },
   {
     slug: "python-basics",
@@ -84,6 +92,7 @@ export const EVENTS: readonly ClubEvent[] = [
       "Write and run your first Python programs",
       "Finish with a small script that automates a real task",
     ],
+    registerUrl: PLACEHOLDER_FORM,
   },
   {
     slug: "prompt-engineering",
@@ -98,6 +107,7 @@ export const EVENTS: readonly ClubEvent[] = [
       "See how small changes in wording alter the answer",
       "Write prompts that get useful, reliable results",
     ],
+    registerUrl: PLACEHOLDER_FORM,
   },
 ];
 
