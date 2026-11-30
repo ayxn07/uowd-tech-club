@@ -1,0 +1,125 @@
+/* A full-width band of the other upcoming events, scrolling left between
+   two white rules. It pauses while hovered or focused, and holds still (and
+   scrolls by hand instead) for reduced motion. */
+.utc-marquee {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 6rem;
+  border-block: 2px solid rgb(255 255 255 / 0.85);
+  /* The band fades out at both ends. */
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.utc-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: utc-marquee-scroll 42s linear infinite;
+}
+
+.utc-marquee:hover .utc-marquee-track,
+.utc-marquee:focus-within .utc-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Each copy of the list is the same width, so moving one copy's width loops seamlessly. */
+@keyframes utc-marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.utc-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.utc-marquee-item {
+  display: flex;
+  align-items: center;
+}
+
+.utc-marquee-link {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 1.6vw, 1.5rem);
+  padding: 1.4rem clamp(1.25rem, 2.2vw, 2.25rem);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* The poster, small, with the brand cut. */
+.utc-marquee-poster {
+  display: block;
+  width: clamp(2.75rem, 3.6vw, 3.75rem);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  clip-path: polygon(0 0, calc(100% - 0.4rem) 0, 100% 0.4rem, 100% 100%, 0.4rem 100%, 0 calc(100% - 0.4rem));
+}
+
+.utc-marquee-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.utc-marquee-date {
+  font-family: var(--font-mono);
+  font-size: clamp(0.8125rem, 1vw, 1.05rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Brand light blue on hover, as elsewhere on the site. */
+.utc-marquee-link:hover .utc-marquee-title,
+.utc-marquee-link:focus-visible .utc-marquee-title {
+  color: #b3e4fc;
+}
+
+.utc-marquee-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -6px;
+}
+
+.utc-marquee-separator {
+  font-family: var(--font-mono);
+  font-size: clamp(1.1rem, 1.6vw, 1.6rem);
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+@media (max-width: 900px) {
+  .utc-marquee {
+    margin-bottom: 4rem;
+  }
+
+  .utc-marquee-link {
+    padding-block: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .utc-marquee {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .utc-marquee-track {
+    animation: none;
+  }
+
+  /* Only the first copy, to scroll through by hand. */
+  .utc-marquee-group[aria-hidden] {
+    display: none;
+  }
+}

@@ -4,7 +4,7 @@
   --ticket-ink: #0b1020;
   --ticket-cut: 1.9rem;
   width: min(100% - clamp(2.5rem, 15vw, 16rem), 88rem);
-  padding-block: 3.3rem 6rem;
+  padding-block: 3.3rem 4.5rem;
 }
 
 .utc-ticket-back {

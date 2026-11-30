@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { InteractiveGrid } from "@/components/InteractiveGrid";
 import { EventArrow } from "@/components/events/EventCard";
+import { EventMarquee } from "@/components/events/EventMarquee";
 import { EventTicket } from "@/components/events/EventTicket";
 import { EVENTS, formatEventDate } from "@/components/events/eventData";
 import "@/components/events/EventTicket.css";
@@ -97,6 +98,9 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
           </section>
         </div>
       </div>
+
+      {/* The other upcoming events, scrolling past across the full width. */}
+      <EventMarquee current={event.slug} />
     </main>
   );
 }
