@@ -12,7 +12,7 @@
      span them exactly. */
   --side: clamp(17rem, 25vw, 25rem);
   --gap: clamp(2rem, 4vw, 4.5rem);
-  --proj-w: clamp(9rem, 13.5vw, 14rem);
+  --proj-w: clamp(10.5rem, 16vw, 17rem);
   /* The screen takes about four fifths of the height left over, so it sits
      with room around it rather than filling the space. */
   --stage-h: clamp(
@@ -76,14 +76,15 @@
   fill: #ffffff;
 }
 
-/* From the lens (89% across the projector, 65% of its width below its top)
+/* From the lens, its whole height (its front edge is 89% across the
+   projector and runs 0.5 to 0.81 of the projector's width below its top),
    to the screen's left edge, widening to meet the top and bottom corners of
    that edge. Placed in the projector's column, so it moves with it when the
    two columns are centred in the page. */
 .utc-reel-beam {
   --lens-x: calc(var(--proj-w) * 0.89);
-  --lens-y: calc(var(--proj-drop) + var(--proj-w) * 0.65);
-  --lens-r: calc(var(--proj-w) * 0.1);
+  --lens-y: calc(var(--proj-drop) + var(--proj-w) * 0.655);
+  --lens-r: calc(var(--proj-w) * 0.15);
   position: absolute;
   z-index: 0;
   /* Both end lines given: left as auto, an absolutely placed box would run
