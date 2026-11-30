@@ -47,6 +47,24 @@ export const EVENTS: readonly ClubEvent[] = [
     summary: "Start with the fundamentals. Find your way into AI.",
     description: "Curious about artificial intelligence? Start with the core ideas, vocabulary and everyday applications that make the field easier to navigate. A first step towards exploring what you could build next.",
   },
+  {
+    slug: "python-basics",
+    title: "Python Basics",
+    type: "Workshop",
+    topic: "Development",
+    date: "2026-12-16",
+    summary: "Write your first lines of Python. Make the computer do the boring part.",
+    description: "Start programming with one of the most approachable languages there is. Get comfortable with variables, loops and functions, and finish with a small script that automates something real.",
+  },
+  {
+    slug: "prompt-engineering",
+    title: "Prompt Engineering",
+    type: "Workshop",
+    topic: "AI & ML",
+    date: "2027-01-13",
+    summary: "Ask better. Get better answers from AI tools.",
+    description: "Learn how to write prompts that get useful, reliable results. Explore structure, context and examples, and see why small changes in wording can make a big difference to what an AI model gives back.",
+  },
 ];
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
