@@ -52,14 +52,14 @@ test("homepage About copy sits above a feathered white grid wash, not a visible 
   assert.match(rule(readability, ".section-light.about-section"), /--grid-line: rgb\(16 66 214 \/ 0\.08\);/);
 });
 
-test("the About-page STUDENTS word uses a separate gold-and-blue scroll-triggered highlighter", () => {
+test("the About-page STUDENTS word uses a separate light-blue scroll-triggered highlighter", () => {
   const page = read("../app/about/page.tsx");
   const highlight = read("./about/AboutStudentHighlight.css");
   assert.match(page, /<RevealOnScroll className="utc-about-intro-copy" replayOnNavigation="\/about">/);
   assert.match(page, /Built by <span className="utc-about-student-highlight">students<\/span>\.<\/span>/);
   assert.match(page, /import "@\/components\/about\/AboutStudentHighlight\.css";/);
   const styling = rule(highlight, ".utc-about-student-highlight");
-  assert.match(styling, /background: linear-gradient\(#e4e50b, #e4e50b\) no-repeat 0 0 \/ 100% 100%;/);
+  assert.match(styling, /background: linear-gradient\(#b3e4fc, #b3e4fc\) no-repeat 0 0 \/ 100% 100%;/);
   assert.match(styling, /color: var\(--utc-cobalt\);/);
   assert.match(styling, /background-size 420ms cubic-bezier\(0\.65, 0, 0\.35, 1\)/);
   assert.match(styling, /color 120ms linear/);

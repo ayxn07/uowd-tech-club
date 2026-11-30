@@ -66,7 +66,7 @@ test("the archive heading highlights only STORY, DATE and TIME in the title pale
   );
   const highlightStyles = css.match(/\.utc-about-student-highlight,\.utc-about-history-highlight\{([^}]+)\}/)?.[1];
   assert.ok(highlightStyles);
-  assert.match(highlightStyles, /background:linear-gradient\(#e4e50b,#e4e50b\)/);
+  assert.match(highlightStyles, /background:linear-gradient\(#b3e4fc,#b3e4fc\)/);
   assert.match(highlightStyles, /color:var\(--utc-cobalt\)/);
 });
 
