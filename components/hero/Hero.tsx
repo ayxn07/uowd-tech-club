@@ -65,11 +65,9 @@ export function Hero() {
 
         <div className="utc-workspace-visual">
           <div className="utc-workspace-offset-frame" aria-hidden />
-          {/* Corner brackets like the startup intro's frame, opening towards
-              the window, with their corner where the old crosshair's centre was. */}
-          <svg className="utc-workspace-crosshair utc-workspace-crosshair-top" viewBox="0 0 40 40" aria-hidden>
-            <path d="M40 20H20v20" fill="none" stroke="currentColor" strokeWidth="2" />
-          </svg>
+          {/* Corner brackets like the startup intro's frame: one off the
+              window's top-left corner, one off the offset frame's bottom-right. */}
+          <span className="utc-workspace-corner utc-workspace-corner-top" aria-hidden />
 
           <div className="utc-workspace-window">
             <div className="utc-workspace-titlebar" aria-hidden>
@@ -98,9 +96,7 @@ export function Hero() {
           <svg className="utc-workspace-cursor" viewBox="0 0 48 56" aria-hidden>
             <path d="m5 4 34 27-16 2 9 16-8 4-9-17-10 12Z" fill="var(--utc-cobalt)" stroke="currentColor" strokeWidth="2.5" />
           </svg>
-          <svg className="utc-workspace-crosshair utc-workspace-crosshair-bottom" viewBox="0 0 40 40" aria-hidden>
-            <path d="M0 20h20V0" fill="none" stroke="currentColor" strokeWidth="2" />
-          </svg>
+          <span className="utc-workspace-corner utc-workspace-corner-bottom" aria-hidden />
         </div>
       </div>
     </section>

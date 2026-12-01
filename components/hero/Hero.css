@@ -222,21 +222,32 @@
   pointer-events: none;
 }
 
-.utc-workspace-crosshair {
+/* Each bracket's corner sits the same distance out, diagonally, from the
+   corner it marks, with its arms running along that corner's two edges. */
+.utc-workspace-corner {
+  --corner-arm: clamp(1.5rem, 2.75vw, 2.75rem);
+  --corner-gap: clamp(0.75rem, 1.4vw, 1.4rem);
   position: absolute;
-  width: clamp(1.25rem, 2.5vw, 2.5rem);
-  height: auto;
+  width: var(--corner-arm);
+  height: var(--corner-arm);
+  border: 0 solid #ffffff;
   pointer-events: none;
 }
 
-.utc-workspace-crosshair-top {
-  top: -8%;
-  left: -6%;
+/* Off the window, which fills the visual. */
+.utc-workspace-corner-top {
+  top: calc(var(--corner-gap) * -1);
+  left: calc(var(--corner-gap) * -1);
+  border-top-width: 3px;
+  border-left-width: 3px;
 }
 
-.utc-workspace-crosshair-bottom {
-  right: -4%;
-  bottom: -19%;
+/* Off the offset frame, whose outer corner is at right -4.5%, bottom -7%. */
+.utc-workspace-corner-bottom {
+  right: calc(-4.5% - var(--corner-gap));
+  bottom: calc(-7% - var(--corner-gap));
+  border-right-width: 3px;
+  border-bottom-width: 3px;
 }
 
 @media (min-width: 901px) {
