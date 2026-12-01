@@ -17,8 +17,6 @@ export type StorySection = {
 };
 
 export type StoryArticle = {
-  /** The breadcrumb folder the story's file sits in. */
-  folder: string;
   author: string;
   /** CSS object-position for the wide photo, when the card's crop does not suit it. */
   photoPosition?: string;
@@ -28,7 +26,6 @@ export type StoryArticle = {
 
 export const STORY_ARTICLES: Readonly<Record<string, StoryArticle>> = {
   "git-github-workshop": {
-    folder: "Recaps",
     author: "Programming team",
     photoPosition: "center 27%",
     intro:
@@ -97,7 +94,6 @@ export const STORY_ARTICLES: Readonly<Record<string, StoryArticle>> = {
   },
 
   "vibe-coding-workshop": {
-    folder: "Recaps",
     author: "AI team",
     intro:
       "UOWD Tech Club hosted a Vibe Coding workshop on a different way to build: describing an idea in plain language and letting AI write a first draft of the code. The session gave members a practical feel for AI-assisted development and where it fits into how they work.",
@@ -147,7 +143,6 @@ export const STORY_ARTICLES: Readonly<Record<string, StoryArticle>> = {
   },
 
   "uowd-capture-the-flag": {
-    folder: "Competitions",
     author: "Cyber team",
     intro:
       "UOWD hosted its first Capture the Flag: a four-hour, on-campus cybersecurity competition run in partnership with DEF-X and HackTheBox. It was a milestone for the club, and a first taste of competitive security for many of the players.",
@@ -197,7 +192,6 @@ export const STORY_ARTICLES: Readonly<Record<string, StoryArticle>> = {
   },
 
   "mcp-build-series": {
-    folder: "Series",
     author: "AI team",
     intro:
       "The MCP Build Series ran over two days: a day exploring the Model Context Protocol and agentic logic, followed by a next-day competition judged by professors.",
@@ -237,7 +231,6 @@ export const STORY_ARTICLES: Readonly<Record<string, StoryArticle>> = {
   },
 
   "odoo-series": {
-    folder: "Series",
     author: "Events team",
     intro:
       "The Odoo Series was a run of five online workshops leading to a hackathon-style competition, in collaboration with Engineers Australia and Odoo.",
@@ -287,7 +280,6 @@ export const STORY_ARTICLES: Readonly<Record<string, StoryArticle>> = {
   },
 
   "find-the-hacker-osint": {
-    folder: "Recaps",
     author: "Cyber team",
     intro:
       "Find the Hacker was an online workshop in open-source intelligence, or OSINT. Members followed a trail of public information to track down a fictional hacker, the way a digital investigator would.",
@@ -327,7 +319,6 @@ export const STORY_ARTICLES: Readonly<Record<string, StoryArticle>> = {
   },
 
   "among-us-irl": {
-    folder: "Club life",
     author: "Events team",
     intro:
       "The club turned Among Us into a real-life game: three hours of tasks, impostors and eliminations, with a phone app running the game.",
@@ -367,7 +358,6 @@ export const STORY_ARTICLES: Readonly<Record<string, StoryArticle>> = {
   },
 
   "agentic-ai-workshop": {
-    folder: "Recaps",
     author: "AI team",
     intro:
       "The Agentic AI workshop introduced members to AI agents: systems that can think, plan and act towards a goal. Members built agents step by step while learning how their architecture fits together.",
@@ -407,7 +397,6 @@ export const STORY_ARTICLES: Readonly<Record<string, StoryArticle>> = {
   },
 
   "python-bootcamp": {
-    folder: "Recaps",
     author: "Programming team",
     intro:
       "The Python Bootcamp gave members a hands-on start in one of the most approachable programming languages, from its syntax and operations to the fundamentals every program builds on.",

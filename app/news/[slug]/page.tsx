@@ -37,7 +37,6 @@ const storyAt = (index: number, offset: number) =>
 export default async function NewsStoryPage({ params }: PageProps<"/news/[slug]">) {
   const { slug } = await params;
   const { index, story, article } = findStory(slug);
-  const file = `${story.slug}.md`;
   const previous = storyAt(index, -1);
   const next = storyAt(index, 1);
   const keepReading = [1, 2, 3].map((offset) => storyAt(index, offset));
@@ -85,25 +84,13 @@ export default async function NewsStoryPage({ params }: PageProps<"/news/[slug]"
       <InteractiveGrid />
       <HideNavbar />
       <div className="utc-news-container">
-        {/* The navbar is hidden on a story; this button takes its place, back
-            to the News page. */}
-        <div className="utc-readme-top">
-          <Link href="/news" className="utc-readme-back">
-            <EventArrow back /> Back to news
-          </Link>
-          <nav className="utc-readme-crumbs" aria-label="Breadcrumb">
-            <span aria-hidden="true">&gt;_</span>
-            <ol>
-              <li><Link href="/news">News</Link></li>
-              <li>{article.folder}</li>
-              <li aria-current="page">{file}</li>
-            </ol>
-          </nav>
-        </div>
-
         <article className="utc-readme" aria-labelledby="utc-readme-title">
+          {/* The navbar is hidden on a story; this button takes its place,
+              back to the News page. */}
           <header className="utc-readme-bar">
-            <p className="utc-readme-tab">{file}</p>
+            <Link href="/news" className="utc-readme-back">
+              <EventArrow back /> Back to news
+            </Link>
             <p className="utc-readme-meta">
               <time dateTime={story.date}>{formatNewsDate(story.date)}</time>{" "}
               <span aria-hidden="true">·</span> {story.readTime}
