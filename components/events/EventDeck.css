@@ -323,7 +323,7 @@
   white-space: nowrap;
 }
 
-/* Across the full width: white film with a row of blue sprocket holes along
+/* Across the full width: light-blue film with a row of blue sprocket holes along
    each edge, a frame per event. */
 .utc-reel-strip {
   display: grid;
@@ -334,7 +334,7 @@
   background:
     linear-gradient(90deg, var(--utc-cobalt) 0 0.55rem, transparent 0) 0.5rem 0.575rem / 1.5rem 0.55rem repeat-x,
     linear-gradient(90deg, var(--utc-cobalt) 0 0.55rem, transparent 0) 0.5rem calc(100% - 0.575rem) / 1.5rem 0.55rem repeat-x,
-    #ffffff;
+    #b3e4fc;
   animation: utc-reel-roll 0.6s linear infinite;
 }
 
