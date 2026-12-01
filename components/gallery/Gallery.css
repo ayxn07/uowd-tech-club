@@ -37,12 +37,12 @@
 
 /* ---------- Heading ---------- */
 
-/* The title on the left, the filters right-aligned beside it, along its
-   bottom edge. On narrow screens the filters wrap underneath. */
+/* The title on the left, the filters right-aligned beside it and centred
+   on it. On narrow screens the filters wrap underneath. */
 .utc-gallery-heading {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: clamp(1.25rem, 1.7vw, 1.75rem) 2rem;
 }
