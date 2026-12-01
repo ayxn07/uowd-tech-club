@@ -244,20 +244,25 @@ a.utc-news-tile:hover svg {
 }
 
 .utc-news-arrow-button {
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
   align-self: flex-end;
   margin-top: auto;
-  width: 3rem;
-  height: 3rem;
+  min-height: 3rem;
+  padding: 0 1.375rem;
   background: var(--utc-cobalt);
   color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-transform: uppercase;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.625rem), calc(100% - 0.625rem) 100%, 0 100%);
-  transition: background-color 300ms var(--news-ease);
 }
 
-.utc-news-announcement:hover .utc-news-arrow-button {
-  background: var(--utc-ink);
+.utc-news-arrow-button svg {
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
 /* Recap: photo with the headline over a cobalt fade. */

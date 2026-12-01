@@ -61,7 +61,7 @@ export function NewsHero() {
           </p>
           <h2>{ANNOUNCEMENT.title}</h2>
           <span className="utc-news-arrow-button">
-            <EventArrow />
+            View details <EventArrow />
           </span>
         </Link>
 
