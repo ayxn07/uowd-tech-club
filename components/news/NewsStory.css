@@ -116,7 +116,7 @@ body[data-hide-navbar] .site-header {
 
 .utc-readme-body {
   display: grid;
-  grid-template-columns: 23.5% minmax(0, 1fr);
+  grid-template-columns: 26% minmax(0, 1fr);
   align-items: stretch;
   transition: grid-template-columns 450ms var(--readme-ease);
 }
@@ -257,7 +257,7 @@ body[data-hide-navbar] .site-header {
 }
 
 .utc-readme-toc a[aria-current] {
-  background: var(--utc-cobalt);
+  background: var(--utc-ink);
   color: #fff;
 }
 
