@@ -627,9 +627,13 @@ a.utc-news-tile:hover svg {
       "featured"
       "announcement"
       "recap"
-      "stat"
-      "board"
       "trending";
+  }
+
+  /* Phones skip the members count and the board teaser. */
+  .utc-news-stat,
+  .utc-news-board {
+    display: none;
   }
 
   .utc-news-featured {
