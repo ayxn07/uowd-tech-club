@@ -1120,6 +1120,12 @@ html[data-theme="dark"] .section-dark {
   --dissolve-highlight: var(--utc-neon);
 }
 
+/* Home About section: white type; the highlighted words keep their own
+   colours, and the borders and photo frame stay neon. */
+html[data-theme="dark"] .about-section .about {
+  color: #ffffff;
+}
+
 /* Highlighted words sit on neon inside panels. */
 html[data-theme="dark"] .hl {
   color: var(--utc-night);
