@@ -1174,10 +1174,12 @@ html[data-theme="dark"] .circle-cursor[data-light-surface] {
   --cursor-colour: var(--utc-night);
 }
 
-/* Navbar: a panel with white links and neon for the current page. */
+/* Navbar: neon, with the logo, links, pointer, outline and theme switch
+   all in night. */
 html[data-theme="dark"] .site-header {
-  --utc-cobalt: var(--utc-neon);
-  background-color: var(--utc-panel);
+  --utc-cobalt: var(--utc-night);
+  --utc-ink: var(--utc-night);
+  background-color: var(--utc-neon);
 }
 
 /* An image with a dark-theme copy renders both; only one shows. A hidden
