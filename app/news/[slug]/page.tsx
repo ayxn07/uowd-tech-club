@@ -127,10 +127,10 @@ export default async function NewsStoryPage({ params }: PageProps<"/news/[slug]"
             <p>Written by {article.author}</p>
             <nav aria-label="Other stories">
               <Link href={storyHref(previous.slug)} aria-label={`Previous story: ${previous.title}`}>
-                &lt;- Prev story
+                <EventArrow back /> <span>Prev story</span>
               </Link>
               <Link href={storyHref(next.slug)} aria-label={`Next story: ${next.title}`}>
-                Next story -&gt;
+                <span>Next story</span> <EventArrow />
               </Link>
             </nav>
           </footer>

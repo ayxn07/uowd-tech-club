@@ -386,7 +386,7 @@ body[data-hide-navbar] .site-header {
   justify-content: space-between;
   gap: 0.75rem 2rem;
   padding: 0.9375rem 1.875rem 0.9375rem 2rem;
-  background: var(--utc-cobalt);
+  background: var(--utc-ink);
   color: #fff;
   font-size: clamp(0.8125rem, 1vw, 1rem);
   line-height: 1;
@@ -408,7 +408,7 @@ body[data-hide-navbar] .site-header {
 
 /* The story links underline from their first letter to their last on hover,
    like the story cards on the News page. */
-.utc-readme-foot a,
+.utc-readme-foot a span,
 .utc-readme-back span,
 .utc-keep-link {
   color: inherit;
@@ -417,19 +417,47 @@ body[data-hide-navbar] .site-header {
   transition: background-size 600ms var(--readme-ease);
 }
 
-.utc-readme-foot a,
+/* Room above to match the underline's below, keeping the words level with
+   the arrow beside them. */
+.utc-readme-foot a span,
 .utc-readme-back span {
-  padding-bottom: 0.35em;
+  padding-block: 0.35em;
   background-position: 0 100%;
 }
 
-.utc-readme-foot a:hover,
-.utc-readme-foot a:focus-visible,
+.utc-readme-foot a:hover span,
+.utc-readme-foot a:focus-visible span,
 .utc-readme-back:hover span,
 .utc-readme-back:focus-visible span,
 .utc-keep-card:hover .utc-keep-link,
 .utc-keep-link:focus-visible {
   background-size: 100% 2px;
+}
+
+/* Prev and next carry the back button's arrow, nudging the way they go. */
+.utc-readme-foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.utc-readme-foot svg {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  transition: transform 350ms var(--readme-ease);
+}
+
+.utc-readme-foot a:first-child:hover svg,
+.utc-readme-foot a:first-child:focus-visible svg {
+  transform: translateX(-4px);
+}
+
+.utc-readme-foot a:last-child:hover svg,
+.utc-readme-foot a:last-child:focus-visible svg {
+  transform: translateX(4px);
 }
 
 .utc-readme-foot a:focus-visible {
@@ -461,8 +489,8 @@ body[data-hide-navbar] .site-header {
   list-style: none;
 }
 
-/* A pale outline, chipped at the top- and bottom-right corners with the
-   white card inside it. */
+/* A pale outline, chipped at all four corners, with the white card inside
+   it chipped parallel to it. */
 .utc-keep-card {
   --keep-cut: 1rem;
   --keep-line: 2px;
@@ -470,12 +498,14 @@ body[data-hide-navbar] .site-header {
   padding: var(--keep-line);
   background: #d5ddfb;
   clip-path: polygon(
-    0 0,
+    var(--keep-cut) 0,
     calc(100% - var(--keep-cut)) 0,
     100% var(--keep-cut),
     100% calc(100% - var(--keep-cut)),
     calc(100% - var(--keep-cut)) 100%,
-    0 100%
+    var(--keep-cut) 100%,
+    0 calc(100% - var(--keep-cut)),
+    0 var(--keep-cut)
   );
 }
 
@@ -489,12 +519,14 @@ body[data-hide-navbar] .site-header {
   background: #fff;
   color: var(--utc-cobalt);
   clip-path: polygon(
-    0 0,
+    var(--keep-inner-cut) 0,
     calc(100% - var(--keep-inner-cut)) 0,
     100% var(--keep-inner-cut),
     100% calc(100% - var(--keep-inner-cut)),
     calc(100% - var(--keep-inner-cut)) 100%,
-    0 100%
+    var(--keep-inner-cut) 100%,
+    0 calc(100% - var(--keep-inner-cut)),
+    0 var(--keep-inner-cut)
   );
 }
 
@@ -616,7 +648,10 @@ body[data-hide-navbar] .site-header {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .utc-readme-foot a,
+  .utc-readme-foot a span,
+  .utc-readme-foot svg,
+  .utc-readme-back span,
+  .utc-readme-back svg,
   .utc-keep-link,
   .utc-keep-read svg,
   .utc-readme-toc a {
