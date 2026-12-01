@@ -3,7 +3,7 @@
 // components/about/clubHistory.ts). The photos are the site's own club photos,
 // standing in until the media team's event shoots are added here.
 
-export type GalleryFilter = "all" | "events" | "workshops" | "hackathons";
+export type GalleryFilter = "all" | "workshops" | "hackathons";
 
 export type GalleryPhoto = {
   /** The name shown on the tile and in the lightbox, like a camera file. */
@@ -19,7 +19,7 @@ export type GalleryPhoto = {
   endDate?: string;
   place?: string;
   credit: string;
-  tags: readonly Exclude<GalleryFilter, "all" | "events">[];
+  tags: readonly Exclude<GalleryFilter, "all">[];
 };
 
 export type GalleryFolder = {
@@ -32,7 +32,7 @@ export type GalleryFolder = {
   endDate?: string;
   place?: string;
   credit: string;
-  tags: readonly Exclude<GalleryFilter, "all" | "events">[];
+  tags: readonly Exclude<GalleryFilter, "all">[];
   photos: readonly GalleryPhoto[];
 };
 
@@ -40,7 +40,7 @@ export type GallerySingle = { kind: "photo"; id: string; photo: GalleryPhoto };
 
 export type GalleryItem = GallerySingle | GalleryFolder;
 
-export const GALLERY_FILTERS: readonly GalleryFilter[] = ["all", "events", "workshops", "hackathons"];
+export const GALLERY_FILTERS: readonly GalleryFilter[] = ["all", "workshops", "hackathons"];
 
 const MEDIA_TEAM = "Media team";
 
@@ -206,7 +206,6 @@ export const GALLERY_ROWS: readonly { size: "tall" | "short"; tiles: readonly { 
 
 export function matchesFilter(item: GalleryItem, filter: GalleryFilter) {
   if (filter === "all") return true;
-  if (filter === "events") return item.kind === "folder";
   const tags = item.kind === "folder" ? item.tags : item.photo.tags;
   return tags.includes(filter);
 }

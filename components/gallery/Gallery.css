@@ -37,15 +37,13 @@
 
 /* ---------- Heading ---------- */
 
-.utc-gallery-eyebrow {
-  font-family: var(--font-mono);
-  font-size: clamp(0.75rem, 1.05vw, 1.125rem);
-  font-weight: 500;
-  letter-spacing: 0.06em;
+/* Holds the room the eyebrow line above the title used to take, so the
+   title and everything under it stay where they were. */
+.utc-gallery-heading {
+  padding-top: calc(1.5 * clamp(0.75rem, 1.05vw, 1.125rem) + 0.75rem);
 }
 
 .utc-gallery-heading h1 {
-  margin-top: 0.75rem;
   font-family: var(--font-display);
   font-size: clamp(3rem, 7vw, 7rem);
   font-weight: 700;

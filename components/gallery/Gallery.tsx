@@ -61,7 +61,6 @@ export function Gallery() {
   return (
     <section className="utc-gallery" aria-labelledby="utc-gallery-title">
       <header className="utc-gallery-heading">
-        <p className="utc-gallery-eyebrow">&gt;_ UTC // ~/gallery</p>
         <h1 id="utc-gallery-title">
           Gallery<span className="hero-underscore" aria-hidden="true" />
         </h1>
