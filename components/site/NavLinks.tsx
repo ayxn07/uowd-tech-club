@@ -13,6 +13,7 @@ const LINKS = [
   { href: "/events", label: "Events" },
   { href: "/news", label: "News" },
   { href: "/gallery", label: "Gallery" },
+  { href: "/contact", label: "Contact" },
 ];
 
 // Space between the chevron and the link text, in px.
