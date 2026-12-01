@@ -184,7 +184,7 @@ const aiInnovators = folder(
 
 const single = (id: string, photo: GalleryPhoto): GallerySingle => ({ kind: "photo", id, photo });
 
-/** What `--all` shows: loose shots mixed with event folders. */
+/** What `all` shows: loose shots mixed with event folders. */
 export const GALLERY_ITEMS = {
   "img-0412": single("img-0412", {
     ...SHOTS.hackathon,
@@ -265,7 +265,7 @@ const WIDE = 0.4313;
 const NARROW = 0.2857;
 const FOLDER = 0.283;
 
-/** The `--all` rows. `share` is each tile's part of the row's width. */
+/** The `all` rows. `share` is each tile's part of the row's width. */
 export const GALLERY_ROWS: readonly (readonly RowTile[])[] = [
   [
     { id: "img-0412", share: WIDE },
@@ -289,7 +289,7 @@ export const GALLERY_ROWS: readonly (readonly RowTile[])[] = [
   ],
 ];
 
-/** `--workshops`: a folder per workshop, newest first. */
+/** `workshops`: a folder per workshop, newest first. */
 export const WORKSHOP_FOLDERS: readonly GalleryFolder[] = [
   odooSeries,
   ai101,
@@ -314,7 +314,7 @@ export const WORKSHOP_FOLDERS: readonly GalleryFolder[] = [
   ]),
 ];
 
-/** `--hackathons`: a folder per hackathon, newest first. */
+/** `hackathons`: a folder per hackathon, newest first. */
 export const HACKATHON_FOLDERS: readonly GalleryFolder[] = [
   aiInnovators,
   folder({ id: "innovation-hackathon", title: "Innovation Hackathon", slug: "innovation-hackathon", date: "2025-11-18" }, [

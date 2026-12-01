@@ -19,8 +19,8 @@ type Row = { tiles: { item: GalleryItem; share: number }[] };
 
 const FOLDERS_PER_ROW = 3;
 
-// `--all` is rows of loose photos mixed with folders; `--workshops` and
-// `--hackathons` are a folder per event, three to a row.
+// `all` is rows of loose photos mixed with folders; `workshops` and
+// `hackathons` are a folder per event, three to a row.
 function rowsFor(filter: GalleryFilter): Row[] {
   if (filter === "all") {
     return GALLERY_ROWS.map((row) => ({
@@ -37,7 +37,7 @@ function rowsFor(filter: GalleryFilter): Row[] {
   return rows;
 }
 
-// The Gallery page: a heading, terminal-flag filters, and one grid of loose
+// The Gallery page: a heading, terminal-prompt filters, and one grid of loose
 // photos and event folders. A photo opens with the other loose photos to step
 // through; a folder opens with its own set.
 export function Gallery() {
@@ -87,7 +87,7 @@ export function Gallery() {
               aria-pressed={filter === name}
               onClick={() => setFilter(name)}
             >
-              --{name}
+              &gt;_{name}
             </button>
           ))}
         </div>
