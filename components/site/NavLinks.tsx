@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { UtcChevron } from "@/components/brand/UtcMark";
 import { NAVIGATION_REPLAY_EVENT } from "./motionEvents";
 
-const LINKS = [
+export const LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/teams", label: "Teams" },
@@ -21,7 +21,7 @@ const ARROW_GAP = 6;
 // Space between the bottom of the link text and the underscore, in px.
 const LINE_GAP = 4;
 
-function isActive(pathname: string, href: string) {
+export function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 }

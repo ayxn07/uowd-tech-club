@@ -143,8 +143,10 @@ test("event card text participates in layout instead of a fixed overlay box", ()
   assert.match(rule(global, ".upnext-card"), /flex: 0 0 max\(16rem,/);
 });
 
-test("shared navigation scrolls and footer content wraps without a fixed height", () => {
-  assert.match(rule(global, ".site-header nav"), /overflow-x: auto;/);
+test("small screens get a menu sheet and footer content wraps without a fixed height", () => {
+  const mobileNav = read("./site/MobileNav.css");
+  assert.match(mobileNav, /@media \(max-width: 900px\)[\s\S]*?\.site-header-actions > nav \{\s*display: none;/);
+  assert.ok(read("./site/Header.tsx").includes("<CurrentMobileNav />"), "The navbar must render the mobile menu");
   assert.ok(!about.includes(".site-shell:has(.utc-about-page)"), "Shared fixes must not depend on visiting About");
   const footer = read("./site/Footer.tsx");
   assert.ok(footer.includes("footer-meta mt-8 flex flex-wrap"));

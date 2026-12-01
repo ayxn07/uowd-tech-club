@@ -19,6 +19,10 @@ type FillCell = {
 // How far down the section the arc reaches at its centre; also its radius.
 const ARC_DEPTH = 0.8;
 
+// Below this width the section's content stacks under the arc, so the arc is
+// fitted to the elements marked data-arc-cover instead (see arcRadii).
+const NARROW_ARC_WIDTH = 640;
+
 // Cut-off score for the dissolve band: 0.55 leaves the top row nearly full,
 // the second row across about the middle half, and a few ragged centre cells
 // in the third.
@@ -151,8 +155,7 @@ export function InteractiveGrid({
       if (arc) {
         // A true semicircle, so its sides drop steeply from the top edge and
         // the top-left and top-right corners stay the section's own colour.
-        const radiusY = height * ARC_DEPTH;
-        const radiusX = Math.min(radiusY, width / 2);
+        const { radiusX, radiusY } = arcRadii(width, height);
 
         const rowCentre = (row: number) =>
           Math.max(0, row * BLOCK_SIZE + offsetY + BLOCK_SIZE / 2);
@@ -195,6 +198,38 @@ export function InteractiveGrid({
       }
 
       updateFills();
+    }
+
+    // Wide sections: a semicircle ARC_DEPTH of the height deep. Narrow ones:
+    // an ellipse ending a cell below the data-arc-cover elements, wide enough
+    // that every cell behind them fills, so white type on the arc stays on
+    // cobalt and the links below stay on white.
+    function arcRadii(width: number, height: number) {
+      const radiusY = height * ARC_DEPTH;
+      const semicircle = { radiusX: Math.min(radiusY, width / 2), radiusY };
+      const section = container!.parentElement;
+      if (width >= NARROW_ARC_WIDTH || !section) return semicircle;
+
+      const covers = [...section.querySelectorAll<HTMLElement>("[data-arc-cover]")];
+      if (!covers.length) return semicircle;
+
+      const box = container!.getBoundingClientRect();
+      const centre = box.left + width / 2;
+      const rects = covers.map((cover) => cover.getBoundingClientRect());
+      const bottom = Math.max(...rects.map((rect) => rect.bottom)) - box.top;
+      const fittedY = Math.min(radiusY, bottom + BLOCK_SIZE);
+      let fittedX = Math.min(fittedY, width / 2);
+
+      // Each row a cover overlaps must reach half a cell past its far edge.
+      for (const rect of rects) {
+        const halfWidth = Math.max(centre - rect.left, rect.right - centre) + BLOCK_SIZE / 2;
+        const lastRow = Math.floor((rect.bottom - box.top - offsetY) / BLOCK_SIZE);
+        const y = Math.max(0, lastRow * BLOCK_SIZE + offsetY + BLOCK_SIZE / 2);
+        const share = 1 - (y / fittedY) ** 2;
+        if (share > 0) fittedX = Math.max(fittedX, halfWidth / Math.sqrt(share));
+      }
+
+      return { radiusX: fittedX, radiusY: fittedY };
     }
 
     // 0 while the section's top is at the bottom of the viewport. Dissolve: 1

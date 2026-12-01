@@ -409,6 +409,12 @@
     height: 100%;
   }
 
+  /* On the narrowest phones the turned cards and their notes poke a few
+     pixels past the screen edge; clip so the page doesn't scroll sideways. */
+  .utc-core-team {
+    overflow-x: clip;
+  }
+
   .utc-core-team-note-board {
     display: none;
   }

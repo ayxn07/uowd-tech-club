@@ -1,0 +1,207 @@
+/* Small screens swap the navbar's inline links for a menu button and a
+   full-screen sheet. Keep 900px in sync with DESKTOP_QUERY in MobileNav.tsx. */
+.mobile-nav-toggle,
+.mobile-nav-sheet {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .site-header-actions {
+    gap: 0.75rem;
+  }
+
+  .site-header-actions > nav {
+    display: none;
+  }
+
+  .mobile-nav-toggle {
+    display: grid;
+    place-content: center;
+    gap: 5px;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-right: -0.5rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--utc-ink);
+    cursor: pointer;
+    transition: color 220ms ease;
+  }
+
+  /* The theme switch's own pull to the edge would crowd the menu button. */
+  .site-header-actions .theme-toggle {
+    margin-right: 0;
+  }
+
+  .mobile-nav-sheet {
+    display: block;
+  }
+}
+
+.mobile-nav-toggle:hover,
+.mobile-nav-toggle[aria-expanded="true"] {
+  color: var(--utc-cobalt);
+}
+
+.mobile-nav-toggle:focus-visible {
+  outline: 2px solid var(--utc-cobalt);
+  outline-offset: 2px;
+}
+
+.mobile-nav-toggle__bar {
+  display: block;
+  width: 1.375rem;
+  height: 2px;
+  background: currentColor;
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease;
+}
+
+/* Bars become an X: the outer two meet in the middle (2px bar + 5px gap). */
+.mobile-nav-toggle[aria-expanded="true"] .mobile-nav-toggle__bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-nav-toggle[aria-expanded="true"] .mobile-nav-toggle__bar:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-nav-toggle[aria-expanded="true"] .mobile-nav-toggle__bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Sits just under the navbar (z-index 80), so the navbar's chipped corners
+   show the sheet rather than the page. */
+.mobile-nav-sheet {
+  --menu-accent: #ffffff;
+  position: fixed;
+  inset: 0;
+  z-index: 79;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: calc(5rem + 1.75rem) 1.25rem calc(2rem + env(safe-area-inset-bottom, 0px));
+  background-color: var(--utc-cobalt);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 60px 60px;
+  background-position: center top;
+  color: #ffffff;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-1.5rem);
+  transition:
+    opacity 260ms ease,
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 420ms;
+}
+
+.mobile-nav-sheet[data-open] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 260ms ease,
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s;
+}
+
+.mobile-nav-sheet__label {
+  margin-bottom: 1.25rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.mobile-nav-list {
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+}
+
+.mobile-nav-list > li {
+  border-bottom: 1px solid rgb(255 255 255 / 0.25);
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.95rem 0.25rem;
+  color: #ffffff;
+}
+
+.mobile-nav-link__index {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  opacity: 0.7;
+}
+
+.mobile-nav-link__label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 8vw, 2.5rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* The navbar's >_ pointer, here marking the current page. */
+.mobile-nav-link__chevron {
+  align-self: center;
+  width: auto;
+  height: 1rem;
+  margin-left: auto;
+  color: var(--menu-accent);
+  opacity: 0;
+}
+
+.mobile-nav-link[aria-current="page"] .mobile-nav-link__label {
+  color: var(--menu-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.18em;
+}
+
+.mobile-nav-link[aria-current="page"] .mobile-nav-link__chevron {
+  opacity: 1;
+}
+
+.mobile-nav-link:focus-visible {
+  outline: 2px solid var(--menu-accent);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .mobile-nav-link:hover .mobile-nav-link__label {
+    color: var(--menu-accent);
+  }
+}
+
+/* The audio button and scrollbar float above the page (z-index 90); keep
+   them off the open menu. */
+html[data-menu-open] .audio-toggle,
+html[data-menu-open] .adaptive-scrollbar {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav-toggle__bar,
+  .mobile-nav-sheet,
+  .mobile-nav-sheet[data-open] {
+    transition: none;
+  }
+
+  .mobile-nav-sheet {
+    transform: none;
+  }
+}
+
+html[data-theme="dark"] .mobile-nav-sheet {
+  --menu-accent: var(--utc-neon);
+}

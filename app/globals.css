@@ -660,6 +660,20 @@ body {
   text-transform: uppercase;
 }
 
+/* Phones: a narrower wordmark, so the footer arc behind it stays compact,
+   and a mark (2.5:1) that scales down to fit inside the logo's 1.5rem
+   padding on screens narrower than about 370px. */
+@media (max-width: 639px) {
+  .footer-logo > svg {
+    height: min(8rem, (100vw - 3rem) / 2.5);
+  }
+
+  .footer-wordmark {
+    font-size: 1.125rem;
+    letter-spacing: 0.28em;
+  }
+}
+
 .footer-social-label {
   display: inline-block;
   max-width: 100%;
@@ -1012,27 +1026,14 @@ body:has(.startup-intro[data-playing]) .site-brand {
   --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Keep every navigation label reachable on both routes, not just About. */
+/* Below 900px the navbar links move into a menu sheet (see MobileNav.css). */
 @media (max-width: 900px) {
   .site-header {
     gap: 1.5rem;
-    padding-inline: 1.25rem;
   }
 
   .site-brand {
     flex-shrink: 0;
-  }
-
-  .site-header nav {
-    min-width: 0;
-    overflow-x: auto;
-    padding: 1rem 0.25rem 1rem 1.5rem;
-  }
-
-  .nav-list {
-    width: max-content;
-    gap: 1.5rem;
-    padding-right: 0.75rem;
   }
 
   .about {

@@ -17,6 +17,15 @@
   cursor: grab;
 }
 
+/* Touch screens scroll the page directly, so the rail is only an indicator
+   there and a swipe along the right edge still scrolls. */
+@media (hover: none) and (pointer: coarse) {
+  .adaptive-scrollbar {
+    pointer-events: none;
+    touch-action: auto;
+  }
+}
+
 .adaptive-scrollbar[data-light-surface] {
   --scrollbar-ink: var(--secondary);
   --scrollbar-grip: #ffffff;

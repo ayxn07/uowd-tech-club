@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { UtcMark } from "@/components/brand/UtcMark";
+import { CurrentMobileNav, MobileNav } from "./MobileNav";
 import { CurrentNavLinks, NavLinks } from "./NavLinks";
 import { ScrollHeader } from "./ScrollHeader";
 import { ThemeToggle } from "./ThemeToggle";
@@ -13,7 +14,7 @@ export function Header() {
       <Link href="/" aria-label="UOWD Tech Club home" className="site-brand text-cobalt" data-intro-target>
         <UtcMark className="h-8 w-auto" />
       </Link>
-      <div className="flex items-center gap-9">
+      <div className="site-header-actions flex items-center gap-9">
         <nav aria-label="Main">
           {/* usePathname can suspend on dynamic routes under cacheComponents. */}
           <Suspense fallback={<NavLinks activeHref={null} />}>
@@ -21,6 +22,10 @@ export function Header() {
           </Suspense>
         </nav>
         <ThemeToggle />
+        {/* Small screens: the links move into a menu sheet (see MobileNav.css). */}
+        <Suspense fallback={<MobileNav activeHref={null} />}>
+          <CurrentMobileNav />
+        </Suspense>
       </div>
     </ScrollHeader>
   );

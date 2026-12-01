@@ -54,12 +54,15 @@ export function Footer() {
     <footer className="site-footer section-light relative min-h-[max(28rem,50svh)] overflow-hidden">
       <InteractiveGrid arc />
 
-      <div className="footer-logo relative mx-auto flex w-fit max-w-full flex-col items-center px-6 pt-16 text-center text-white">
+      <div
+        className="footer-logo relative mx-auto flex w-fit max-w-full flex-col items-center px-6 pt-16 text-center text-white"
+        data-arc-cover
+      >
         <UtcMark className="h-32 w-auto" />
         <p className="footer-wordmark mt-5">UOWD Tech Club</p>
       </div>
 
-      <div className="relative flex flex-col justify-end px-6 pt-12 pb-8 sm:px-10">
+      <div className="relative flex flex-col justify-end px-6 pt-24 pb-8 sm:px-10 sm:pt-12">
         <div className="footer-socials flex flex-wrap items-end justify-between gap-8">
           <SocialList label="FOLLOW" links={FOLLOW} align="left" />
           <SocialList label="CONNECT" links={CONNECT} align="right" />
