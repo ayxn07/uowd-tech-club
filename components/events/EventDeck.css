@@ -323,7 +323,7 @@
   white-space: nowrap;
 }
 
-/* Across the full width: black film with a row of sprocket holes along
+/* Across the full width: black film with a row of blue sprocket holes along
    each edge, a frame per event. */
 .utc-reel-strip {
   display: grid;
@@ -332,8 +332,8 @@
   margin-inline: calc(50% - 50vw);
   padding: var(--strip-pad) clamp(1rem, 2vw, 2rem);
   background:
-    linear-gradient(90deg, rgb(255 255 255 / 0.92) 0 0.55rem, transparent 0) 0.5rem 0.575rem / 1.5rem 0.55rem repeat-x,
-    linear-gradient(90deg, rgb(255 255 255 / 0.92) 0 0.55rem, transparent 0) 0.5rem calc(100% - 0.575rem) / 1.5rem 0.55rem repeat-x,
+    linear-gradient(90deg, var(--utc-cobalt) 0 0.55rem, transparent 0) 0.5rem 0.575rem / 1.5rem 0.55rem repeat-x,
+    linear-gradient(90deg, var(--utc-cobalt) 0 0.55rem, transparent 0) 0.5rem calc(100% - 0.575rem) / 1.5rem 0.55rem repeat-x,
     var(--ink);
 }
 
