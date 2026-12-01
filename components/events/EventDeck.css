@@ -335,6 +335,18 @@
     linear-gradient(90deg, rgb(255 255 255 / 0.92) 0 0.55rem, transparent 0) 0.5rem 0.575rem / 1.5rem 0.55rem repeat-x,
     linear-gradient(90deg, rgb(255 255 255 / 0.92) 0 0.55rem, transparent 0) 0.5rem calc(100% - 0.575rem) / 1.5rem 0.55rem repeat-x,
     var(--ink);
+  animation: utc-reel-roll 0.6s linear infinite;
+}
+
+/* The sprocket holes run left, one hole a beat, as if the film is being
+   pulled through; the frames themselves stay put. */
+@keyframes utc-reel-roll {
+  from {
+    background-position: 0.5rem 0.575rem, 0.5rem calc(100% - 0.575rem);
+  }
+  to {
+    background-position: -1rem 0.575rem, -1rem calc(100% - 0.575rem);
+  }
 }
 
 /* A frame: the title centred over black, the poster's colour wedge in the corner. */
@@ -508,7 +520,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .utc-reel-beam {
+  .utc-reel-beam,
+  .utc-reel-strip {
     animation: none;
   }
 }
