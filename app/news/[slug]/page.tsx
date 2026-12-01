@@ -88,7 +88,7 @@ export default async function NewsStoryPage({ params }: PageProps<"/news/[slug]"
               back to the News page. */}
           <header className="utc-readme-bar">
             <Link href="/news" className="utc-readme-back">
-              <EventArrow back /> Back to news
+              <EventArrow back /> <span>Back to news</span>
             </Link>
             <p className="utc-readme-meta">
               <time dateTime={story.date}>{formatNewsDate(story.date)}</time>{" "}

@@ -409,6 +409,7 @@ body[data-hide-navbar] .site-header {
 /* The story links underline from their first letter to their last on hover,
    like the story cards on the News page. */
 .utc-readme-foot a,
+.utc-readme-back span,
 .utc-keep-link {
   color: inherit;
   text-decoration: none;
@@ -416,13 +417,16 @@ body[data-hide-navbar] .site-header {
   transition: background-size 600ms var(--readme-ease);
 }
 
-.utc-readme-foot a {
+.utc-readme-foot a,
+.utc-readme-back span {
   padding-bottom: 0.35em;
   background-position: 0 100%;
 }
 
 .utc-readme-foot a:hover,
 .utc-readme-foot a:focus-visible,
+.utc-readme-back:hover span,
+.utc-readme-back:focus-visible span,
 .utc-keep-card:hover .utc-keep-link,
 .utc-keep-link:focus-visible {
   background-size: 100% 2px;
