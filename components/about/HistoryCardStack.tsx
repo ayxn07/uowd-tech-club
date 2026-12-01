@@ -44,25 +44,18 @@ export function HistoryCardStack() {
             <div className="utc-history-card-body">
               <figure className="utc-history-logo">
                 <div className="utc-history-logo-frame">
-                  {/* A logo with a dark-theme copy renders both; CSS shows one. */}
-                  {[
-                    { src: chapter.logo.src, theme: "darkSrc" in chapter.logo ? "theme-light-only" : "" },
-                    ...("darkSrc" in chapter.logo ? [{ src: chapter.logo.darkSrc, theme: "theme-dark-only" }] : []),
-                  ].map(({ src, theme }) => (
-                    <Image
-                      key={src}
-                      className={["cutCorners" in chapter.logo ? "utc-history-logo-cut" : "", theme].filter(Boolean).join(" ") || undefined}
-                      style={{
-                        "--history-logo-ratio": chapter.logo.width / chapter.logo.height,
-                        ...("scale" in chapter.logo && { "--history-logo-scale": chapter.logo.scale }),
-                      } as CSSProperties}
-                      src={src}
-                      alt={`UOWD Tech Club logo used in ${chapter.year}`}
-                      width={chapter.logo.width}
-                      height={chapter.logo.height}
-                      sizes="(max-width: 760px) 160px, 304px"
-                    />
-                  ))}
+                  <Image
+                    className={"cutCorners" in chapter.logo ? "utc-history-logo-cut" : undefined}
+                    style={{
+                      "--history-logo-ratio": chapter.logo.width / chapter.logo.height,
+                      ...("scale" in chapter.logo && { "--history-logo-scale": chapter.logo.scale }),
+                    } as CSSProperties}
+                    src={chapter.logo.src}
+                    alt={`UOWD Tech Club logo used in ${chapter.year}`}
+                    width={chapter.logo.width}
+                    height={chapter.logo.height}
+                    sizes="(max-width: 760px) 160px, 304px"
+                  />
                 </div>
               </figure>
 
