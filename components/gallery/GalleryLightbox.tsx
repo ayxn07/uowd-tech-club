@@ -23,6 +23,29 @@ type GalleryLightboxProps = {
 };
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+// The new photo slides in over the old one from the side it's coming from,
+// fading up, while the old one drifts the other way and fades once covered.
+// `dir` is 1 for next, -1 for prev.
+type Slide = { dir: number; still: boolean };
+const SLIDE_S = 0.6;
+const slide = {
+  enter: ({ dir }: Slide) => ({ x: `${dir * 7}%`, opacity: 0, zIndex: 1 }),
+  center: ({ still }: Slide) => ({
+    x: "0%",
+    opacity: 1,
+    zIndex: 1,
+    transition: { duration: still ? 0 : SLIDE_S, ease: EASE },
+  }),
+  exit: ({ dir, still }: Slide) => ({
+    x: `${dir * -4}%`,
+    opacity: 0,
+    zIndex: 0,
+    transition: still
+      ? { duration: 0 }
+      : { x: { duration: SLIDE_S, ease: EASE }, opacity: { delay: SLIDE_S * 0.5, duration: SLIDE_S * 0.5 } },
+  }),
+};
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
@@ -45,12 +68,14 @@ function LightboxWindow({ set, onClose }: { set: LightboxSet; onClose: () => voi
   const reduceMotion = useReducedMotion();
   const dialogRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
-  const [index, setIndex] = useState(set.start);
+  // The photo showing, and which way the last step went.
+  const [[index, dir], setView] = useState<[number, number]>([set.start, 0]);
   const { photos } = set;
   const photo = photos[index];
   const total = photos.length;
 
-  const step = (by: number) => setIndex((current) => (current + by + total) % total);
+  const step = (by: number) => setView(([current]) => [(current + by + total) % total, Math.sign(by)]);
+  const show = (i: number) => setView(([current]) => [i, Math.sign(i - current)]);
 
   // Hold the page still while the window is open.
   useEffect(() => {
@@ -141,14 +166,41 @@ function LightboxWindow({ set, onClose }: { set: LightboxSet; onClose: () => voi
 
         <div className="utc-lightbox-main">
           <div className="utc-lightbox-photo" data-portrait={portrait || undefined}>
-            <Image
-              key={photo.src + photo.file}
-              src={photo.src}
-              alt={photo.alt}
-              fill
-              sizes="(max-width: 900px) 92vw, 58vw"
-              style={{ objectPosition: portrait ? undefined : photo.position }}
-            />
+            <AnimatePresence initial={false} custom={{ dir, still: !!reduceMotion }}>
+              <motion.div
+                key={photo.file}
+                className="utc-lightbox-slide"
+                custom={{ dir, still: !!reduceMotion }}
+                variants={slide}
+                initial="enter"
+                animate="center"
+                exit="exit"
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  sizes="(max-width: 900px) 92vw, 58vw"
+                  style={{ objectPosition: portrait ? undefined : photo.position }}
+                />
+              </motion.div>
+            </AnimatePresence>
+            {/* Load the photos either side, so a step never slides in a blank. */}
+            {[-1, 1].map((by) => {
+              const near = photos[(index + by + total) % total];
+              return near === photo ? null : (
+                <Image
+                  key={`near-${by}-${near.file}`}
+                  className="utc-lightbox-preload"
+                  src={near.src}
+                  alt=""
+                  aria-hidden="true"
+                  fill
+                  loading="eager"
+                  sizes="(max-width: 900px) 92vw, 58vw"
+                />
+              );
+            })}
           </div>
 
           <div className="utc-lightbox-controls">
@@ -180,7 +232,7 @@ function LightboxWindow({ set, onClose }: { set: LightboxSet; onClose: () => voi
           <ol ref={listRef} className="utc-lightbox-files" aria-label="Files">
             {photos.map((file, i) => (
               <li key={file.file}>
-                <button type="button" aria-current={i === index} onClick={() => setIndex(i)}>
+                <button type="button" aria-current={i === index} onClick={() => show(i)}>
                   <span className="utc-lightbox-thumb">
                     <Image src={file.src} alt="" fill sizes="96px" style={{ objectPosition: file.position }} />
                   </span>

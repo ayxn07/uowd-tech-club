@@ -449,6 +449,16 @@
   background: var(--utc-ink);
 }
 
+.utc-lightbox-slide {
+  position: absolute;
+  inset: 0;
+}
+
+.utc-lightbox-photo img.utc-lightbox-preload {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .utc-lightbox-photo img {
   object-fit: cover;
 }
