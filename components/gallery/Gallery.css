@@ -37,6 +37,16 @@
 
 /* ---------- Heading ---------- */
 
+/* The title on the left, the filters right-aligned beside it, along its
+   bottom edge. On narrow screens the filters wrap underneath. */
+.utc-gallery-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(1.25rem, 1.7vw, 1.75rem) 2rem;
+}
+
 .utc-gallery-heading h1 {
   font-family: var(--font-display);
   font-size: clamp(3rem, 7vw, 7rem);
@@ -49,8 +59,8 @@
 .utc-gallery-filters {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 0.75rem clamp(0.75rem, 1.45vw, 1.5rem);
-  margin-top: clamp(1.25rem, 1.7vw, 1.75rem);
 }
 
 .utc-gallery-filter {
