@@ -281,10 +281,16 @@
     min-height: 0;
   }
 
+  /* The photo window comes first and the text under it; the gap clears the
+     offset frame and corner that reach below the window. */
   .utc-workspace-layout {
     grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
+    gap: 3.5rem;
     padding: 3rem 1.5rem 6rem;
+  }
+
+  .utc-workspace-visual {
+    order: -1;
   }
 
   .utc-workspace-description {
