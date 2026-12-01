@@ -808,6 +808,19 @@
     height: 1.4em;
   }
 
+  /* The years share the full row out to the right edge, in line with the
+     List button below; equal widths, so they fit at 320px. */
+  .utc-archive-years .utc-archive-options {
+    flex-wrap: nowrap;
+  }
+
+  .utc-archive-years .utc-archive-options button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 0.25rem;
+    white-space: nowrap;
+  }
+
   .utc-archive-month-nav {
     flex-wrap: wrap;
     align-items: flex-end;
