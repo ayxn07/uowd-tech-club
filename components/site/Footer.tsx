@@ -60,7 +60,7 @@ export function Footer() {
       </div>
 
       <div className="relative flex flex-col justify-end px-6 pt-12 pb-8 sm:px-10">
-        <div className="flex flex-wrap items-end justify-between gap-8">
+        <div className="footer-socials flex flex-wrap items-end justify-between gap-8">
           <SocialList label="FOLLOW" links={FOLLOW} align="left" />
           <SocialList label="CONNECT" links={CONNECT} align="right" />
         </div>
