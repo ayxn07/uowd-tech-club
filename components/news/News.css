@@ -1099,8 +1099,11 @@ html[data-theme="dark"] .utc-news-trending li + li {
   border-top-color: rgb(213 248 75 / 0.3);
 }
 
+/* The digest's outer border is a 2px neon edge, like the tiles above it. */
 html[data-theme="dark"] .utc-news-digest {
+  border-color: var(--utc-neon);
   background: rgb(21 29 33 / 0.7);
+  box-shadow: inset 0 0 0 1px var(--utc-neon);
 }
 
 /* Story cards: the hover ring stays white outside a night line. */
