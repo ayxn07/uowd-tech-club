@@ -841,6 +841,14 @@ a.utc-news-tile:hover svg {
   line-height: 1;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  clip-path: polygon(
+    0.5rem 0,
+    calc(100% - 0.5rem) 0,
+    100% 0.5rem,
+    100% 100%,
+    0 100%,
+    0 0.5rem
+  );
 }
 
 .utc-story-body {
@@ -872,11 +880,10 @@ a.utc-news-tile:hover svg {
 
 .utc-story-link {
   color: inherit;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.18em;
-  transition: text-decoration-color 250ms var(--news-ease);
+  text-decoration: none;
+  /* The underline draws from the first letter to the last, line by line. */
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+  transition: background-size 600ms var(--news-ease);
 }
 
 /* The headline is the link; its hit area covers the whole card. */
@@ -893,7 +900,7 @@ a.utc-news-tile:hover svg {
 
 .utc-story-card:hover .utc-story-link,
 .utc-story-link:focus-visible {
-  text-decoration-color: currentColor;
+  background-size: 100% 2px;
 }
 
 .utc-story-summary {
