@@ -20,8 +20,12 @@ type FillCell = {
 const ARC_DEPTH = 0.8;
 
 // Below this width the section's content stacks under the arc, so the arc is
-// fitted to the elements marked data-arc-cover instead (see arcRadii).
+// fitted to the elements marked data-arc-cover instead (see narrowArcEdge).
 const NARROW_ARC_WIDTH = 640;
+
+// On those screens, how far below the data-arc-cover elements the cobalt
+// ends: the gap the Teams page's footer had, now kept on every page.
+const NARROW_ARC_GAP = 32;
 
 // Cut-off score for the dissolve band: 0.55 leaves the top row nearly full,
 // the second row across about the middle half, and a few ragged centre cells
@@ -94,6 +98,17 @@ export function InteractiveGrid({
       columnCount = geometry.columnCount;
       offsetX = geometry.offsetX;
       offsetY = geometry.offsetY;
+
+      // Narrow arc sections (the footer on phones) set their rows from their
+      // own top instead, so a grid line falls NARROW_ARC_GAP below the
+      // data-arc-cover elements and the cobalt block is the same on every
+      // page. Its top row is cobalt right across, so no line meets the
+      // section above to show the break from the page lattice.
+      const coverEdge = arc && width < NARROW_ARC_WIDTH ? narrowArcEdge() : undefined;
+      if (coverEdge !== undefined) {
+        const remainder = coverEdge % BLOCK_SIZE;
+        offsetY = remainder ? remainder - BLOCK_SIZE : 0;
+      }
       rowCount = Math.ceil((height - offsetY) / BLOCK_SIZE);
 
       const fragment = document.createDocumentFragment();
@@ -193,7 +208,23 @@ export function InteractiveGrid({
       }
       fillCells = cells;
 
-      if (arc) {
+      if (coverEdge !== undefined) {
+        // Narrow: every row down to that line fills right across, from the
+        // top centre outwards.
+        const fillRows = Math.min(rowCount, Math.round((coverEdge - offsetY) / BLOCK_SIZE));
+        for (let row = partial; row < fillRows; row++) {
+          const y = Math.max(0, row * BLOCK_SIZE + offsetY + BLOCK_SIZE / 2);
+          for (let column = 0; column < columnCount; column++) {
+            const x = column * BLOCK_SIZE + offsetX + BLOCK_SIZE / 2 - width / 2;
+            const distance = Math.hypot(x / (width / 2), y / coverEdge) / Math.SQRT2;
+            fillCells.push({
+              element: blocks[row * columnCount + column].element,
+              threshold: 0.1 + distance * 0.65 + cellNoise(row, column) * 0.15,
+              filled: false,
+            });
+          }
+        }
+      } else if (arc) {
         // A true semicircle, so its sides drop steeply from the top edge and
         // the top-left and top-right corners stay the section's own colour.
         const { radiusX, radiusY } = arcRadii(width, height);
@@ -241,36 +272,23 @@ export function InteractiveGrid({
       updateFills();
     }
 
-    // Wide sections: a semicircle ARC_DEPTH of the height deep. Narrow ones:
-    // an ellipse ending a cell below the data-arc-cover elements, wide enough
-    // that every cell behind them fills, so white type on the arc stays on
-    // cobalt and the links below stay on white.
+    // Wide sections: a semicircle ARC_DEPTH of the height deep.
     function arcRadii(width: number, height: number) {
       const radiusY = height * ARC_DEPTH;
-      const semicircle = { radiusX: Math.min(radiusY, width / 2), radiusY };
-      const section = container!.parentElement;
-      if (width >= NARROW_ARC_WIDTH || !section) return semicircle;
+      return { radiusX: Math.min(radiusY, width / 2), radiusY };
+    }
 
-      const covers = [...section.querySelectorAll<HTMLElement>("[data-arc-cover]")];
-      if (!covers.length) return semicircle;
-
-      const box = container!.getBoundingClientRect();
-      const centre = box.left + width / 2;
-      const rects = covers.map((cover) => cover.getBoundingClientRect());
-      const bottom = Math.max(...rects.map((rect) => rect.bottom)) - box.top;
-      const fittedY = Math.min(radiusY, bottom + BLOCK_SIZE);
-      let fittedX = Math.min(fittedY, width / 2);
-
-      // Each row a cover overlaps must reach half a cell past its far edge.
-      for (const rect of rects) {
-        const halfWidth = Math.max(centre - rect.left, rect.right - centre) + BLOCK_SIZE / 2;
-        const lastRow = Math.floor((rect.bottom - box.top - offsetY) / BLOCK_SIZE);
-        const y = Math.max(0, lastRow * BLOCK_SIZE + offsetY + BLOCK_SIZE / 2);
-        const share = 1 - (y / fittedY) ** 2;
-        if (share > 0) fittedX = Math.max(fittedX, halfWidth / Math.sqrt(share));
-      }
-
-      return { radiusX: fittedX, radiusY: fittedY };
+    // Narrow ones: how far down the section the cobalt block ends, a set gap
+    // below its data-arc-cover elements, so white type on it stays on cobalt
+    // and the links below stay on white. Undefined without covers.
+    function narrowArcEdge() {
+      const covers = [
+        ...(container!.parentElement?.querySelectorAll<HTMLElement>("[data-arc-cover]") ?? []),
+      ];
+      if (!covers.length) return undefined;
+      const top = container!.getBoundingClientRect().top;
+      const bottom = Math.max(...covers.map((cover) => cover.getBoundingClientRect().bottom));
+      return Math.round(bottom - top + NARROW_ARC_GAP);
     }
 
     // 0 while the section's top is at the bottom of the viewport. Dissolve: 1
