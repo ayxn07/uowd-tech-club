@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
+import { SkeletonImage } from "./SkeletonImage";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { formatGalleryDate, type GalleryPhoto } from "./galleryContent";
@@ -176,7 +177,7 @@ function LightboxWindow({ set, onClose }: { set: LightboxSet; onClose: () => voi
                 animate="center"
                 exit="exit"
               >
-                <Image
+                <SkeletonImage
                   src={photo.src}
                   alt={photo.alt}
                   fill
@@ -234,7 +235,7 @@ function LightboxWindow({ set, onClose }: { set: LightboxSet; onClose: () => voi
               <li key={file.file}>
                 <button type="button" aria-current={i === index} onClick={() => show(i)}>
                   <span className="utc-lightbox-thumb">
-                    <Image src={file.src} alt="" fill sizes="96px" style={{ objectPosition: file.position }} />
+                    <SkeletonImage src={file.src} alt="" fill sizes="96px" style={{ objectPosition: file.position }} />
                   </span>
                   {file.file}
                 </button>

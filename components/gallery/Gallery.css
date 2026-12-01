@@ -664,6 +664,49 @@
   object-fit: cover;
 }
 
+/* ---------- Loading ---------- */
+
+/* Sits behind a photo while it loads: a band of lighter blue sweeps across
+   the cobalt, then the whole thing fades away once the photo is in. */
+@keyframes utc-skeleton-sweep {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}
+
+.utc-skeleton {
+  position: absolute;
+  inset: 0;
+  background-color: #0b2a8f;
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgb(16 114 235 / 0.55) 44%,
+    rgb(237 239 255 / 0.2) 50%,
+    rgb(16 114 235 / 0.55) 56%,
+    transparent 70%
+  );
+  background-repeat: no-repeat;
+  background-size: 250% 100%;
+  animation: utc-skeleton-sweep 1.5s linear infinite;
+  transition: opacity 450ms var(--gallery-ease, ease);
+  pointer-events: none;
+}
+
+.utc-skeleton[data-state="loaded"] {
+  opacity: 0;
+  animation: none;
+}
+
+.utc-skeleton[data-state="failed"] {
+  animation: none;
+  background-image: none;
+}
+
 /* ---------- Load more ---------- */
 
 /* The same button as the news page's "Load more stories". */
@@ -727,7 +770,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .utc-gallery-heading,
-  .utc-gallery-tile {
+  .utc-gallery-tile,
+  .utc-skeleton {
     animation: none;
   }
 

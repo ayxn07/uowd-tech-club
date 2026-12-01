@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { EventArrow } from "@/components/events/EventCard";
 import { GalleryLightbox, type LightboxSet } from "./GalleryLightbox";
+import { SkeletonImage } from "./SkeletonImage";
 import {
   GALLERY_FILTERS,
   GALLERY_ITEMS,
@@ -157,7 +157,7 @@ export function Gallery() {
                     <span className="utc-gallery-folder-papers" aria-hidden="true">
                       {item.photos.slice(0, 3).map((photo, index) => (
                         <span key={photo.file} className="utc-gallery-folder-paper" data-paper={index}>
-                          <Image
+                          <SkeletonImage
                             src={photo.src}
                             alt=""
                             fill
@@ -188,7 +188,7 @@ export function Gallery() {
                   aria-label={`Open ${photo.file}: ${photo.alt}`}
                   onClick={(event) => openPhoto(photo, event.currentTarget)}
                 >
-                  <Image
+                  <SkeletonImage
                     src={photo.src}
                     alt={photo.alt}
                     fill
