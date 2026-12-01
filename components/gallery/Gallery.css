@@ -351,10 +351,10 @@
   aspect-ratio: 1;
   padding: 0;
   border: 0;
-  background: #fff;
-  color: var(--utc-ink);
+  background: none;
+  color: #fff;
   cursor: pointer;
-  transition: background-color 250ms var(--lb-ease);
+  transition: color 250ms var(--lb-ease);
 }
 
 .utc-lightbox-close svg {
@@ -366,7 +366,7 @@
 }
 
 .utc-lightbox-close:hover {
-  background: var(--tertiary);
+  color: var(--tertiary);
 }
 
 .utc-lightbox button:focus-visible {
