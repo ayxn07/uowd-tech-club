@@ -1201,3 +1201,16 @@ html[data-theme="dark"] .theme-light-only,
 html:not([data-theme="dark"]) .theme-dark-only {
   display: none !important;
 }
+
+/* Neon edges for dark-theme panels. clip-path cuts a border off at the cut
+   corners, so a panel gets --utc-edge-ring for its straight sides and one
+   --utc-edge-<corner> background layer per cut corner, sized to the cut;
+   the layer is the 45° line just inside the cut. */
+html[data-theme="dark"] {
+  --utc-edge: 2px;
+  --utc-edge-ring: inset 0 0 0 var(--utc-edge) var(--utc-neon);
+  --utc-edge-tl: linear-gradient(to top left, transparent calc(50% - var(--utc-edge)), var(--utc-neon) 0);
+  --utc-edge-tr: linear-gradient(to top right, transparent calc(50% - var(--utc-edge)), var(--utc-neon) 0);
+  --utc-edge-bl: linear-gradient(to bottom left, transparent calc(50% - var(--utc-edge)), var(--utc-neon) 0);
+  --utc-edge-br: linear-gradient(to bottom right, transparent calc(50% - var(--utc-edge)), var(--utc-neon) 0);
+}

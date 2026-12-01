@@ -231,3 +231,12 @@ html[data-theme="dark"] .utc-marquee-link:focus-visible {
 html[data-theme="dark"] .utc-marquee-link:focus-visible .utc-marquee-ticket {
   outline-color: var(--utc-neon);
 }
+
+/* Neon edges (see --utc-edge in globals.css). */
+html[data-theme="dark"] .utc-marquee-ticket {
+  background-image: var(--utc-edge-tl), var(--utc-edge-tr), var(--utc-edge-bl), var(--utc-edge-br);
+  background-position: left top, right top, left bottom, right bottom;
+  background-size: var(--mini-cut) var(--mini-cut);
+  background-repeat: no-repeat;
+  box-shadow: var(--utc-edge-ring);
+}

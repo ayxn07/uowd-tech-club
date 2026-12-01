@@ -631,3 +631,57 @@ html[data-theme="dark"] .utc-ticket-register {
   background: var(--utc-panel);
   color: var(--utc-neon);
 }
+
+/* Neon edges (see --utc-edge in globals.css). The body and strip meet at
+   the dashed cut line, so each is edged on its other three sides only. */
+html[data-theme="dark"] .utc-ticket-body {
+  background-image: var(--utc-edge-tl), var(--utc-edge-bl);
+  background-position: left top, left bottom;
+  background-size: var(--ticket-cut) var(--ticket-cut);
+  background-repeat: no-repeat;
+  box-shadow:
+    inset var(--utc-edge) 0 0 var(--utc-neon),
+    inset 0 var(--utc-edge) 0 var(--utc-neon),
+    inset 0 calc(var(--utc-edge) * -1) 0 var(--utc-neon);
+}
+
+html[data-theme="dark"] .utc-ticket-strip {
+  background-image: var(--utc-edge-tr), var(--utc-edge-br);
+  background-position: right top, right bottom;
+  background-size: var(--ticket-cut) var(--ticket-cut);
+  background-repeat: no-repeat;
+  box-shadow:
+    inset calc(var(--utc-edge) * -1) 0 0 var(--utc-neon),
+    inset 0 var(--utc-edge) 0 var(--utc-neon),
+    inset 0 calc(var(--utc-edge) * -1) 0 var(--utc-neon);
+}
+
+html[data-theme="dark"] .utc-ticket-register {
+  background-image: var(--utc-edge-tr), var(--utc-edge-bl);
+  background-position: right top, left bottom;
+  background-size: 0.9rem 0.9rem;
+  background-repeat: no-repeat;
+  box-shadow: var(--utc-edge-ring);
+}
+
+/* Narrow screens stack the strip under the body: the body is cut at its top
+   corners and the strip at its bottom corners. */
+@media (max-width: 900px) {
+  html[data-theme="dark"] .utc-ticket-body {
+    background-image: var(--utc-edge-tl), var(--utc-edge-tr);
+    background-position: left top, right top;
+    box-shadow:
+      inset var(--utc-edge) 0 0 var(--utc-neon),
+      inset calc(var(--utc-edge) * -1) 0 0 var(--utc-neon),
+      inset 0 var(--utc-edge) 0 var(--utc-neon);
+  }
+
+  html[data-theme="dark"] .utc-ticket-strip {
+    background-image: var(--utc-edge-bl), var(--utc-edge-br);
+    background-position: left bottom, right bottom;
+    box-shadow:
+      inset var(--utc-edge) 0 0 var(--utc-neon),
+      inset calc(var(--utc-edge) * -1) 0 0 var(--utc-neon),
+      inset 0 calc(var(--utc-edge) * -1) 0 var(--utc-neon);
+  }
+}

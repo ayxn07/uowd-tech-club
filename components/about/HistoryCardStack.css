@@ -463,20 +463,20 @@
 /* Dark theme: each history card is a panel with neon accents. */
 html[data-theme="dark"] .utc-history-card {
   --utc-cobalt: var(--utc-neon);
-  /* The card itself is the outline colour (neon at 35% over the panel) and
-     ::before lays the panel 1px inside it, cut parallel to the card, so the
-     outline runs along the cut corners too. */
+  /* The card itself is the neon edge and ::before lays the panel 2px inside
+     it, cut parallel to the card, so the edge runs along the cut corners
+     too. Each cut shrinks by 2px × (√2 − 1). */
   isolation: isolate;
-  background: #586a30;
+  background: var(--utc-neon);
   box-shadow: none;
 }
 
 html[data-theme="dark"] .utc-history-card::before {
-  --inner-cut: calc(var(--history-cut) - 0.41px);
+  --inner-cut: calc(var(--history-cut) - 0.83px);
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 1px;
+  inset: 2px;
   background: var(--utc-panel);
   clip-path: polygon(
     var(--inner-cut) 0,

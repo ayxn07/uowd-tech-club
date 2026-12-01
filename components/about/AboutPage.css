@@ -933,3 +933,23 @@ html[data-theme="dark"] .utc-archive-same-day button[aria-pressed="true"] {
   background: var(--utc-neon);
   color: var(--utc-night);
 }
+
+/* Neon edges (see --utc-edge in globals.css). */
+html[data-theme="dark"] .utc-about-fact {
+  background-image: var(--utc-edge-tr);
+  background-position: right top;
+  background-size: 1.25rem 1.25rem;
+  background-repeat: no-repeat;
+  box-shadow: var(--utc-edge-ring);
+}
+
+/* The archive keeps its 1px border, in neon, plus a 1px ring inside it. */
+html[data-theme="dark"] .utc-archive {
+  border-color: var(--utc-neon);
+  background-image: var(--utc-edge-tr);
+  background-position: right top;
+  background-size: 1.25rem 1.25rem;
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  box-shadow: inset 0 0 0 1px var(--utc-neon);
+}

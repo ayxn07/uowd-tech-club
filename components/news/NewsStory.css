@@ -705,3 +705,17 @@ html[data-theme="dark"] .utc-keep-inner {
 html[data-theme="dark"] .utc-keep-read {
   border-top-color: rgb(213 248 75 / 0.25);
 }
+
+/* Neon edges (see --utc-edge in globals.css). */
+html[data-theme="dark"] .utc-readme {
+  background-image: var(--utc-edge-tl), var(--utc-edge-tr), var(--utc-edge-bl), var(--utc-edge-br);
+  background-position: left top, right top, left bottom, right bottom;
+  background-size: var(--readme-cut) var(--readme-cut);
+  background-repeat: no-repeat;
+  box-shadow: var(--utc-edge-ring);
+}
+
+/* The more-reading cards already have an outline layer: make it neon. */
+html[data-theme="dark"] .utc-keep-card {
+  background: var(--utc-neon);
+}

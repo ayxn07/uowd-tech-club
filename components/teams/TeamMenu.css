@@ -242,3 +242,14 @@ html[data-theme="dark"] .utc-team-menu__tag {
   background: var(--utc-neon);
   color: var(--utc-night);
 }
+
+/* Neon edges on the octagons (see --utc-edge in globals.css): the corner
+   cuts are 29.29% of the side, as in --octagon. */
+html[data-theme="dark"] .utc-team-menu__team::before,
+html[data-theme="dark"] .utc-team-menu__toggle::before {
+  background-image: var(--utc-edge-tl), var(--utc-edge-tr), var(--utc-edge-bl), var(--utc-edge-br);
+  background-position: left top, right top, left bottom, right bottom;
+  background-size: 29.29% 29.29%;
+  background-repeat: no-repeat;
+  box-shadow: var(--utc-edge-ring);
+}

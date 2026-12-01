@@ -703,3 +703,11 @@ html[data-theme="dark"] .utc-events-filters > button[aria-pressed="true"] {
   background: var(--utc-neon);
   color: var(--utc-night);
 }
+
+/* Neon edges: the solid buttons keep their 1px border, in neon, plus a 1px
+   ring inside it. */
+html[data-theme="dark"] .utc-events-button:not(.utc-events-button-outline),
+html[data-theme="dark"] .utc-events-button:not(.utc-events-button-outline):hover {
+  border-color: var(--utc-neon);
+  box-shadow: inset 0 0 0 1px var(--utc-neon);
+}

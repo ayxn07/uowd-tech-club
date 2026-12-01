@@ -1049,7 +1049,7 @@ html[data-theme="dark"] .utc-stories-sort option {
 
 html[data-theme="dark"] .utc-news-digest button:hover,
 html[data-theme="dark"] .utc-stories-more:hover {
-  background: var(--utc-raised);
+  background-color: var(--utc-raised);
 }
 
 html[data-theme="dark"] .utc-news-announcement,
@@ -1089,4 +1089,44 @@ html[data-theme="dark"] .utc-story-tag {
 
 html[data-theme="dark"] .utc-story-read {
   border-top-color: rgb(213 248 75 / 0.3);
+}
+
+/* Neon edges (see --utc-edge in globals.css). The tiles keep their 1px
+   border, in neon, plus a 1px ring inside it. */
+html[data-theme="dark"] .utc-news-announcement,
+html[data-theme="dark"] .utc-news-board,
+html[data-theme="dark"] .utc-news-stat,
+html[data-theme="dark"] .utc-news-trending {
+  border-color: var(--utc-neon);
+  box-shadow: inset 0 0 0 1px var(--utc-neon);
+}
+
+html[data-theme="dark"] a.utc-news-announcement:hover,
+html[data-theme="dark"] a.utc-news-board:hover {
+  box-shadow: inset 0 0 0 1px var(--utc-neon), 0 18px 0 -10px rgb(0 0 0 / 0.5);
+}
+
+html[data-theme="dark"] .utc-news-digest button {
+  background-image: var(--utc-edge-br);
+  background-position: right bottom;
+  background-size: 0.625rem 0.625rem;
+  background-repeat: no-repeat;
+  box-shadow: var(--utc-edge-ring);
+}
+
+html[data-theme="dark"] .utc-stories-more {
+  background-image: var(--utc-edge-tr), var(--utc-edge-bl);
+  background-position: right top, left bottom;
+  background-size: 0.9rem 0.9rem;
+  background-repeat: no-repeat;
+  box-shadow: var(--utc-edge-ring);
+}
+
+/* Story cards: the hover ring just outside the card stays on as a 2px neon
+   edge (the photo would cover an inset one); hover still adds the white
+   ring outside it. */
+html[data-theme="dark"] .utc-story-card::after {
+  --ring: 2px;
+  background: var(--utc-neon);
+  opacity: 1;
 }

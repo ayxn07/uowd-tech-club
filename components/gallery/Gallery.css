@@ -927,7 +927,7 @@ html[data-theme="dark"] .utc-gallery-more {
 }
 
 html[data-theme="dark"] .utc-gallery-more:hover {
-  background: var(--utc-raised);
+  background-color: var(--utc-raised);
 }
 
 html[data-theme="dark"] .utc-skeleton {
@@ -989,4 +989,21 @@ html[data-theme="dark"] .utc-lightbox-ticks li {
 
 html[data-theme="dark"] .utc-lightbox-files button:hover {
   background: rgb(213 248 75 / 0.08);
+}
+
+/* Neon edges (see --utc-edge in globals.css). */
+html[data-theme="dark"] .utc-gallery-folder-front {
+  background-image: var(--utc-edge-tr), var(--utc-edge-bl);
+  background-position: right top, left bottom;
+  background-size: var(--cut) var(--cut);
+  background-repeat: no-repeat;
+  box-shadow: var(--utc-edge-ring);
+}
+
+html[data-theme="dark"] .utc-gallery-more {
+  background-image: var(--utc-edge-tr), var(--utc-edge-bl);
+  background-position: right top, left bottom;
+  background-size: 0.9rem 0.9rem;
+  background-repeat: no-repeat;
+  box-shadow: var(--utc-edge-ring);
 }
