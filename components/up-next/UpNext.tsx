@@ -66,14 +66,15 @@ export function UpNext() {
       <RevealOnScroll className="upnext relative flex min-h-svh flex-col pt-36 pb-16">
         <div className="flex flex-wrap items-end justify-between gap-6 px-10">
           <div className="upnext-head">
-            <p className="hero-label">&gt;_ UPCOMING</p>
-            <h2 id="upnext-heading" className="about-heading mt-6">
+            {/* Marked so the grid's chevron above stays clear of them. */}
+            <p className="hero-label" data-dissolve-clear>&gt;_ UPCOMING</p>
+            <h2 id="upnext-heading" className="about-heading mt-6" data-dissolve-clear>
               Up next
               <span className="hero-underscore" aria-hidden />
             </h2>
           </div>
 
-          <div className="upnext-controls flex gap-6">
+          <div className="upnext-controls flex gap-6" data-dissolve-clear>
             <button
               type="button"
               className="upnext-arrow"
