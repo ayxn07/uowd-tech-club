@@ -648,6 +648,48 @@
   object-fit: cover;
 }
 
+/* ---------- Load more ---------- */
+
+/* The same button as the news page's "Load more stories". */
+.utc-gallery-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  justify-self: center;
+  min-height: 3.5rem;
+  padding: 0 clamp(1.75rem, 3vw, 2.75rem);
+  border: 0;
+  background: #fff;
+  color: var(--utc-cobalt);
+  font-family: var(--font-display);
+  font-size: clamp(1.0625rem, 1.4vw, 1.375rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 0.9rem) 0, 100% 0.9rem, 100% 100%, 0.9rem 100%, 0 calc(100% - 0.9rem));
+  transition: background-color 300ms var(--gallery-ease);
+}
+
+.utc-gallery-more svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: transform 350ms var(--gallery-ease);
+}
+
+.utc-gallery-more:hover {
+  background: var(--tertiary);
+}
+
+.utc-gallery-more:hover svg {
+  transform: translateX(4px);
+}
+
+.utc-gallery-more:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
 /* ---------- Entrance ---------- */
 
 @keyframes utc-gallery-rise {
@@ -677,7 +719,9 @@
   .utc-gallery-tile img,
   .utc-gallery-folder-paper,
   .utc-gallery-folder-front,
-  .utc-gallery-folder-button {
+  .utc-gallery-folder-button,
+  .utc-gallery-more,
+  .utc-gallery-more svg {
     transition: none;
   }
 
@@ -727,6 +771,12 @@
     grid-template-rows: auto minmax(0, 1fr) minmax(0, 38%);
     width: 94vw;
     height: 92svh;
+  }
+}
+
+@media (max-width: 700px) {
+  .utc-gallery-more {
+    width: 100%;
   }
 }
 

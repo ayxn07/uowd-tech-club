@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { EventArrow } from "@/components/events/EventCard";
 import { GalleryLightbox, type LightboxSet } from "./GalleryLightbox";
 import {
   GALLERY_FILTERS,
@@ -18,6 +19,8 @@ import {
 type Row = { tiles: { item: GalleryItem; share: number }[] };
 
 const FOLDERS_PER_ROW = 3;
+// `all` shows this many rows at first, and "Load more" adds as many again.
+const ROWS_PER_PAGE = 3;
 
 // `all` is rows of loose photos mixed with folders; `workshops` and
 // `hackathons` are a folder per event, three to a row.
@@ -37,6 +40,19 @@ function rowsFor(filter: GalleryFilter): Row[] {
   return rows;
 }
 
+// Where each row's tiles start in the rise-in order. With `paged`, each page
+// of rows rises in from its own first tile, so loaded rows don't wait.
+function riseStarts(rows: Row[], paged: boolean): number[] {
+  const starts: number[] = [];
+  let count = 0;
+  rows.forEach((row, rowIndex) => {
+    if (paged && rowIndex % ROWS_PER_PAGE === 0) count = 0;
+    starts.push(count);
+    count += row.tiles.length;
+  });
+  return starts;
+}
+
 // The Gallery page: a heading, terminal-prompt filters, and one grid of loose
 // photos and event folders. A photo opens with the other loose photos to step
 // through; a folder opens with its own set.
@@ -46,8 +62,27 @@ export function Gallery() {
   // From the first open until the window has finished closing.
   const [opened, setOpened] = useState(false);
   const opener = useRef<HTMLElement | null>(null);
+  const [shownRows, setShownRows] = useState(ROWS_PER_PAGE);
+  const grid = useRef<HTMLDivElement>(null);
+  // Set by "Load more", so focus moves to the first tile it adds.
+  const focusNewTiles = useRef(false);
 
-  const rows = useMemo(() => rowsFor(filter), [filter]);
+  const allRows = useMemo(() => rowsFor(filter), [filter]);
+  const paged = filter === "all";
+  const rows = useMemo(
+    () => (paged ? allRows.slice(0, shownRows) : allRows),
+    [allRows, paged, shownRows],
+  );
+  const hasMore = paged && shownRows < allRows.length;
+
+  useEffect(() => {
+    if (!focusNewTiles.current) return;
+    focusNewTiles.current = false;
+    grid.current
+      ?.querySelectorAll<HTMLElement>(".utc-gallery-row")
+      [shownRows - ROWS_PER_PAGE]?.querySelector<HTMLElement>(".utc-gallery-tile")
+      ?.focus();
+  }, [shownRows]);
 
   // The loose photos showing, in grid order: the set a single photo opens in.
   const loosePhotos = useMemo(
@@ -70,7 +105,7 @@ export function Gallery() {
     setOpen({ photos: folder.photos, start: 0, path: `~/gallery/${folder.slug}/`, title: folder.title });
   };
 
-  let order = 0;
+  const rowStarts = useMemo(() => riseStarts(rows, paged), [rows, paged]);
 
   return (
     <section className="utc-gallery" aria-labelledby="utc-gallery-title">
@@ -85,7 +120,10 @@ export function Gallery() {
               type="button"
               className="utc-gallery-filter"
               aria-pressed={filter === name}
-              onClick={() => setFilter(name)}
+              onClick={() => {
+                setFilter(name);
+                setShownRows(ROWS_PER_PAGE);
+              }}
             >
               &gt;_{name}
             </button>
@@ -93,11 +131,14 @@ export function Gallery() {
         </div>
       </header>
 
-      <div className="utc-gallery-grid" data-filter={filter}>
+      <div className="utc-gallery-grid" data-filter={filter} ref={grid}>
         {rows.map((row, rowIndex) => (
           <div key={`${filter}-${rowIndex}`} className="utc-gallery-row">
-            {row.tiles.map(({ item, share }) => {
-              const style = { "--share": share, "--i": order++ } as CSSProperties;
+            {row.tiles.map(({ item, share }, tileIndex) => {
+              const style = {
+                "--share": share,
+                "--i": rowStarts[rowIndex] + tileIndex,
+              } as CSSProperties;
 
               if (item.kind === "folder") {
                 return (
@@ -162,6 +203,25 @@ export function Gallery() {
           </div>
         ))}
       </div>
+
+      {paged && (
+        <p className="sr-only" aria-live="polite">
+          Showing {rows.length} of {allRows.length} rows
+        </p>
+      )}
+
+      {hasMore && (
+        <button
+          type="button"
+          className="utc-gallery-more"
+          onClick={() => {
+            focusNewTiles.current = true;
+            setShownRows((count) => count + ROWS_PER_PAGE);
+          }}
+        >
+          Load more <EventArrow />
+        </button>
+      )}
 
       {opened && (
         <GalleryLightbox
