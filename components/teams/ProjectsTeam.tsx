@@ -9,7 +9,7 @@ import { placeTrio } from "./TrioTeam";
 const BOARD = { x: 40, y: 300, w: 1610, h: 1570 };
 
 // Bump when this board's art changes (see CARD_ART_VERSION in TeamBoard.tsx).
-const CARD_VERSION = "v8";
+const CARD_VERSION = "v9";
 
 const HEAD: Member = {
   name: "Ayaan Khan",
