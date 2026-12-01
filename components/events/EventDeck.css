@@ -517,9 +517,10 @@
    Dark theme: the screen is a panel, and the black film strip turns neon
    with night sprocket holes and night frames.
    ------------------------------------------------------------------------ */
+/* The reel arrows are neon with night arrows. */
 html[data-theme="dark"] .utc-reel-arrow {
-  background: var(--utc-panel);
-  color: var(--utc-neon);
+  background: var(--utc-neon);
+  color: var(--utc-night);
 }
 
 html[data-theme="dark"] .utc-reel-screen {
@@ -562,14 +563,6 @@ html[data-theme="dark"] .utc-reel-screen {
   background-image: var(--utc-edge-tl), var(--utc-edge-tr), var(--utc-edge-bl), var(--utc-edge-br);
   background-position: left top, right top, left bottom, right bottom;
   background-size: var(--cut) var(--cut);
-  background-repeat: no-repeat;
-  box-shadow: var(--utc-edge-ring);
-}
-
-html[data-theme="dark"] .utc-reel-arrow {
-  background-image: var(--utc-edge-tr), var(--utc-edge-bl);
-  background-position: right top, left bottom;
-  background-size: var(--arrow-cut) var(--arrow-cut);
   background-repeat: no-repeat;
   box-shadow: var(--utc-edge-ring);
 }
