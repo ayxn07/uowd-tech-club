@@ -882,7 +882,7 @@ a.utc-news-tile:hover svg {
   color: inherit;
   text-decoration: none;
   /* The underline draws from the first letter to the last, line by line. */
-  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.15em) / 0 2px no-repeat;
   transition: background-size 600ms var(--news-ease);
 }
 
