@@ -1188,9 +1188,10 @@ html[data-theme="dark"] .site-header {
   background-color: var(--utc-neon);
 }
 
-/* Startup intro: the backdrop stays night (it follows --utc-cobalt) and the
-   wordmark stays white; the mark and the frame's L corners turn neon. */
+/* Startup intro: the backdrop stays night (it follows --utc-cobalt); the
+   mark, the wordmark and the frame's L corners turn neon. */
 html[data-theme="dark"] .startup-mark,
+html[data-theme="dark"] .startup-wordmark,
 html[data-theme="dark"] .startup-frame {
   color: var(--utc-neon);
 }
