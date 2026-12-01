@@ -102,9 +102,9 @@
   gap: var(--gallery-gap);
 }
 
-/* Rows of folders get more room between them, for the tabs and the photos
-   that slide up out of them. */
-.utc-gallery-grid:not([data-filter="all"]) {
+/* Rows get room between them for the folders' tabs and the photos that
+   slide up out of them. */
+.utc-gallery-grid {
   row-gap: clamp(2.25rem, 3.4vw, 3.5rem);
 }
 

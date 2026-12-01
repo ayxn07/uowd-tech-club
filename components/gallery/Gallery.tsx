@@ -6,7 +6,7 @@ import { GalleryLightbox, type LightboxSet } from "./GalleryLightbox";
 import {
   GALLERY_FILTERS,
   GALLERY_ITEMS,
-  GALLERY_ROW,
+  GALLERY_ROWS,
   HACKATHON_FOLDERS,
   WORKSHOP_FOLDERS,
   type GalleryFilter,
@@ -19,11 +19,13 @@ type Row = { tiles: { item: GalleryItem; share: number }[] };
 
 const FOLDERS_PER_ROW = 3;
 
-// `--all` is the row of loose photos and the Odoo folder; `--workshops` and
+// `--all` is rows of loose photos mixed with folders; `--workshops` and
 // `--hackathons` are a folder per event, three to a row.
 function rowsFor(filter: GalleryFilter): Row[] {
   if (filter === "all") {
-    return [{ tiles: GALLERY_ROW.map(({ id, share }) => ({ item: GALLERY_ITEMS[id], share })) }];
+    return GALLERY_ROWS.map((row) => ({
+      tiles: row.map(({ id, share }) => ({ item: GALLERY_ITEMS[id], share })),
+    }));
   }
   const folders = filter === "workshops" ? WORKSHOP_FOLDERS : HACKATHON_FOLDERS;
   const rows: Row[] = [];

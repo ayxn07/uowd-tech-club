@@ -91,6 +91,24 @@ const SHOTS = {
     width: 768,
     height: 1152,
   },
+  cyber: {
+    src: "/images/about/archive/utc-archive-cybersecurity-portrait.webp",
+    alt: "Students crowd around a laptop during a cybersecurity challenge",
+    width: 768,
+    height: 1152,
+  },
+  design: {
+    src: "/images/about/archive/utc-archive-design-portrait.webp",
+    alt: "Two students study a large screen of interface sketches, one taking notes",
+    width: 768,
+    height: 1152,
+  },
+  industry: {
+    src: "/images/about/archive/utc-archive-industry-portrait.webp",
+    alt: "A student shows a teammate a tablet beside a drone and robot kits",
+    width: 768,
+    height: 1152,
+  },
 } as const;
 
 type Shot = keyof typeof SHOTS;
@@ -137,9 +155,36 @@ const odooSeries = folder(
   ["IMG_0001.JPG", "IMG_0004.JPG", "IMG_0006.JPG", "IMG_0007.JPG", "IMG_0011.JPG", "IMG_0018.JPG", "IMG_0019.JPG", "IMG_0023.JPG"],
 );
 
+const ai101 = folder({ id: "ai-101", title: "AI 101", slug: "ai-101", date: "2025-11-12" }, [
+  ["ai"],
+  ["workshop", "center 40%"],
+  ["community", "40% 40%"],
+  ["programming"],
+]);
+
+const iotSeries = folder(
+  { id: "iot-series", title: "IoT Series", slug: "iot-series", date: "2025-10-08", endDate: "2025-10-22" },
+  [
+    ["lab", "center 55%"],
+    ["engineering"],
+    ["hackathon", "45% 70%"],
+    ["lab", "75% 60%"],
+  ],
+);
+
+const aiInnovators = folder(
+  { id: "ai-innovators", title: "AI Innovators Hackathon", slug: "ai-innovators", date: "2026-01-22" },
+  [
+    ["pitch", "70% 40%"],
+    ["hackathon", "center 42%"],
+    ["community", "40% 40%"],
+    ["pitch", "25% 50%"],
+  ],
+);
+
 const single = (id: string, photo: GalleryPhoto): GallerySingle => ({ kind: "photo", id, photo });
 
-/** What `--all` shows: two loose shots and the Odoo Series folder. */
+/** What `--all` shows: loose shots mixed with event folders. */
 export const GALLERY_ITEMS = {
   "img-0412": single("img-0412", {
     ...SHOTS.hackathon,
@@ -158,38 +203,103 @@ export const GALLERY_ITEMS = {
     credit: MEDIA_TEAM,
   }),
   "odoo-series": odooSeries,
+  "img-0233": single("img-0233", {
+    ...SHOTS.workshop,
+    file: "IMG_0233.JPG",
+    position: "8% 35%",
+    event: "Agentic AI Workshop",
+    date: "2026-02-11",
+    credit: MEDIA_TEAM,
+  }),
+  "img-0219": single("img-0219", {
+    ...SHOTS.cyber,
+    file: "IMG_0219.JPG",
+    position: "center 55%",
+    event: "Web Exploitation Workshop",
+    date: "2026-02-09",
+    credit: MEDIA_TEAM,
+  }),
+  "ai-innovators": aiInnovators,
+  "img-0151": single("img-0151", {
+    ...SHOTS.design,
+    file: "IMG_0151.JPG",
+    position: "center 55%",
+    event: "Code & Connect: Figma",
+    date: "2025-02-25",
+    credit: MEDIA_TEAM,
+  }),
+  "img-0166": single("img-0166", {
+    ...SHOTS.lab,
+    file: "IMG_0166.JPG",
+    position: "center 45%",
+    event: "Swarm Robot ROS2 Workshop",
+    date: "2025-03-06",
+    credit: MEDIA_TEAM,
+  }),
+  "iot-series": iotSeries,
+  "img-0247": single("img-0247", {
+    ...SHOTS.community,
+    file: "IMG_0247.JPG",
+    position: "40% 40%",
+    event: "Among Us IRL",
+    date: "2026-02-12",
+    credit: MEDIA_TEAM,
+  }),
+  "img-0302": single("img-0302", {
+    ...SHOTS.industry,
+    file: "IMG_0302.JPG",
+    position: "center 35%",
+    event: "GITEX 2025 Trip",
+    date: "2025-10-15",
+    credit: MEDIA_TEAM,
+  }),
+  "ai-101": ai101,
 } satisfies Record<string, GalleryItem>;
 
 export type GalleryItemId = keyof typeof GALLERY_ITEMS;
 
-/** The `--all` row. `share` is each tile's part of the row's width. */
-export const GALLERY_ROW: readonly { id: GalleryItemId; share: number }[] = [
-  { id: "img-0412", share: 0.4313 },
-  { id: "img-0427", share: 0.2857 },
-  { id: "odoo-series", share: 0.283 },
+type RowTile = { id: GalleryItemId; share: number };
+
+// Three tiles a row: a wide photo, a narrow one and a folder.
+const WIDE = 0.4313;
+const NARROW = 0.2857;
+const FOLDER = 0.283;
+
+/** The `--all` rows. `share` is each tile's part of the row's width. */
+export const GALLERY_ROWS: readonly (readonly RowTile[])[] = [
+  [
+    { id: "img-0412", share: WIDE },
+    { id: "img-0427", share: NARROW },
+    { id: "odoo-series", share: FOLDER },
+  ],
+  [
+    { id: "ai-innovators", share: FOLDER },
+    { id: "img-0233", share: WIDE },
+    { id: "img-0219", share: NARROW },
+  ],
+  [
+    { id: "img-0151", share: NARROW },
+    { id: "iot-series", share: FOLDER },
+    { id: "img-0166", share: WIDE },
+  ],
+  [
+    { id: "img-0247", share: WIDE },
+    { id: "img-0302", share: NARROW },
+    { id: "ai-101", share: FOLDER },
+  ],
 ];
 
 /** `--workshops`: a folder per workshop, newest first. */
 export const WORKSHOP_FOLDERS: readonly GalleryFolder[] = [
   odooSeries,
-  folder({ id: "ai-101", title: "AI 101", slug: "ai-101", date: "2025-11-12" }, [
-    ["ai"],
-    ["workshop", "center 40%"],
-    ["community", "40% 40%"],
-    ["programming"],
-  ]),
+  ai101,
   folder({ id: "git-github", title: "Git & GitHub Workshop", slug: "git-github", date: "2025-11-09" }, [
     ["workshop", "8% 35%"],
     ["programming"],
     ["workshop", "88% 40%"],
     ["hackathon", "center 42%"],
   ]),
-  folder({ id: "iot-series", title: "IoT Series", slug: "iot-series", date: "2025-10-08", endDate: "2025-10-22" }, [
-    ["lab", "center 55%"],
-    ["engineering"],
-    ["hackathon", "45% 70%"],
-    ["lab", "75% 60%"],
-  ]),
+  iotSeries,
   folder({ id: "vibe-coding", title: "Vibe Coding", slug: "vibe-coding", date: "2025-10-08" }, [
     ["community", "center 45%"],
     ["ai"],
@@ -206,12 +316,7 @@ export const WORKSHOP_FOLDERS: readonly GalleryFolder[] = [
 
 /** `--hackathons`: a folder per hackathon, newest first. */
 export const HACKATHON_FOLDERS: readonly GalleryFolder[] = [
-  folder({ id: "ai-innovators", title: "AI Innovators Hackathon", slug: "ai-innovators", date: "2026-01-22" }, [
-    ["pitch", "70% 40%"],
-    ["hackathon", "center 42%"],
-    ["community", "40% 40%"],
-    ["pitch", "25% 50%"],
-  ]),
+  aiInnovators,
   folder({ id: "innovation-hackathon", title: "Innovation Hackathon", slug: "innovation-hackathon", date: "2025-11-18" }, [
     ["hackathon", "center 42%"],
     ["pitch", "62% 40%"],
