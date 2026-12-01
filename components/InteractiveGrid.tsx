@@ -20,12 +20,16 @@ type FillCell = {
 const ARC_DEPTH = 0.8;
 
 // Below this width the section's content stacks under the arc, so the arc is
-// fitted to the elements marked data-arc-cover instead (see narrowArcEdge).
+// fitted to the elements marked data-arc-cover instead (see fitNarrowArc).
 const NARROW_ARC_WIDTH = 640;
 
 // On those screens, how far below the data-arc-cover elements the cobalt
 // ends: the gap the Teams page's footer had, now kept on every page.
 const NARROW_ARC_GAP = 32;
+
+// Set on a narrow arc section: how far its content must move down so the
+// cobalt ends on a grid line (see fitNarrowArc).
+const ROW_SHIFT_PROPERTY = "--grid-row-shift";
 
 // Cut-off score for the dissolve band: 0.55 leaves the top row nearly full,
 // the second row across about the middle half, and a few ragged centre cells
@@ -78,8 +82,12 @@ export function InteractiveGrid({
 
     function build() {
       const width = container!.clientWidth;
-      const height = container!.clientHeight;
       const pageTop = container!.getBoundingClientRect().top + window.scrollY;
+      const geometry = getGridGeometry(width, pageTop);
+      // Before measuring the height, which the shift changes.
+      const coverEdge = arc && width < NARROW_ARC_WIDTH ? fitNarrowArc(geometry.offsetY) : undefined;
+      if (coverEdge === undefined) clearNarrowArcShift();
+      const height = container!.clientHeight;
 
       // Scroll-lock/overlay changes can notify the body observer without
       // changing this grid. Keep the existing cells (and highlights) in place.
@@ -94,21 +102,9 @@ export function InteractiveGrid({
       blocks = [];
       activeBlocks.clear();
 
-      const geometry = getGridGeometry(width, pageTop);
       columnCount = geometry.columnCount;
       offsetX = geometry.offsetX;
       offsetY = geometry.offsetY;
-
-      // Narrow arc sections (the footer on phones) set their rows from their
-      // own top instead, so a grid line falls NARROW_ARC_GAP below the
-      // data-arc-cover elements and the cobalt block is the same on every
-      // page. Its top row is cobalt right across, so no line meets the
-      // section above to show the break from the page lattice.
-      const coverEdge = arc && width < NARROW_ARC_WIDTH ? narrowArcEdge() : undefined;
-      if (coverEdge !== undefined) {
-        const remainder = coverEdge % BLOCK_SIZE;
-        offsetY = remainder ? remainder - BLOCK_SIZE : 0;
-      }
       rowCount = Math.ceil((height - offsetY) / BLOCK_SIZE);
 
       const fragment = document.createDocumentFragment();
@@ -278,17 +274,31 @@ export function InteractiveGrid({
       return { radiusX: Math.min(radiusY, width / 2), radiusY };
     }
 
-    // Narrow ones: how far down the section the cobalt block ends, a set gap
-    // below its data-arc-cover elements, so white type on it stays on cobalt
-    // and the links below stay on white. Undefined without covers.
-    function narrowArcEdge() {
-      const covers = [
-        ...(container!.parentElement?.querySelectorAll<HTMLElement>("[data-arc-cover]") ?? []),
-      ];
-      if (!covers.length) return undefined;
+    // Narrow ones (the footer on phones): the cobalt block ends on a grid
+    // line NARROW_ARC_GAP below the data-arc-cover elements, so white type on
+    // it stays on cobalt and the links below stay on white. The rows stay on
+    // the page lattice, so they line up with the section above; instead the
+    // section's content moves down (by --grid-row-shift, under one cell) to
+    // bring that line to the right place. The block then ends at the same
+    // place on every page. Returns that line's depth, or undefined without
+    // covers.
+    function fitNarrowArc(latticeOffset: number) {
+      const section = container!.parentElement;
+      const covers = [...(section?.querySelectorAll<HTMLElement>("[data-arc-cover]") ?? [])];
+      if (!section || !covers.length) return undefined;
+
       const top = container!.getBoundingClientRect().top;
+      const shifted = parseFloat(section.style.getPropertyValue(ROW_SHIFT_PROPERTY)) || 0;
       const bottom = Math.max(...covers.map((cover) => cover.getBoundingClientRect().bottom));
-      return Math.round(bottom - top + NARROW_ARC_GAP);
+      // Where the line would fall with no shift.
+      const edge = bottom - top - shifted + NARROW_ARC_GAP;
+      const shift = (((latticeOffset - edge) % BLOCK_SIZE) + BLOCK_SIZE) % BLOCK_SIZE;
+      section.style.setProperty(ROW_SHIFT_PROPERTY, `${shift}px`);
+      return edge + shift;
+    }
+
+    function clearNarrowArcShift() {
+      container!.parentElement?.style.removeProperty(ROW_SHIFT_PROPERTY);
     }
 
     // 0 while the section's top is at the bottom of the viewport. Dissolve: 1
@@ -421,6 +431,7 @@ export function InteractiveGrid({
       cancelAnimationFrame(expiryFrame);
       cancelAnimationFrame(resizeFrame);
       cancelAnimationFrame(scrollFrame);
+      clearNarrowArcShift();
       container.replaceChildren();
     };
   }, [dissolveRows, arc]);

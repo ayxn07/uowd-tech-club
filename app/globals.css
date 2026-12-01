@@ -664,6 +664,12 @@ body {
    and a mark (2.5:1) that scales down to fit inside the logo's 1.5rem
    padding on screens narrower than about 370px. */
 @media (max-width: 639px) {
+  /* The footer grid sets --grid-row-shift so the cobalt block ends on a grid
+     line just below the wordmark (see InteractiveGrid). */
+  .footer-logo {
+    padding-top: calc(4rem + var(--grid-row-shift, 0px));
+  }
+
   .footer-logo > svg {
     height: min(8rem, (100vw - 3rem) / 2.5);
   }
