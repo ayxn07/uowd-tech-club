@@ -251,7 +251,7 @@
   pointer-events: none;
 }
 
-/* The poster as the stub, with the brand cut. */
+/* The poster as the stub, cut at all four corners. */
 .utc-reel-poster {
   flex-shrink: 0;
   height: 100%;
@@ -264,7 +264,7 @@
   height: 100%;
   object-fit: cover;
   object-position: top;
-  clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 1rem, 100% 100%, 1rem 100%, 0 calc(100% - 1rem));
+  clip-path: polygon(1rem 0, calc(100% - 1rem) 0, 100% 1rem, 100% calc(100% - 1rem), calc(100% - 1rem) 100%, 1rem 100%, 0 calc(100% - 1rem), 0 1rem);
   pointer-events: none;
 }
 
