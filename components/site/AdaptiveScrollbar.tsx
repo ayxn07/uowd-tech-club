@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { STARTUP_INTRO_FINISHED_EVENT } from "./motionEvents";
+import { STARTUP_INTRO_FINISHED_EVENT, THEME_CHANGE_EVENT } from "./motionEvents";
 import { getScrollbarMetrics } from "./scrollbarGeometry";
 import "./AdaptiveScrollbar.css";
 
@@ -52,7 +52,12 @@ export function AdaptiveScrollbar() {
         paint(element);
       }
 
-      return opacity > 0.99 && colour.every((channel) => channel > 200);
+      if (opacity <= 0.99) return false;
+      // The dark theme's neon counts as light too, so judge it by luminance.
+      if (root.dataset?.theme === "dark") {
+        return 0.2126 * colour[0] + 0.7152 * colour[1] + 0.0722 * colour[2] > 180;
+      }
+      return colour.every((channel) => channel > 200);
     }
 
     function update() {
@@ -185,6 +190,7 @@ export function AdaptiveScrollbar() {
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     window.addEventListener(STARTUP_INTRO_FINISHED_EVENT, schedule);
+    window.addEventListener(THEME_CHANGE_EVENT, schedule);
     window.addEventListener("blur", stopDrag);
     track.addEventListener("pointerdown", pointerDown);
     track.addEventListener("pointermove", pointerMove);
@@ -204,6 +210,7 @@ export function AdaptiveScrollbar() {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       window.removeEventListener(STARTUP_INTRO_FINISHED_EVENT, schedule);
+      window.removeEventListener(THEME_CHANGE_EVENT, schedule);
       window.removeEventListener("blur", stopDrag);
       track.removeEventListener("pointerdown", pointerDown);
       track.removeEventListener("pointermove", pointerMove);

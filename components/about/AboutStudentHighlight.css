@@ -43,3 +43,9 @@
     transition: none;
   }
 }
+
+/* Dark theme: the light-blue marker turns neon, with night type. */
+html[data-theme="dark"] .utc-about-student-highlight,
+html[data-theme="dark"] .utc-about-history-highlight {
+  background-image: linear-gradient(var(--utc-neon), var(--utc-neon));
+}

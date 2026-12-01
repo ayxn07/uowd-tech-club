@@ -85,7 +85,7 @@ function harness({ fine = true, forced = false, documentHeight = 3200 } = {}) {
         useEffect: (callback) => { effect = callback; },
       };
       if (name === "./scrollbarGeometry") return geometry;
-      if (name === "./motionEvents") return { STARTUP_INTRO_FINISHED_EVENT: "utc:startup-intro-finished" };
+      if (name === "./motionEvents") return { STARTUP_INTRO_FINISHED_EVENT: "utc:startup-intro-finished", THEME_CHANGE_EVENT: "utc:theme-change" };
       if (name === "./AdaptiveScrollbar.css") return {};
       throw new Error(`Unexpected import: ${name}`);
     },

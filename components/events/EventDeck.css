@@ -512,3 +512,47 @@
     animation: none;
   }
 }
+
+/* ------------------------------------------------------------------------
+   Dark theme: the screen is a panel, and the black film strip turns neon
+   with night sprocket holes and night frames.
+   ------------------------------------------------------------------------ */
+html[data-theme="dark"] .utc-reel-arrow {
+  background: var(--utc-panel);
+  color: var(--utc-neon);
+}
+
+html[data-theme="dark"] .utc-reel-screen {
+  --utc-cobalt: var(--utc-neon);
+  --ink: #ffffff;
+  background: var(--utc-panel);
+}
+
+html[data-theme="dark"] .utc-reel-cta {
+  color: var(--utc-night);
+}
+
+html[data-theme="dark"] .utc-reel .utc-reel-cta:focus-visible {
+  outline-color: #ffffff;
+}
+
+html[data-theme="dark"] .utc-reel-strip {
+  --ink: var(--utc-neon);
+}
+
+/* Dimmed with brightness rather than opacity, so the neon film does not
+   show through the unlit frames. */
+html[data-theme="dark"] .utc-reel-frame {
+  background: var(--utc-night);
+  opacity: 1;
+  filter: brightness(0.72);
+  transition: filter 0.3s ease;
+}
+
+html[data-theme="dark"] .utc-reel-frame:hover {
+  filter: brightness(0.9);
+}
+
+html[data-theme="dark"] .utc-reel-frame[aria-current] {
+  filter: none;
+}

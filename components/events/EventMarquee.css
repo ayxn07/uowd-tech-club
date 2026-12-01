@@ -212,3 +212,22 @@
     display: none;
   }
 }
+
+/* Dark theme: panel tickets with white print and neon titles. */
+html[data-theme="dark"] .utc-marquee-wrap {
+  --ticket-ink: #ffffff;
+}
+
+html[data-theme="dark"] .utc-marquee-ticket {
+  --utc-cobalt: var(--utc-neon);
+  background: var(--utc-panel);
+}
+
+html[data-theme="dark"] .utc-marquee-link:hover,
+html[data-theme="dark"] .utc-marquee-link:focus-visible {
+  filter: drop-shadow(0 14px 16px rgb(0 0 0 / 0.55));
+}
+
+html[data-theme="dark"] .utc-marquee-link:focus-visible .utc-marquee-ticket {
+  outline-color: var(--utc-neon);
+}

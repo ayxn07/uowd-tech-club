@@ -848,3 +848,88 @@
     transition: none;
   }
 }
+
+/* ------------------------------------------------------------------------
+   Dark theme: white cards become panels and their cobalt turns neon.
+   ------------------------------------------------------------------------ */
+html[data-theme="dark"] .utc-about-fact,
+html[data-theme="dark"] .utc-archive {
+  --utc-cobalt: var(--utc-neon);
+  border-color: var(--utc-panel);
+  background: var(--utc-panel);
+}
+
+/* The trophy's star is cut out of the card colour. */
+html[data-theme="dark"] .utc-about-award-trophy [fill="#ffffff"] {
+  fill: var(--utc-panel);
+}
+
+html[data-theme="dark"] .utc-about-award-trophy [stroke="#ffffff"] {
+  stroke: var(--utc-panel);
+}
+
+html[data-theme="dark"] .utc-archive-controls {
+  border-bottom-color: rgb(213 248 75 / 0.18);
+}
+
+html[data-theme="dark"] .utc-archive-options button,
+html[data-theme="dark"] .utc-archive-month-buttons button,
+html[data-theme="dark"] .utc-archive-month-select select,
+html[data-theme="dark"] .utc-archive-list-view button {
+  border-color: rgb(213 248 75 / 0.35);
+  background: var(--utc-panel);
+}
+
+html[data-theme="dark"] .utc-archive-options button:hover,
+html[data-theme="dark"] .utc-archive-day:hover {
+  background: rgb(213 248 75 / 0.07);
+}
+
+html[data-theme="dark"] .utc-archive-list-view button:hover {
+  background: rgb(213 248 75 / 0.05);
+}
+
+html[data-theme="dark"] .utc-archive-options button[aria-pressed="true"],
+html[data-theme="dark"] .utc-archive-month-buttons button:hover:not(:disabled),
+html[data-theme="dark"] .utc-archive-list-view button[aria-pressed="true"] {
+  border-color: var(--utc-neon);
+  background: var(--utc-neon);
+  color: var(--utc-night);
+}
+
+html[data-theme="dark"] .utc-archive-table th {
+  background: rgb(213 248 75 / 0.08);
+}
+
+html[data-theme="dark"] .utc-archive-table th,
+html[data-theme="dark"] .utc-archive-table td {
+  border-color: rgb(213 248 75 / 0.22);
+}
+
+html[data-theme="dark"] .utc-archive-table td[data-outside] {
+  background: rgb(213 248 75 / 0.025);
+  color: rgb(255 255 255 / 0.3);
+}
+
+html[data-theme="dark"] .utc-archive-event-chip {
+  background: rgb(213 248 75 / 0.1);
+}
+
+html[data-theme="dark"] .utc-archive-table td[data-selected] .utc-archive-day {
+  color: var(--utc-night);
+}
+
+html[data-theme="dark"] .utc-archive-table td[data-selected] .utc-archive-event-chip {
+  background: var(--utc-night);
+  color: var(--utc-neon);
+}
+
+/* The selected event sits on night, like the page, with white type. */
+html[data-theme="dark"] .utc-archive-event-panel {
+  background: var(--utc-night);
+}
+
+html[data-theme="dark"] .utc-archive-same-day button[aria-pressed="true"] {
+  background: var(--utc-neon);
+  color: var(--utc-night);
+}

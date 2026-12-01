@@ -222,3 +222,29 @@
     animation: none !important;
   }
 }
+
+/* Dark theme: a neon pointer with a night outline. */
+html[data-theme="dark"] .directional-cursor {
+  --cursor-blue: var(--utc-neon);
+  --cursor-outline: var(--utc-night);
+}
+
+html[data-theme="dark"] .directional-cursor[data-pressed] {
+  --cursor-fill: var(--utc-night);
+  --cursor-outline: var(--cursor-blue);
+  --ring-fill: rgb(213 248 75 / 0.22);
+}
+
+html[data-theme="dark"] .directional-cursor[data-dragging] {
+  --ring-fill: rgb(213 248 75 / 0.12);
+}
+
+html[data-theme="dark"] .directional-cursor__arrow,
+html[data-theme="dark"] .directional-cursor__hand svg {
+  filter: drop-shadow(0 0 1px var(--utc-night)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.4));
+}
+
+html[data-theme="dark"] .directional-cursor__ring,
+html[data-theme="dark"] .directional-cursor__ripple {
+  filter: drop-shadow(0 0 0.6px var(--utc-night)) drop-shadow(0 0 0.6px var(--utc-night));
+}

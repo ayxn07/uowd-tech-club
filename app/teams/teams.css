@@ -417,3 +417,36 @@
     display: inline;
   }
 }
+
+/* ------------------------------------------------------------------------
+   Dark theme: the backdrop's cobalt tints turn night; the executive strips
+   are panels with neon type.
+   ------------------------------------------------------------------------ */
+/* Image only, so the position, size and repeat (and the mobile size) stay. */
+html[data-theme="dark"] .utc-teams-backdrop {
+  background-image:
+    linear-gradient(180deg, rgb(14 20 23 / 0.35), rgb(14 20 23 / 0.16) 28%, rgb(14 20 23 / 0.05) 50%, transparent 75%),
+    url("/images/teams/teams-panorama-backdrop-dark.webp");
+}
+
+html[data-theme="dark"] .utc-teams-bottom-fade {
+  background: linear-gradient(
+    to bottom,
+    rgb(14 20 23 / 0),
+    rgb(14 20 23 / 0.12) 40%,
+    rgb(14 20 23 / 0.35) 75%,
+    rgb(14 20 23 / 0.55)
+  );
+}
+
+html[data-theme="dark"] .utc-teams-executives-list li {
+  border-bottom-color: rgb(213 248 75 / 0.28);
+}
+
+html[data-theme="dark"] .utc-teams-executives-number {
+  color: rgb(213 248 75 / 0.7);
+}
+
+html[data-theme="dark"] .utc-core-team-card img {
+  filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.4)) drop-shadow(0 2px 3px rgb(0 0 0 / 0.3));
+}

@@ -144,3 +144,9 @@ body:has(.startup-intro[data-playing]) .adaptive-scrollbar {
   }
 
 }
+
+/* Dark theme: on neon the thumb turns night with neon grip lines. */
+html[data-theme="dark"] .adaptive-scrollbar[data-light-surface] {
+  --scrollbar-ink: var(--utc-night);
+  --scrollbar-grip: var(--utc-neon);
+}

@@ -120,7 +120,17 @@ export function TeamBoard({ id, heading, board, members, cardDir, cardVersion = 
           >
             <div className="utc-core-team-card">
               <Image
+                className="theme-light-only"
                 src={`${cardDir}/${slug}-${cardVersion}.png`}
+                alt={`${name}, ${role}`}
+                width={card.w * 2}
+                height={card.h * 2}
+                sizes="(max-width: 700px) 80vw, 35vw"
+              />
+              {/* The same card with neon tape and label, for the dark theme. */}
+              <Image
+                className="theme-dark-only"
+                src={`${cardDir}/${slug}-${cardVersion}-dark.png`}
                 alt={`${name}, ${role}`}
                 width={card.w * 2}
                 height={card.h * 2}

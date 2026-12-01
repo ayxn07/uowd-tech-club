@@ -84,3 +84,7 @@
     stroke-dashoffset: 0;
   }
 }
+
+html[data-theme="dark"] .utc-teams-arrows [fill="#B3E4FC"] {
+  fill: var(--utc-neon);
+}

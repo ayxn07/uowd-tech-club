@@ -25,3 +25,8 @@
   box-shadow: 0 0 1.25rem 0.75rem #ffffff;
   pointer-events: none;
 }
+
+html[data-theme="dark"] .about .about-description::before {
+  background: var(--utc-panel);
+  box-shadow: 0 0 1.25rem 0.75rem var(--utc-panel);
+}

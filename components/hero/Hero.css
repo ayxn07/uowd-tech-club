@@ -317,3 +317,13 @@
 .min-w-0.px-6.py-8:hover {
   background-color: var(--tertiary);
 }
+/* Dark theme: the window and code note become panels with neon details. */
+html[data-theme="dark"] .utc-workspace-window,
+html[data-theme="dark"] .utc-workspace-code-note {
+  --utc-cobalt: var(--utc-neon);
+  background: var(--utc-panel);
+}
+
+html[data-theme="dark"] .utc-workspace-photo-frame {
+  background: var(--utc-panel);
+}

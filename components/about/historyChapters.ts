@@ -75,6 +75,6 @@ export const HISTORY_CHAPTERS = [
     membership: "",
     membershipNote: "",
     milestone: "",
-    logo: { src: "/images/about/history/utc-logo-2026-present.png", width: 1254, height: 1254, cutCorners: true, scale: 0.92 },
+    logo: { src: "/images/about/history/utc-logo-2026-present.png", darkSrc: "/images/about/history/utc-logo-2026-present-dark.png", width: 1254, height: 1254, cutCorners: true, scale: 0.92 },
   },
 ] as const;

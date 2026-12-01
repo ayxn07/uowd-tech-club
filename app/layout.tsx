@@ -5,6 +5,7 @@ import { StartupIntro } from "@/components/site/StartupIntro";
 import { DirectionalCursor } from "@/components/site/DirectionalCursor";
 import { AdaptiveScrollbar } from "@/components/site/AdaptiveScrollbar";
 import { AudioToggle } from "@/components/site/AudioToggle";
+import { ThemeScript } from "@/components/site/ThemeScript";
 import "./globals.css";
 import "@/components/site/DirectionalCursor.css";
 
@@ -36,7 +37,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${chakraPetch.variable} ${archivo.variable} ${jetbrainsMono.variable} h-full antialiased`}>
+    // The inline script sets data-theme before React hydrates, hence
+    // suppressHydrationWarning on <html>.
+    <html
+      lang="en"
+      className={`${chakraPetch.variable} ${archivo.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <ThemeScript />
+      </head>
       <body className="min-h-full">
         <DirectionalCursor />
         <AdaptiveScrollbar />

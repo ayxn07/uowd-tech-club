@@ -591,3 +591,43 @@
     border-left: 0;
   }
 }
+
+/* Dark theme: a panel ticket with white print and neon headings. */
+html[data-theme="dark"] .utc-ticket-page {
+  --ticket-ink: #ffffff;
+}
+
+html[data-theme="dark"] .utc-ticket {
+  --utc-cobalt: var(--utc-neon);
+}
+
+html[data-theme="dark"] .utc-ticket-body,
+html[data-theme="dark"] .utc-ticket-strip {
+  background: var(--utc-panel);
+}
+
+html[data-theme="dark"] .utc-ticket-fibres path {
+  stroke: var(--utc-panel);
+}
+
+html[data-theme="dark"] .utc-ticket-shadow {
+  filter: drop-shadow(0 0.9rem 1.6rem rgb(0 0 0 / 0.5));
+}
+
+html[data-theme="dark"] .utc-ticket-scissors-ring,
+html[data-theme="dark"] .utc-ticket-scissors-arm {
+  fill: var(--utc-panel);
+}
+
+html[data-theme="dark"] .utc-poster-view-backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+html[data-theme="dark"] .utc-poster-zoom:focus-visible {
+  outline-color: var(--utc-neon);
+}
+
+html[data-theme="dark"] .utc-ticket-register {
+  background: var(--utc-panel);
+  color: var(--utc-neon);
+}

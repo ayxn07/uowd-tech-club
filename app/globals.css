@@ -1079,3 +1079,110 @@ span.accent {
     transition: opacity 160ms ease;
   }
 }
+
+/* ------------------------------------------------------------------------
+   Dark theme. Switched on by data-theme="dark" on <html> (see ThemeToggle,
+   and ThemeScript, which restores a saved choice before the first paint).
+   Colour roles map as:
+     cobalt surfaces         -> --utc-night
+     white surfaces          -> --utc-panel
+     black accents           -> --utc-neon
+     cobalt on white         -> --utc-neon (surfaces redefine --utc-cobalt)
+     text on --utc-night     -> white
+     text on --utc-neon      -> --utc-night
+   ------------------------------------------------------------------------ */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --utc-night: #0e1417;
+  --utc-panel: #151d21;
+  --utc-raised: #1e282d;
+  --utc-neon: #d5f84b;
+  --utc-cobalt: var(--utc-night);
+  --utc-ink: #ffffff;
+  --secondary: var(--utc-neon);
+  --tertiary: var(--utc-raised);
+  --grid-line: rgb(255 255 255 / 0.08);
+}
+
+html[data-theme="dark"] .section-light {
+  --utc-cobalt: var(--utc-neon);
+  --grid-line: rgb(255 255 255 / 0.06);
+  --grid-highlight: var(--utc-neon);
+  --dissolve-fill: var(--utc-night);
+  --dissolve-line: rgb(255 255 255 / 0.08);
+  --dissolve-highlight: #ffffff;
+  background: var(--utc-panel);
+}
+
+html[data-theme="dark"] .section-dark {
+  --dissolve-fill: var(--utc-panel);
+  --dissolve-line: rgb(255 255 255 / 0.06);
+  --dissolve-highlight: var(--utc-neon);
+}
+
+/* Highlighted words sit on neon inside panels. */
+html[data-theme="dark"] .hl {
+  color: var(--utc-night);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="dark"] .about .hl {
+    color: var(--utc-night) !important;
+  }
+}
+
+html[data-theme="dark"] .upnext-arrow:hover {
+  color: var(--utc-night);
+}
+
+html[data-theme="dark"] .upnext-overlay {
+  background: rgb(14 20 23 / 0.96);
+}
+
+html[data-theme="dark"] .upnext-frame {
+  background: var(--utc-panel);
+}
+
+html[data-theme="dark"] .upnext-tab {
+  background: var(--utc-neon);
+  color: var(--utc-night);
+}
+
+/* Footer: neon, with the stepped arc filling in night. The logo matches the
+   neon, so it still only shows where the arc has filled in behind it. Type
+   on the neon is night; the labels are night with white type. */
+html[data-theme="dark"] .site-footer {
+  --utc-cobalt: var(--utc-night);
+  --grid-line: rgb(14 20 23 / 0.12);
+  --grid-highlight: var(--utc-night);
+  --dissolve-fill: var(--utc-night);
+  --dissolve-line: rgb(255 255 255 / 0.08);
+  --dissolve-highlight: var(--utc-neon);
+  background: var(--utc-neon);
+}
+
+html[data-theme="dark"] .footer-logo {
+  color: var(--utc-neon);
+}
+
+html[data-theme="dark"] .footer-link:hover .footer-link-label,
+html[data-theme="dark"] .footer-link:focus-visible .footer-link-label {
+  color: rgb(14 20 23 / 0.7);
+}
+
+html[data-theme="dark"] .circle-cursor[data-light-surface] {
+  --cursor-colour: var(--utc-night);
+}
+
+/* Navbar: a panel with white links and neon for the current page. */
+html[data-theme="dark"] .site-header {
+  --utc-cobalt: var(--utc-neon);
+  background-color: var(--utc-panel);
+}
+
+/* An image with a dark-theme copy renders both; only one shows. A hidden
+   lazy image is never fetched, so each theme downloads only its own. */
+html[data-theme="dark"] .theme-light-only,
+html:not([data-theme="dark"]) .theme-dark-only {
+  display: none !important;
+}

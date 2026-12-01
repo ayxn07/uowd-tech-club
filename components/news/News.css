@@ -1014,3 +1014,79 @@ a.utc-news-tile:hover svg {
     width: 100%;
   }
 }
+
+/* ------------------------------------------------------------------------
+   Dark theme: white and pale tiles become panels with neon type; photo
+   tints and shadows turn night.
+   ------------------------------------------------------------------------ */
+html[data-theme="dark"] a.utc-news-tile:hover {
+  box-shadow: 0 18px 0 -10px rgb(0 0 0 / 0.5);
+}
+
+html[data-theme="dark"] .utc-news-featured,
+html[data-theme="dark"] .utc-news-recap,
+html[data-theme="dark"] .utc-story-photo {
+  background: var(--utc-panel);
+}
+
+html[data-theme="dark"] .utc-news-featured::after {
+  background:
+    linear-gradient(to top, rgb(14 20 23 / 0.96) 0%, rgb(14 20 23 / 0.72) 38%, rgb(14 20 23 / 0) 72%),
+    linear-gradient(to right, rgb(14 20 23 / 0.25), rgb(14 20 23 / 0));
+}
+
+html[data-theme="dark"] .utc-news-recap::after {
+  background: linear-gradient(to top, rgb(14 20 23 / 0.95) 0%, rgb(14 20 23 / 0.55) 45%, rgb(14 20 23 / 0) 80%);
+}
+
+html[data-theme="dark"] .utc-news-tag,
+html[data-theme="dark"] .utc-news-digest button,
+html[data-theme="dark"] .utc-stories-more,
+html[data-theme="dark"] .utc-stories-sort option {
+  background: var(--utc-panel);
+  color: var(--utc-neon);
+}
+
+html[data-theme="dark"] .utc-news-digest button:hover,
+html[data-theme="dark"] .utc-stories-more:hover {
+  background: var(--utc-raised);
+}
+
+html[data-theme="dark"] .utc-news-announcement,
+html[data-theme="dark"] .utc-news-board,
+html[data-theme="dark"] .utc-news-stat,
+html[data-theme="dark"] .utc-news-trending {
+  --utc-cobalt: var(--utc-neon);
+}
+
+html[data-theme="dark"] .utc-news-stat,
+html[data-theme="dark"] .utc-news-trending {
+  border-color: var(--utc-panel);
+  background: var(--utc-panel);
+}
+
+html[data-theme="dark"] .utc-news-arrow-button {
+  color: var(--utc-night);
+}
+
+html[data-theme="dark"] .utc-news-trending li + li {
+  border-top-color: rgb(213 248 75 / 0.3);
+}
+
+html[data-theme="dark"] .utc-news-digest {
+  background: rgb(21 29 33 / 0.7);
+}
+
+/* Story cards: the hover ring stays white outside a night line. */
+html[data-theme="dark"] .utc-story-inner {
+  --utc-cobalt: var(--utc-neon);
+  background: var(--utc-panel);
+}
+
+html[data-theme="dark"] .utc-story-tag {
+  color: var(--utc-night);
+}
+
+html[data-theme="dark"] .utc-story-read {
+  border-top-color: rgb(213 248 75 / 0.3);
+}

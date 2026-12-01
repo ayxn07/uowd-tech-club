@@ -658,3 +658,50 @@ body[data-hide-navbar] .site-header {
     transition: none;
   }
 }
+
+/* ------------------------------------------------------------------------
+   Dark theme: the article is a panel; its black bars, code and current
+   contents entry turn neon with night type.
+   ------------------------------------------------------------------------ */
+html[data-theme="dark"] .utc-readme {
+  --utc-cobalt: var(--utc-neon);
+  background: var(--utc-panel);
+}
+
+html[data-theme="dark"] .utc-readme-bar,
+html[data-theme="dark"] .utc-readme-foot,
+html[data-theme="dark"] .utc-readme-code,
+html[data-theme="dark"] .utc-readme-toc a[aria-current] {
+  background: var(--utc-neon);
+  color: var(--utc-night);
+}
+
+html[data-theme="dark"] .utc-readme-back {
+  color: var(--utc-night);
+}
+
+html[data-theme="dark"] .utc-readme-back:focus-visible,
+html[data-theme="dark"] .utc-readme-foot a:focus-visible {
+  outline-color: var(--utc-night);
+}
+
+html[data-theme="dark"] .utc-readme-content {
+  border-left-color: rgb(255 255 255 / 0.15);
+}
+
+html[data-theme="dark"] .utc-readme-code-command {
+  color: rgb(14 20 23 / 0.6);
+}
+
+html[data-theme="dark"] .utc-keep-card {
+  background: rgb(255 255 255 / 0.3);
+}
+
+html[data-theme="dark"] .utc-keep-inner {
+  --utc-cobalt: var(--utc-neon);
+  background: var(--utc-panel);
+}
+
+html[data-theme="dark"] .utc-keep-read {
+  border-top-color: rgb(213 248 75 / 0.25);
+}

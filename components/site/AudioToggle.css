@@ -214,3 +214,41 @@
     transition: none;
   }
 }
+
+/* Dark theme: a panel-coloured pill with neon edge and type. */
+html[data-theme="dark"] .audio-toggle {
+  --utc-cobalt: var(--utc-neon);
+  filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.4));
+}
+
+html[data-theme="dark"] .audio-toggle::before {
+  background: rgb(30 40 45 / 0.65);
+}
+
+html[data-theme="dark"] .audio-toggle__button::before {
+  background: var(--utc-panel);
+}
+
+html[data-theme="dark"] .audio-toggle__button[data-playing] {
+  color: var(--utc-night);
+}
+
+html[data-theme="dark"] .audio-toggle__button[data-playing]::before {
+  background: var(--utc-neon);
+}
+
+html[data-theme="dark"] .audio-toggle:has(.audio-toggle__button:focus-visible)::before {
+  background: #ffffff;
+}
+
+html[data-theme="dark"] .audio-toggle__dismiss {
+  color: var(--utc-night);
+}
+
+html[data-theme="dark"] .audio-toggle__dismiss:hover::before {
+  background: #ffffff;
+}
+
+html[data-theme="dark"] .audio-toggle__status:not(:empty) {
+  background: var(--utc-panel);
+}

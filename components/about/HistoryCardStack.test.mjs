@@ -88,9 +88,13 @@ test("the rendered deck alternates logo sides, keeps oldest on top, and contains
     const figure = body.props.children[0];
     assert.equal(figure.type, "figure");
     assert.equal(figure.props.children.type, "div", "Logo has only its frame, with no archive caption");
-    const logo = figure.props.children.props.children;
+    const logos = [figure.props.children.props.children].flat(2).filter(Boolean);
+    const logo = logos[0];
     const copy = body.props.children[1];
     assert.equal(logo.props.src, chapter.logo.src);
+    // A logo with a dark-theme copy renders it second, shown only in the dark theme.
+    assert.equal(logos.length, "darkSrc" in chapter.logo ? 2 : 1);
+    if ("darkSrc" in chapter.logo) assert.equal(logos[1].props.src, chapter.logo.darkSrc);
     assert.equal(card.props["data-pending"], undefined);
     assert.equal(card.props["aria-labelledby"], `utc-chapter-${chapter.id}`);
     assert.equal(copy.props.children[0].props.children, chapter.title);

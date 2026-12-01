@@ -663,3 +663,43 @@
     transition: none !important;
   }
 }
+
+/* ------------------------------------------------------------------------
+   Dark theme: white buttons and badges become panels with neon type, and
+   selected filters turn neon.
+   ------------------------------------------------------------------------ */
+html[data-theme="dark"] .utc-events-feature-art,
+html[data-theme="dark"] .utc-event-card-poster {
+  background: var(--utc-panel);
+}
+
+html[data-theme="dark"] .utc-events-button,
+html[data-theme="dark"] .utc-event-card-number,
+html[data-theme="dark"] .utc-event-card-open {
+  border-color: var(--utc-panel);
+  background: var(--utc-panel);
+  color: var(--utc-neon);
+}
+
+html[data-theme="dark"] .utc-events-button:hover {
+  border-color: var(--utc-raised);
+  background: var(--utc-raised);
+}
+
+html[data-theme="dark"] .utc-events-button-outline {
+  border-color: #ffffff;
+  background: transparent;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .utc-events-button-outline:hover {
+  border-color: var(--utc-panel);
+  background: var(--utc-panel);
+  color: var(--utc-neon);
+}
+
+html[data-theme="dark"] .utc-events-filters > button[aria-pressed="true"] {
+  border-color: var(--utc-neon);
+  background: var(--utc-neon);
+  color: var(--utc-night);
+}

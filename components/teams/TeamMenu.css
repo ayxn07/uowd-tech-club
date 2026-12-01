@@ -222,3 +222,23 @@
     transition: none;
   }
 }
+
+/* Dark theme: panel octagons with neon icons, turning neon on hover. */
+html[data-theme="dark"] .utc-team-menu {
+  --menu-face: var(--utc-panel);
+  --menu-hover: var(--utc-neon);
+  --menu-ink: var(--utc-neon);
+  filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.4)) drop-shadow(0 2px 3px rgb(0 0 0 / 0.3));
+}
+
+html[data-theme="dark"] .utc-team-menu__team:hover,
+html[data-theme="dark"] .utc-team-menu__team:focus-visible,
+html[data-theme="dark"] .utc-team-menu__toggle:hover,
+html[data-theme="dark"] .utc-team-menu__toggle:focus-visible {
+  --menu-ink: var(--utc-night);
+}
+
+html[data-theme="dark"] .utc-team-menu__tag {
+  background: var(--utc-neon);
+  color: var(--utc-night);
+}
