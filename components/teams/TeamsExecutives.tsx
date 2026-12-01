@@ -133,7 +133,8 @@ export function TeamsExecutives({ id, executives = [], columns = 4, groups }: {
     <section className="section-light utc-teams-executives" aria-labelledby={id}>
       <div className="utc-teams-executives-inner">
         <h2 id={id} className="utc-teams-executives-heading">
-          The executives.
+          {/* The word gets its own colour in the dark theme. */}
+          The <span className="utc-teams-executives-word">executives</span>.
         </h2>
         {groups ? (
           <div className="utc-teams-executives-groups">

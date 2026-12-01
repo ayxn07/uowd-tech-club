@@ -455,3 +455,14 @@ html[data-theme="dark"] .utc-core-team-card img {
 html[data-theme="dark"] .utc-teams-executives-heading {
   color: #ffffff;
 }
+
+html[data-theme="dark"] .utc-teams-executives-word {
+  color: var(--utc-neon);
+}
+
+/* Executive lists: white type; the divider lines stay neon. */
+html[data-theme="dark"] .utc-teams-executives-number,
+html[data-theme="dark"] .utc-teams-executives-name,
+html[data-theme="dark"] .utc-teams-executives-group-title {
+  color: #ffffff;
+}
