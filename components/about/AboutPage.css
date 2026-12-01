@@ -799,6 +799,23 @@
     gap: 0.25rem;
   }
 
+  /* The arrows stay on the right of the month select, level with it; the
+     select narrows (its label moving above it if need be) to make room. */
+  .utc-archive-month-controls {
+    flex: 1 1 100%;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+  }
+
+  .utc-archive-month-select {
+    flex: 1 1 auto;
+  }
+
+  .utc-archive-month-select select {
+    flex: 1 1 8rem;
+    min-width: 0;
+  }
+
   .utc-archive-table th {
     font-size: 0.5rem;
   }
