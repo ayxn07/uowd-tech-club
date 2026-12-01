@@ -1137,8 +1137,20 @@ html[data-theme="dark"] .hl {
   }
 }
 
-html[data-theme="dark"] .upnext-arrow:hover {
+/* Up next arrows: neon fill and border with a night arrow, turning white on
+   hover. */
+html[data-theme="dark"] .upnext-arrow {
   color: var(--utc-night);
+}
+
+html[data-theme="dark"] .upnext-arrow-frame polygon {
+  fill: var(--utc-neon);
+  stroke: var(--utc-neon);
+}
+
+html[data-theme="dark"] .upnext-arrow:hover .upnext-arrow-frame polygon {
+  fill: #ffffff;
+  stroke: #ffffff;
 }
 
 html[data-theme="dark"] .upnext-overlay {
@@ -1149,8 +1161,9 @@ html[data-theme="dark"] .upnext-frame {
   background: var(--utc-panel);
 }
 
+/* The slanted tab on each card: white with a night arrow. */
 html[data-theme="dark"] .upnext-tab {
-  background: var(--utc-neon);
+  background: #ffffff;
   color: var(--utc-night);
 }
 
