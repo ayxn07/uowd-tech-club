@@ -450,3 +450,8 @@ html[data-theme="dark"] .utc-teams-executives-number {
 html[data-theme="dark"] .utc-core-team-card img {
   filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.4)) drop-shadow(0 2px 3px rgb(0 0 0 / 0.3));
 }
+
+/* The "The executives." headings are white in the dark theme. */
+html[data-theme="dark"] .utc-teams-executives-heading {
+  color: #ffffff;
+}
