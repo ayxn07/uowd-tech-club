@@ -19,7 +19,6 @@ export function NewsHero() {
   return (
     <section className="utc-news-hero" aria-labelledby="utc-news-title">
       <header className="utc-news-heading">
-        <p className="utc-news-eyebrow">&gt;_ UTC // Stories, recaps &amp; announcements</p>
         <h1 id="utc-news-title">
           Latest news<span className="hero-underscore" aria-hidden="true" />
         </h1>
