@@ -439,6 +439,14 @@ html[data-theme="dark"] .utc-teams-bottom-fade {
   );
 }
 
+/* Executive strips: a full-width neon line along the top and bottom. Inset
+   shadows, so the strip keeps its height. */
+html[data-theme="dark"] .utc-teams-executives {
+  box-shadow:
+    inset 0 var(--utc-edge) var(--utc-neon),
+    inset 0 calc(var(--utc-edge) * -1) var(--utc-neon);
+}
+
 html[data-theme="dark"] .utc-teams-executives-list li {
   border-bottom-color: rgb(213 248 75 / 0.28);
 }
