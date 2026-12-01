@@ -562,7 +562,6 @@
 .utc-lightbox-files button[aria-current="true"] {
   background: var(--utc-cobalt);
   color: #fff;
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.75rem), calc(100% - 0.75rem) 100%, 0 100%);
 }
 
 .utc-lightbox-files button:focus-visible {
