@@ -592,6 +592,29 @@
   }
 }
 
+/* The phones' barcode, bars upright and running across; hidden until then. */
+.utc-ticket-barcode-wide {
+  display: none;
+}
+
+/* Phones: the barcode turns to run across the strip, ADMIT ONE under it. */
+@media (max-width: 600px) {
+  .utc-ticket-strip {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .utc-ticket-barcode {
+    display: none;
+  }
+
+  .utc-ticket-barcode-wide {
+    display: block;
+    width: min(100%, 15rem);
+    height: 3.5rem;
+  }
+}
+
 /* Dark theme: a panel ticket with white print and neon headings. */
 html[data-theme="dark"] .utc-ticket-page {
   --ticket-ink: #ffffff;

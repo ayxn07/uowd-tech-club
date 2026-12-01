@@ -504,6 +504,17 @@ export function EventTicket({
             <rect key={bar.y} x="0" y={bar.y} width="82" height={bar.height} />
           ))}
         </svg>
+        {/* Phones: the same bars stood upright, running across the strip. */}
+        <svg
+          className="utc-ticket-barcode utc-ticket-barcode-wide"
+          viewBox={`0 0 ${BARCODE_HEIGHT} 82`}
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          {bars.map((bar) => (
+            <rect key={bar.y} x={bar.y} y="0" width={bar.height} height="82" />
+          ))}
+        </svg>
         <span aria-hidden="true">Admit one</span>
       </div>
       <span className="sr-only" role="status">{torn ? "Ticket torn. Opening the registration form." : ""}</span>
