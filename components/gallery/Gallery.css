@@ -838,6 +838,22 @@
   .utc-gallery-more {
     width: 100%;
   }
+
+  /* The filters keep to one row across the full width, sharing it and
+     scaling their text and padding with the screen so all three fit. */
+  .utc-gallery-filters {
+    flex: 1 1 100%;
+    flex-wrap: nowrap;
+    gap: clamp(0.375rem, 2vw, 0.75rem);
+  }
+
+  .utc-gallery-filter {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0 clamp(0.375rem, 2.2vw, 1rem);
+    font-size: clamp(0.6875rem, 3.4vw, 1rem);
+    white-space: nowrap;
+  }
 }
 
 @media (max-width: 600px) {
