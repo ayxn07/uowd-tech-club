@@ -1,10 +1,20 @@
 import type { Metadata } from "next";
-import { EmptyPage } from "@/components/site/EmptyPage";
+import { InteractiveGrid } from "@/components/InteractiveGrid";
+import { NewsHero } from "@/components/news/NewsHero";
+import "@/components/news/News.css";
 
 export const metadata: Metadata = {
   title: "News | UOWD Tech Club",
+  description: "Stories, recaps and announcements from UOWD Tech Club.",
 };
 
 export default function NewsPage() {
-  return <EmptyPage title="News" />;
+  return (
+    <main className="utc-news-page">
+      <InteractiveGrid />
+      <div className="utc-news-container">
+        <NewsHero />
+      </div>
+    </main>
+  );
 }
