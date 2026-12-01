@@ -1,10 +1,20 @@
 import type { Metadata } from "next";
-import { EmptyPage } from "@/components/site/EmptyPage";
+import { InteractiveGrid } from "@/components/InteractiveGrid";
+import { Gallery } from "@/components/gallery/Gallery";
+import "@/components/gallery/Gallery.css";
 
 export const metadata: Metadata = {
   title: "Gallery | UOWD Tech Club",
+  description: "Photos from UOWD Tech Club workshops, hackathons and events.",
 };
 
 export default function GalleryPage() {
-  return <EmptyPage title="Gallery" />;
+  return (
+    <main className="utc-gallery-page">
+      <InteractiveGrid />
+      <div className="utc-gallery-container">
+        <Gallery />
+      </div>
+    </main>
+  );
 }

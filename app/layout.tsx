@@ -25,6 +25,8 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   weight: ["500", "700"],
+  // Italic for the gallery lightbox's command line.
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {

@@ -1,0 +1,666 @@
+/* Gallery page. Scoped plain CSS, like the News, Events and About pages. */
+.utc-gallery-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow: clip;
+  background: var(--utc-cobalt);
+  color: #fff;
+}
+
+.utc-gallery-page > .interactive-grid {
+  z-index: -1;
+}
+
+.utc-gallery-page *,
+.utc-gallery-page *::before,
+.utc-gallery-page *::after,
+.utc-lightbox *,
+.utc-lightbox *::before,
+.utc-lightbox *::after {
+  box-sizing: border-box;
+}
+
+.utc-gallery-container {
+  position: relative;
+  width: min(100% - clamp(2.5rem, 9vw, 10rem), 88rem);
+  margin-inline: auto;
+}
+
+.utc-gallery {
+  --gallery-gap: 0.875rem;
+  --gallery-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  display: grid;
+  gap: clamp(1.75rem, 2.6vw, 2.4rem);
+  padding-block: clamp(3.75rem, 6.5vw, 6rem) clamp(3rem, 6vw, 5rem);
+}
+
+/* ---------- Heading ---------- */
+
+.utc-gallery-eyebrow {
+  font-family: var(--font-mono);
+  font-size: clamp(0.75rem, 1.05vw, 1.125rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.utc-gallery-heading h1 {
+  margin-top: 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 7rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.utc-gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem clamp(0.75rem, 1.45vw, 1.5rem);
+  margin-top: clamp(1.25rem, 1.7vw, 1.75rem);
+}
+
+.utc-gallery-filter {
+  min-height: clamp(2.25rem, 2.55vw, 2.65rem);
+  padding: 0 clamp(1rem, 1.45vw, 1.5rem);
+  border: 2px solid #fff;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: clamp(0.875rem, 1.2vw, 1.25rem);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 250ms var(--gallery-ease),
+    color 250ms var(--gallery-ease);
+}
+
+.utc-gallery-filter:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.utc-gallery-filter[aria-pressed="true"] {
+  background: #fff;
+  color: var(--utc-cobalt);
+}
+
+.utc-gallery-filter:focus-visible,
+.utc-gallery-tile:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------- Grid ---------- */
+
+.utc-gallery-grid {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--gallery-gap);
+}
+
+/* Each tile keeps its share of the full row, so filtering only closes gaps. */
+.utc-gallery-row {
+  display: flex;
+  gap: var(--gallery-gap);
+  height: 23.5cqw;
+}
+
+.utc-gallery-row[data-size="short"] {
+  height: 15.1cqw;
+}
+
+.utc-gallery-tile {
+  position: relative;
+  flex: 0 0 calc((100cqw - 2 * var(--gallery-gap)) * var(--share));
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 450ms var(--gallery-ease),
+    box-shadow 450ms var(--gallery-ease);
+}
+
+.utc-gallery-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 0 -10px rgb(4 18 77 / 0.45);
+}
+
+/* Photo */
+.utc-gallery-photo {
+  overflow: hidden;
+  border: 2px solid #fff;
+  background: #0b2a8f;
+}
+
+.utc-gallery-photo img {
+  object-fit: cover;
+  transition: transform 900ms var(--gallery-ease);
+}
+
+.utc-gallery-photo:hover img {
+  transform: scale(1.05);
+}
+
+.utc-gallery-file {
+  position: absolute;
+  top: clamp(0.625rem, 0.85vw, 0.9rem);
+  left: clamp(0.625rem, 0.85vw, 0.9rem);
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: clamp(0.75rem, 1.05vw, 1.0625rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 8px rgb(4 12 48 / 0.6);
+}
+
+/* Folder: a pale card with a tab, rising a little above the row. */
+.utc-gallery-folder {
+  --tab: clamp(0.875rem, 1.3cqw, 1.25rem);
+  --tab-w: 25%;
+  --tab-slant: clamp(0.75rem, 1.1cqw, 1.1rem);
+  --rim: 2px;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  margin-top: calc(var(--tab) * -0.55);
+  /* The card's own width is about 28% of the grid's. */
+  padding: calc(var(--tab) + 0.4cqw) 1.5cqw 1.5cqw;
+  background: rgb(255 255 255 / 0.9);
+  color: var(--utc-cobalt);
+  clip-path: polygon(
+    0 0,
+    var(--tab-w) 0,
+    calc(var(--tab-w) + var(--tab-slant)) var(--tab),
+    100% var(--tab),
+    100% 100%,
+    0 100%
+  );
+}
+
+.utc-gallery-folder::before {
+  content: "";
+  position: absolute;
+  inset: var(--rim);
+  z-index: -1;
+  background: var(--tertiary);
+  clip-path: polygon(
+    0 0,
+    calc(var(--tab-w) - var(--rim)) 0,
+    calc(var(--tab-w) + var(--tab-slant) - var(--rim) * 1.4) calc(var(--tab) - var(--rim)),
+    100% calc(var(--tab) - var(--rim)),
+    100% 100%,
+    0 100%
+  );
+}
+
+.utc-gallery-folder {
+  isolation: isolate;
+}
+
+.utc-gallery-folder:hover {
+  box-shadow: none;
+  filter: drop-shadow(0 10px 0 rgb(4 18 77 / 0.35));
+}
+
+.utc-gallery-folder-preview {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 2.7cqw;
+  min-height: 0;
+}
+
+.utc-gallery-folder-preview > span {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #fff;
+  background: #0b2a8f;
+}
+
+.utc-gallery-folder-preview img {
+  object-fit: cover;
+  transition: transform 900ms var(--gallery-ease);
+}
+
+.utc-gallery-folder:hover .utc-gallery-folder-preview img {
+  transform: scale(1.06);
+}
+
+.utc-gallery-folder-title {
+  margin-top: 4cqw;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 7.7cqw, 1.875rem);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.utc-gallery-folder-meta {
+  margin-top: 1.6cqw;
+  color: rgb(16 66 214 / 0.85);
+  font-family: var(--font-mono);
+  font-size: clamp(0.6875rem, 4.6cqw, 1.0625rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.utc-gallery-folder-button {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  margin-top: 4cqw;
+  min-height: clamp(2rem, 10.4cqw, 2.5rem);
+  padding: 0 clamp(1.375rem, 8.5cqw, 2.1rem);
+  background: var(--utc-cobalt);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(0.875rem, 5.6cqw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  clip-path: polygon(0.9rem 0, 100% 0, calc(100% - 0.9rem) 100%, 0 100%);
+  transition: background-color 300ms var(--gallery-ease);
+}
+
+.utc-gallery-folder:hover .utc-gallery-folder-button {
+  background: var(--secondary);
+}
+
+/* ---------- Lightbox ---------- */
+
+.utc-lightbox {
+  --lb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --lb-cut: clamp(1rem, 1.7vw, 1.75rem);
+  --lb-line: rgb(48 58 100 / 0.3);
+  position: fixed;
+  inset: 0;
+  /* Over the navbar (80), under the startup intro (100) and the cursor. */
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  outline: none;
+}
+
+.utc-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(6 12 36 / 0.74);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.utc-lightbox-window {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 29.2%;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: min(83vw, 92rem);
+  height: min(79vh, 54rem);
+  background: #fff;
+  color: var(--utc-ink);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--lb-cut)) 0,
+    100% var(--lb-cut),
+    100% 100%,
+    var(--lb-cut) 100%,
+    0 calc(100% - var(--lb-cut))
+  );
+}
+
+.utc-lightbox-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: clamp(3rem, 6.6vh, 4rem);
+  padding: 0 calc(var(--lb-cut) + 0.25rem) 0 clamp(1.25rem, 2.2vw, 2.25rem);
+  background: var(--utc-cobalt);
+  color: #fff;
+}
+
+.utc-lightbox-path {
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: clamp(0.875rem, 1.3vw, 1.375rem);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.utc-lightbox-path > span {
+  margin-right: 0.6em;
+}
+
+.utc-lightbox-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: clamp(2rem, 2.4vw, 2.5rem);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  color: var(--utc-ink);
+  cursor: pointer;
+  transition: background-color 250ms var(--lb-ease);
+}
+
+.utc-lightbox-close svg {
+  width: 52%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: square;
+}
+
+.utc-lightbox-close:hover {
+  background: var(--tertiary);
+}
+
+.utc-lightbox button:focus-visible {
+  outline: 3px solid var(--secondary);
+  outline-offset: 2px;
+}
+
+.utc-lightbox-close:focus-visible {
+  outline-color: #fff;
+}
+
+/* Photo with its controls underneath. */
+.utc-lightbox-main {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: clamp(0.875rem, 2.1vh, 1.25rem);
+  min-width: 0;
+  padding: clamp(0.625rem, 1vw, 1rem) clamp(0.625rem, 0.6vw, 0.625rem) clamp(1rem, 2.4vh, 1.375rem) clamp(0.625rem, 1vw, 1rem);
+}
+
+.utc-lightbox-photo {
+  position: relative;
+  overflow: hidden;
+  background: var(--utc-ink);
+}
+
+.utc-lightbox-photo img {
+  object-fit: cover;
+}
+
+.utc-lightbox-photo[data-portrait] img {
+  object-fit: contain;
+}
+
+.utc-lightbox-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(1rem, 3vw, 3.5rem);
+  padding-left: calc(var(--lb-cut) * 0.75);
+}
+
+.utc-lightbox-step {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5em;
+  min-height: clamp(2.5rem, 5.6vh, 3.35rem);
+  padding: 0 clamp(1.25rem, 2.1vw, 2.1rem);
+  border: 0;
+  background: var(--utc-cobalt);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.45vw, 1.5rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 250ms var(--lb-ease);
+}
+
+.utc-lightbox-step:hover {
+  background: var(--secondary);
+}
+
+.utc-lightbox-prev {
+  clip-path: polygon(
+    0.75rem 0,
+    100% 0,
+    100% calc(100% - 0.75rem),
+    calc(100% - 0.75rem) 100%,
+    0 100%,
+    0 0.75rem
+  );
+}
+
+.utc-lightbox-next {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.75rem), calc(100% - 0.75rem) 100%, 0 100%);
+}
+
+.utc-lightbox-ticks {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: clamp(0.25rem, 0.36vw, 0.4rem);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.utc-lightbox-ticks li {
+  flex: 0 1 clamp(0.6rem, 0.9vw, 0.95rem);
+  height: clamp(1.1rem, 2.75vh, 1.65rem);
+  background: #dfe4fb;
+  transition: background-color 250ms var(--lb-ease);
+}
+
+.utc-lightbox-ticks li[data-on] {
+  background: var(--utc-cobalt);
+}
+
+/* Details and the folder's files. */
+.utc-lightbox-side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: clamp(1rem, 1.5vw, 1.5rem) clamp(1rem, 1.5vw, 1.5rem) clamp(1rem, 2vh, 1.5rem) clamp(1rem, 1.4vw, 1.5rem);
+  background: var(--tertiary);
+}
+
+.utc-lightbox-title {
+  margin: 0 0 clamp(0.75rem, 1.6vh, 1rem);
+  color: var(--utc-cobalt);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.35vw, 2.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.utc-lightbox-details {
+  display: grid;
+  /* Values get the wider column, as in the design. */
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+  column-gap: clamp(0.5rem, 0.7vw, 0.75rem);
+  margin: 0;
+}
+
+.utc-lightbox-details dt,
+.utc-lightbox-details dd,
+.utc-lightbox-files button {
+  font-family: var(--font-mono);
+  font-size: clamp(0.75rem, 1.12vw, 1.1875rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.utc-lightbox-details dt,
+.utc-lightbox-details dd {
+  margin: 0;
+  padding: clamp(0.2rem, 0.55vh, 0.35rem) 0.125rem;
+  border-bottom: 1.5px solid var(--lb-line);
+  white-space: nowrap;
+}
+
+.utc-lightbox-files {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: clamp(1rem, 2.6vh, 1.75rem) -0.6rem 0;
+  padding: 0 0.6rem;
+  list-style: none;
+  border-top: 1.5px solid var(--lb-line);
+  scrollbar-color: var(--utc-cobalt) transparent;
+  scrollbar-width: thin;
+}
+
+.utc-lightbox-files li {
+  border-bottom: 1.5px solid var(--lb-line);
+}
+
+.utc-lightbox-files button {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2rem);
+  width: calc(100% + 1.2rem);
+  margin-inline: -0.6rem;
+  padding: clamp(0.35rem, 0.9vh, 0.55rem) 0.6rem clamp(0.35rem, 0.9vh, 0.55rem) 0.85rem;
+  border: 0;
+  background: none;
+  color: var(--utc-ink);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 250ms var(--lb-ease),
+    color 250ms var(--lb-ease);
+}
+
+.utc-lightbox-files button:hover {
+  background: rgb(16 66 214 / 0.08);
+}
+
+.utc-lightbox-files button[aria-current="true"] {
+  background: var(--utc-cobalt);
+  color: #fff;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.75rem), calc(100% - 0.75rem) 100%, 0 100%);
+}
+
+.utc-lightbox-files button:focus-visible {
+  outline-offset: -3px;
+}
+
+.utc-lightbox-thumb {
+  position: relative;
+  flex: none;
+  width: clamp(3.5rem, 4.9vw, 5.125rem);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 2px solid #fff;
+  background: #0b2a8f;
+}
+
+.utc-lightbox-thumb img {
+  object-fit: cover;
+}
+
+/* ---------- Entrance ---------- */
+
+@keyframes utc-gallery-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+.utc-gallery-heading,
+.utc-gallery-tile {
+  animation: utc-gallery-rise 800ms var(--gallery-ease) backwards;
+  animation-delay: calc(120ms + var(--i, 0) * 70ms);
+}
+
+.utc-gallery-heading {
+  --i: -1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .utc-gallery-heading,
+  .utc-gallery-tile {
+    animation: none;
+  }
+
+  .utc-gallery-tile,
+  .utc-gallery-tile img,
+  .utc-gallery-folder-button {
+    transition: none;
+  }
+
+  .utc-gallery-tile:hover,
+  .utc-gallery-tile:hover img {
+    transform: none;
+  }
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 900px) {
+  .utc-gallery-row,
+  .utc-gallery-row[data-size="short"] {
+    flex-wrap: wrap;
+    height: auto;
+  }
+
+  .utc-gallery-tile {
+    flex: 1 1 calc(50% - var(--gallery-gap) / 2);
+    height: 36cqw;
+  }
+
+  /* Full width here, so the grid's width is the card's. */
+  .utc-gallery-folder {
+    flex-basis: 100%;
+    height: auto;
+    margin-top: 0;
+    padding: calc(var(--tab) + 1.4cqw) 5.4cqw 5.4cqw;
+  }
+
+  .utc-gallery-folder-preview {
+    flex: none;
+    aspect-ratio: 16 / 9;
+  }
+
+  .utc-lightbox-window {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) minmax(0, 38%);
+    width: 94vw;
+    height: 92svh;
+  }
+}
+
+@media (max-width: 600px) {
+  .utc-gallery-photo {
+    flex-basis: 100%;
+    height: 58cqw;
+  }
+
+  .utc-lightbox-step {
+    padding-inline: 1rem;
+  }
+
+  .utc-lightbox-controls {
+    gap: 0.75rem;
+    padding-left: 0.5rem;
+  }
+}
