@@ -606,8 +606,9 @@ html[data-theme="dark"] .utc-ticket-strip {
   background: var(--utc-panel);
 }
 
+/* The fibres stretched across the cut line, and the scissors, are neon. */
 html[data-theme="dark"] .utc-ticket-fibres path {
-  stroke: var(--utc-panel);
+  stroke: var(--utc-neon);
 }
 
 html[data-theme="dark"] .utc-ticket-shadow {
@@ -617,6 +618,12 @@ html[data-theme="dark"] .utc-ticket-shadow {
 html[data-theme="dark"] .utc-ticket-scissors-ring,
 html[data-theme="dark"] .utc-ticket-scissors-arm {
   fill: var(--utc-panel);
+  stroke: var(--utc-neon);
+}
+
+html[data-theme="dark"] .utc-ticket-scissors-blade,
+html[data-theme="dark"] .utc-ticket-scissors-pivot {
+  fill: var(--utc-neon);
 }
 
 html[data-theme="dark"] .utc-poster-view-backdrop {
