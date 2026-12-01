@@ -1041,15 +1041,20 @@ html[data-theme="dark"] .utc-news-recap::after {
 
 html[data-theme="dark"] .utc-news-tag,
 html[data-theme="dark"] .utc-news-digest button,
-html[data-theme="dark"] .utc-stories-more,
 html[data-theme="dark"] .utc-stories-sort option {
   background: var(--utc-panel);
   color: var(--utc-neon);
 }
 
-html[data-theme="dark"] .utc-news-digest button:hover,
-html[data-theme="dark"] .utc-stories-more:hover {
+html[data-theme="dark"] .utc-news-digest button:hover {
   background-color: var(--utc-raised);
+}
+
+/* Load more stories: neon with night type; hover only nudges the arrow. */
+html[data-theme="dark"] .utc-stories-more,
+html[data-theme="dark"] .utc-stories-more:hover {
+  background: var(--utc-neon);
+  color: var(--utc-night);
 }
 
 html[data-theme="dark"] .utc-news-announcement,
@@ -1110,14 +1115,6 @@ html[data-theme="dark"] .utc-news-digest button {
   background-image: var(--utc-edge-br);
   background-position: right bottom;
   background-size: 0.625rem 0.625rem;
-  background-repeat: no-repeat;
-  box-shadow: var(--utc-edge-ring);
-}
-
-html[data-theme="dark"] .utc-stories-more {
-  background-image: var(--utc-edge-tr), var(--utc-edge-bl);
-  background-position: right top, left bottom;
-  background-size: 0.9rem 0.9rem;
   background-repeat: no-repeat;
   box-shadow: var(--utc-edge-ring);
 }

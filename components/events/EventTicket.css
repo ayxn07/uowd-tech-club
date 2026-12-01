@@ -634,9 +634,10 @@ html[data-theme="dark"] .utc-poster-zoom:focus-visible {
   outline-color: var(--utc-neon);
 }
 
+/* Register interest: neon with night type. */
 html[data-theme="dark"] .utc-ticket-register {
-  background: var(--utc-panel);
-  color: var(--utc-neon);
+  background: var(--utc-neon);
+  color: var(--utc-night);
 }
 
 /* Neon edges (see --utc-edge in globals.css). The body and strip meet at
@@ -661,14 +662,6 @@ html[data-theme="dark"] .utc-ticket-strip {
     inset calc(var(--utc-edge) * -1) 0 0 var(--utc-neon),
     inset 0 var(--utc-edge) 0 var(--utc-neon),
     inset 0 calc(var(--utc-edge) * -1) 0 var(--utc-neon);
-}
-
-html[data-theme="dark"] .utc-ticket-register {
-  background-image: var(--utc-edge-tr), var(--utc-edge-bl);
-  background-position: right top, left bottom;
-  background-size: 0.9rem 0.9rem;
-  background-repeat: no-repeat;
-  box-shadow: var(--utc-edge-ring);
 }
 
 /* Narrow screens stack the strip under the body: the body is cut at its top
