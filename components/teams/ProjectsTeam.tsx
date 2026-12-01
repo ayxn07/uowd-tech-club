@@ -8,9 +8,8 @@ import { placeTrio } from "./TrioTeam";
 // bottom, with the head's card placed to end a little above the leads' notes.
 const BOARD = { x: 40, y: 300, w: 1610, h: 1570 };
 
-// Bump when this board's art changes (see CARD_ART_VERSION in TeamBoard.tsx);
-// Navnisha's card holds a placeholder until that photo arrives.
-const CARD_VERSION = "v5";
+// Bump when this board's art changes (see CARD_ART_VERSION in TeamBoard.tsx).
+const CARD_VERSION = "v6";
 
 const HEAD: Member = {
   name: "Ayaan Khan",
