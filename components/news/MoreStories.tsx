@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { EventArrow } from "@/components/events/EventCard";
-import { MORE_STORIES, formatNewsDate } from "./newsContent";
+import { MORE_STORIES, formatNewsDate, storyHref } from "./newsContent";
 
 const PAGE_SIZE = 6;
 
@@ -84,7 +84,7 @@ export function MoreStories() {
                   <span aria-hidden="true">/</span> {story.readTime}
                 </p>
                 <h3>
-                  <Link href={story.href} className="utc-story-link">
+                  <Link href={storyHref(story.slug)} className="utc-story-link">
                     {story.title}
                   </Link>
                 </h3>

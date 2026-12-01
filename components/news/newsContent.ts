@@ -68,20 +68,19 @@ export const TRENDING = [
 ];
 
 export type NewsStory = {
-  /** The story's future address under /news, once it has a page of its own. */
+  /** The story's page is /news/<slug>; see storyHref. */
   slug: string;
   kicker: string;
   title: string;
   summary: string;
   date: string;
   readTime: string;
-  href: string;
   photo: NewsPhoto;
 };
 
 // The "More stories" grid, newest first. Each story is one of the club's own
-// events (components/about/clubHistory.ts and components/events/eventData.ts);
-// read times are estimates until the articles are written.
+// events (components/about/clubHistory.ts and components/events/eventData.ts),
+// written up in full in ./storyArticles and read at /news/<slug>.
 export const MORE_STORIES: readonly NewsStory[] = [
   {
     slug: "git-github-workshop",
@@ -90,7 +89,6 @@ export const MORE_STORIES: readonly NewsStory[] = [
     summary: "From a first repository to branches and pull requests: the version control behind building a project together.",
     date: "2026-11-25",
     readTime: "4 min read",
-    href: "/events/git-github",
     photo: {
       src: "/images/about/archive/utc-archive-programming-portrait.webp",
       alt: "Two students work through code on a laptop while a third leans in to help",
@@ -104,7 +102,6 @@ export const MORE_STORIES: readonly NewsStory[] = [
     summary: "Members described an idea, experimented with AI-generated code and learned where AI fits into how they build.",
     date: "2026-11-18",
     readTime: "4 min read",
-    href: "/events/vibe-coding",
     photo: {
       src: "/images/about/archive/utc-archive-ai-portrait.webp",
       alt: "A student points at a screen of AI visuals while teammates follow on a laptop",
@@ -118,7 +115,6 @@ export const MORE_STORIES: readonly NewsStory[] = [
     summary: "A four-hour on-campus competition, run in partnership with DEF-X and HackTheBox.",
     date: "2026-06-22",
     readTime: "5 min read",
-    href: "/about#club-history",
     photo: {
       src: "/images/about/archive/utc-archive-cybersecurity-portrait.webp",
       alt: "Students crowd around a laptop during a cybersecurity challenge",
@@ -132,7 +128,6 @@ export const MORE_STORIES: readonly NewsStory[] = [
     summary: "Two days exploring MCP and agentic logic, ending in a next-day competition judged by professors.",
     date: "2026-06-10",
     readTime: "4 min read",
-    href: "/about#club-history",
     photo: {
       src: "/images/hero/utc-hero-workshop-v2.png",
       alt: "A student presents code on a large screen to members working on laptops",
@@ -146,7 +141,6 @@ export const MORE_STORIES: readonly NewsStory[] = [
     summary: "Five online workshops led to a hackathon-style competition, with Engineers Australia and Odoo.",
     date: "2026-06-08",
     readTime: "5 min read",
-    href: "/about#club-history",
     photo: {
       src: "/images/about/archive/utc-archive-industry-portrait.webp",
       alt: "A student shows a teammate a tablet beside a drone and robot kits",
@@ -160,7 +154,6 @@ export const MORE_STORIES: readonly NewsStory[] = [
     summary: "Members used open-source intelligence tools to track down a fictional hacker like digital investigators.",
     date: "2026-05-07",
     readTime: "3 min read",
-    href: "/about#club-history",
     photo: {
       src: "/images/about/archive/utc-archive-design-portrait.webp",
       alt: "Two students study a large screen of interface sketches, one taking notes",
@@ -174,7 +167,6 @@ export const MORE_STORIES: readonly NewsStory[] = [
     summary: "Three hours of real-life Among Us, with a phone app running every task and elimination.",
     date: "2026-02-12",
     readTime: "3 min read",
-    href: "/about#club-history",
     photo: {
       src: "/images/hero/utc-hero-community.png",
       alt: "Club members gather around phones and a laptop at an outdoor table in the evening",
@@ -188,7 +180,6 @@ export const MORE_STORIES: readonly NewsStory[] = [
     summary: "Members built AI agents step by step while learning how their architecture fits together.",
     date: "2026-02-11",
     readTime: "4 min read",
-    href: "/about#club-history",
     photo: {
       src: "/images/hero/utc-hero-hackathon.png",
       alt: "Students point at a monitor while building a project with a robot kit on the desk",
@@ -202,7 +193,6 @@ export const MORE_STORIES: readonly NewsStory[] = [
     summary: "Syntax, operations and the basics of Python, practised live in a hands-on session.",
     date: "2026-01-20",
     readTime: "3 min read",
-    href: "/about#club-history",
     photo: {
       src: "/images/about/archive/utc-archive-community-portrait.webp",
       alt: "Students talk through an idea around a table of laptops and notebooks",
@@ -217,6 +207,10 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
   year: "numeric",
   timeZone: "Asia/Dubai",
 });
+
+export function storyHref(slug: string) {
+  return `/news/${slug}`;
+}
 
 export function formatNewsDate(date: string) {
   return dateFormat.format(new Date(`${date}T12:00:00+04:00`)).toUpperCase();
