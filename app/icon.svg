@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="37 7 1180 1180" fill="#ffffff">
+  <!-- The >_UTC command mark (same shapes as components/brand/UtcMark.tsx), centred in a square box. -->
+  <polygon points="67,488 250,598 250,650 67,760 67,683 165,624 67,566"/>
+  <polygon points="183,760 322,760 322,821 183,821"/>
+  <polygon points="322,489 416,489 416,694 533,694 533,489 634,489 634,775 387,775 322,720"/>
+  <polygon points="433,373 996,373 996,451 780,451 780,821 674,821 674,451 433,451"/>
+  <polygon points="825,489 1187,489 1187,571 931,571 931,697 1187,697 1187,781 825,781"/>
+</svg>
