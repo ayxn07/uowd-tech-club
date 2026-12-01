@@ -92,7 +92,7 @@ export default async function NewsStoryPage({ params }: PageProps<"/news/[slug]"
             </Link>
             <p className="utc-readme-meta">
               <time dateTime={story.date}>{formatNewsDate(story.date)}</time>{" "}
-              <span aria-hidden="true">·</span> {story.readTime}
+              <span className="utc-readme-meta-dot" aria-hidden="true">·</span> <span>{story.readTime}</span>
             </p>
           </header>
 
