@@ -332,3 +332,8 @@ html[data-theme="dark"] .utc-workspace-window-dots i {
 html[data-theme="dark"] .utc-workspace-photo-frame {
   background: var(--utc-panel);
 }
+
+/* The ">_ HACKATHONS"-style label above the heading is neon. */
+html[data-theme="dark"] .utc-workspace-label {
+  color: var(--utc-neon);
+}
