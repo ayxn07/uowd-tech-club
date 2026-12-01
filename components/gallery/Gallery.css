@@ -102,6 +102,16 @@
   gap: var(--gallery-gap);
 }
 
+/* Rows of folders get more room between them, for the tabs and the photos
+   that slide up out of them. */
+.utc-gallery-grid:not([data-filter="all"]) {
+  row-gap: clamp(2.25rem, 3.4vw, 3.5rem);
+}
+
+.utc-gallery-grid:not([data-filter="all"]) .utc-gallery-row {
+  row-gap: clamp(2.25rem, 3.4vw, 3.5rem);
+}
+
 /* Each tile takes its share of the row's width. */
 .utc-gallery-row {
   display: flex;
@@ -159,48 +169,22 @@
   text-shadow: 0 1px 8px rgb(4 12 48 / 0.6);
 }
 
-/* Folder: a pale card with a tab, rising a little above the row. */
+/* Folder: a tabbed back panel, three photos tucked inside, and a front flap
+   with the event's name. On hover the photos slide up out of the folder a
+   little and the flap tips forward; the folder itself doesn't open. */
 .utc-gallery-folder {
-  --tab: clamp(0.875rem, 1.3cqw, 1.25rem);
-  --tab-w: 25%;
-  --tab-slant: clamp(0.75rem, 1.1cqw, 1.1rem);
-  --rim: 2px;
+  --tab: clamp(0.875rem, 4.6cqw, 1.25rem);
+  --tab-w: 32%;
+  --tab-slant: clamp(0.75rem, 3.9cqw, 1.1rem);
+  --cut: clamp(0.75rem, 4.2cqw, 1.25rem);
+  --peek-ease: cubic-bezier(0.34, 1.45, 0.64, 1);
+  /* How far the cover photo slides up on hover. */
+  --rise: 10cqw;
   container-type: inline-size;
-  display: flex;
-  flex-direction: column;
-  margin-top: calc(var(--tab) * -0.55);
-  /* The card's own width is about 28% of the grid's. */
-  padding: calc(var(--tab) + 0.4cqw) 1.5cqw 1.5cqw;
-  background: rgb(255 255 255 / 0.9);
-  color: var(--utc-cobalt);
-  clip-path: polygon(
-    0 0,
-    var(--tab-w) 0,
-    calc(var(--tab-w) + var(--tab-slant)) var(--tab),
-    100% var(--tab),
-    100% 100%,
-    0 100%
-  );
-}
-
-.utc-gallery-folder::before {
-  content: "";
-  position: absolute;
-  inset: var(--rim);
-  z-index: -1;
-  background: var(--tertiary);
-  clip-path: polygon(
-    0 0,
-    calc(var(--tab-w) - var(--rim)) 0,
-    calc(var(--tab-w) + var(--tab-slant) - var(--rim) * 1.4) calc(var(--tab) - var(--rim)),
-    100% calc(var(--tab) - var(--rim)),
-    100% 100%,
-    0 100%
-  );
-}
-
-.utc-gallery-folder {
   isolation: isolate;
+  margin-top: calc(var(--tab) * -0.55);
+  color: var(--utc-cobalt);
+  perspective: 70rem;
 }
 
 .utc-gallery-folder:hover {
@@ -208,56 +192,121 @@
   filter: drop-shadow(0 10px 0 rgb(4 18 77 / 0.35));
 }
 
-.utc-gallery-folder-preview {
-  display: grid;
-  flex: 1;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 2.7cqw;
-  min-height: 0;
+/* The back, with the tab top-left and the site's cut corners. */
+.utc-gallery-folder-back {
+  position: absolute;
+  inset: 0;
+  background: #c3cdfb;
+  clip-path: polygon(
+    0 0,
+    var(--tab-w) 0,
+    calc(var(--tab-w) + var(--tab-slant)) var(--tab),
+    calc(100% - var(--cut)) var(--tab),
+    100% calc(var(--tab) + var(--cut)),
+    100% 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut))
+  );
 }
 
-.utc-gallery-folder-preview > span {
-  position: relative;
+.utc-gallery-folder-papers {
+  position: absolute;
+  top: calc(var(--tab) + 4.5cqw);
+  left: 16%;
+  width: 68%;
+  aspect-ratio: 16 / 10;
+}
+
+.utc-gallery-folder-paper {
+  position: absolute;
+  inset: 0;
   overflow: hidden;
   border: 2px solid #fff;
   background: #0b2a8f;
+  box-shadow: 0 0.35cqw 0 rgb(4 18 77 / 0.22);
+  transition: transform 650ms var(--peek-ease);
 }
 
-.utc-gallery-folder-preview img {
+.utc-gallery-folder-paper img {
   object-fit: cover;
-  transition: transform 900ms var(--gallery-ease);
 }
 
-.utc-gallery-folder:hover .utc-gallery-folder-preview img {
-  transform: scale(1.06);
+/* The cover photo sits on top, the other two fanned behind it. */
+.utc-gallery-folder-paper[data-paper="0"] {
+  z-index: 3;
+  transform: rotate(0.5deg);
+}
+
+.utc-gallery-folder-paper[data-paper="1"] {
+  z-index: 2;
+  transform: translate(-11%, 2.2cqw) rotate(-3.5deg);
+  transition-delay: 40ms;
+}
+
+.utc-gallery-folder-paper[data-paper="2"] {
+  z-index: 1;
+  transform: translate(11%, 3cqw) rotate(3deg);
+  transition-delay: 80ms;
+}
+
+.utc-gallery-folder:is(:hover, :focus-visible) .utc-gallery-folder-paper[data-paper="0"] {
+  transform: translateY(calc(var(--rise) * -1)) rotate(-1deg);
+}
+
+.utc-gallery-folder:is(:hover, :focus-visible) .utc-gallery-folder-paper[data-paper="1"] {
+  transform: translate(-19%, calc(var(--rise) * -0.55)) rotate(-7deg);
+}
+
+.utc-gallery-folder:is(:hover, :focus-visible) .utc-gallery-folder-paper[data-paper="2"] {
+  transform: translate(19%, calc(var(--rise) * -0.45)) rotate(6deg);
+}
+
+/* The front flap, hinged at the bottom, with the name and the button. */
+.utc-gallery-folder-front {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 58%;
+  padding: var(--cut) 5.4cqw 5.4cqw;
+  background: #fff;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut))
+  );
+  transform-origin: 50% 100%;
+  transition: transform 650ms var(--peek-ease);
+}
+
+.utc-gallery-folder:is(:hover, :focus-visible) .utc-gallery-folder-front {
+  transform: rotateX(-14deg);
 }
 
 .utc-gallery-folder-title {
-  margin-top: 4cqw;
   font-family: var(--font-display);
   font-size: clamp(1rem, 7.7cqw, 1.875rem);
   font-weight: 700;
   line-height: 1;
   text-transform: uppercase;
+  text-wrap: balance;
 }
 
-.utc-gallery-folder-meta {
-  margin-top: 1.6cqw;
-  color: rgb(16 66 214 / 0.85);
-  font-family: var(--font-mono);
-  font-size: clamp(0.6875rem, 4.6cqw, 1.0625rem);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-}
-
+/* OPEN FOLDER, cut top-right and bottom-left like the lightbox's buttons. */
 .utc-gallery-folder-button {
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
   margin-top: 4cqw;
   min-height: clamp(2rem, 10.4cqw, 2.5rem);
-  padding: 0 clamp(1.375rem, 8.5cqw, 2.1rem);
+  padding: 0 clamp(1.25rem, 7.5cqw, 1.9rem);
   background: var(--utc-cobalt);
   color: #fff;
   font-family: var(--font-display);
@@ -266,7 +315,14 @@
   letter-spacing: 0.02em;
   text-transform: uppercase;
   white-space: nowrap;
-  clip-path: polygon(0.9rem 0, 100% 0, calc(100% - 0.9rem) 100%, 0 100%);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 0.65rem) 0,
+    100% 0.65rem,
+    100% 100%,
+    0.65rem 100%,
+    0 calc(100% - 0.65rem)
+  );
   transition: background-color 300ms var(--gallery-ease);
 }
 
@@ -609,12 +665,15 @@
 
   .utc-gallery-tile,
   .utc-gallery-tile img,
+  .utc-gallery-folder-paper,
+  .utc-gallery-folder-front,
   .utc-gallery-folder-button {
     transition: none;
   }
 
   .utc-gallery-tile:hover,
-  .utc-gallery-tile:hover img {
+  .utc-gallery-tile:hover img,
+  .utc-gallery .utc-gallery-folder:is(:hover, :focus-visible) .utc-gallery-folder-front {
     transform: none;
   }
 }
@@ -635,14 +694,22 @@
   /* Full width here, so the grid's width is the card's. */
   .utc-gallery-folder {
     flex-basis: 100%;
-    height: auto;
+    --rise: 5cqw;
+    height: 62cqw;
     margin-top: 0;
-    padding: calc(var(--tab) + 1.4cqw) 5.4cqw 5.4cqw;
   }
 
-  .utc-gallery-folder-preview {
-    flex: none;
-    aspect-ratio: 16 / 9;
+  .utc-gallery-folder-papers {
+    left: 22%;
+    width: 56%;
+  }
+
+  .utc-gallery-folder-front {
+    height: 46%;
+  }
+
+  .utc-gallery-folder:is(:hover, :focus-visible) .utc-gallery-folder-front {
+    transform: rotateX(-7deg);
   }
 
   .utc-lightbox-window {
@@ -657,6 +724,20 @@
   .utc-gallery-photo {
     flex-basis: 100%;
     height: 58cqw;
+  }
+
+  .utc-gallery-folder {
+    --rise: 8cqw;
+    height: 88cqw;
+  }
+
+  .utc-gallery-folder-papers {
+    left: 16%;
+    width: 68%;
+  }
+
+  .utc-gallery-folder-front {
+    height: 56%;
   }
 
   .utc-lightbox-step {

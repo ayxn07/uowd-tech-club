@@ -91,7 +91,7 @@ export function Gallery() {
         </div>
       </header>
 
-      <div className="utc-gallery-grid">
+      <div className="utc-gallery-grid" data-filter={filter}>
         {rows.map((row, rowIndex) => (
           <div key={`${filter}-${rowIndex}`} className="utc-gallery-row">
             {row.tiles.map(({ item, share }) => {
@@ -108,25 +108,27 @@ export function Gallery() {
                     aria-label={`Open the ${item.title} folder, ${item.photos.length} photos`}
                     onClick={(event) => openFolder(item, event.currentTarget)}
                   >
-                    <span className="utc-gallery-folder-preview" aria-hidden="true">
-                      {item.photos.slice(0, 4).map((photo) => (
-                        <span key={photo.file}>
+                    <span className="utc-gallery-folder-back" aria-hidden="true" />
+                    {/* The first three photos, tucked in the folder. They
+                        slide up a little on hover. */}
+                    <span className="utc-gallery-folder-papers" aria-hidden="true">
+                      {item.photos.slice(0, 3).map((photo, index) => (
+                        <span key={photo.file} className="utc-gallery-folder-paper" data-paper={index}>
                           <Image
                             src={photo.src}
                             alt=""
                             fill
-                            sizes="(max-width: 700px) 45vw, (max-width: 1100px) 22vw, 12vw"
+                            sizes="(max-width: 900px) 70vw, 20vw"
                             style={{ objectPosition: photo.position }}
                           />
                         </span>
                       ))}
                     </span>
-                    <span className="utc-gallery-folder-title">{item.title}</span>
-                    <span className="utc-gallery-folder-meta">
-                      {item.slug}/ <span aria-hidden="true">{"//"}</span> {item.photos.length} FILES
-                    </span>
-                    <span className="utc-gallery-folder-button" aria-hidden="true">
-                      Open folder -&gt;
+                    <span className="utc-gallery-folder-front">
+                      <span className="utc-gallery-folder-title">{item.title}</span>
+                      <span className="utc-gallery-folder-button" aria-hidden="true">
+                        Open folder
+                      </span>
                     </span>
                   </button>
                 );
