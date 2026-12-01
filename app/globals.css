@@ -1188,14 +1188,11 @@ html[data-theme="dark"] .site-header {
   background-color: var(--utc-neon);
 }
 
-/* Startup intro: a neon screen with the mark, wordmark and frame corners in
-   night, so the mark docks straight onto the neon navbar's night logo. */
-html[data-theme="dark"] .startup-intro {
-  color: var(--utc-night);
-}
-
-html[data-theme="dark"] .startup-backdrop {
-  background: var(--utc-neon);
+/* Startup intro: the backdrop stays night (it follows --utc-cobalt) and the
+   wordmark stays white; the mark and the frame's L corners turn neon. */
+html[data-theme="dark"] .startup-mark,
+html[data-theme="dark"] .startup-frame {
+  color: var(--utc-neon);
 }
 
 /* An image with a dark-theme copy renders both; only one shows. A hidden
