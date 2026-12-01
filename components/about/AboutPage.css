@@ -395,12 +395,17 @@
   color: var(--utc-cobalt);
 }
 
+/* The native arrow hugs the right edge, so the select draws its own, inset
+   by the same 0.75rem as the month text on the left. */
 .utc-archive-month-select select {
+  --select-inset: 0.75rem;
+  --select-arrow: 0.75rem;
   max-width: 100%;
   min-height: 2.75rem;
   border: 1px solid rgb(16 66 214 / 0.3);
-  padding: 0.5rem 1.75rem 0.5rem 0.75rem;
-  background: #ffffff;
+  padding: 0.5rem calc(var(--select-inset) * 2 + var(--select-arrow)) 0.5rem var(--select-inset);
+  appearance: none;
+  background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23101418' stroke-width='1.75'/%3E%3C/svg%3E") no-repeat right var(--select-inset) center / var(--select-arrow) auto;
   color: var(--utc-ink);
   font: inherit;
 }
@@ -877,7 +882,11 @@ html[data-theme="dark"] .utc-archive-month-buttons button,
 html[data-theme="dark"] .utc-archive-month-select select,
 html[data-theme="dark"] .utc-archive-list-view button {
   border-color: rgb(213 248 75 / 0.35);
-  background: var(--utc-panel);
+  background-color: var(--utc-panel);
+}
+
+html[data-theme="dark"] .utc-archive-month-select select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23ffffff' stroke-width='1.75'/%3E%3C/svg%3E");
 }
 
 html[data-theme="dark"] .utc-archive-options button:hover,
