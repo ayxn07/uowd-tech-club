@@ -773,16 +773,39 @@
     font-size: 0.75rem;
   }
 
-  .utc-archive-view {
-    margin-left: 0;
-  }
-
   .utc-archive-options {
     font-size: 0.625rem;
   }
 
   .utc-archive-options button {
     padding-inline: 0.625rem;
+  }
+
+  /* Term and View share a row, View on the right. Their buttons' type,
+     padding and icons scale with the screen so both fit even at 320px. */
+  .utc-archive-controls {
+    column-gap: 0.75rem;
+  }
+
+  .utc-archive-view {
+    margin-left: auto;
+  }
+
+  .utc-archive-control-group:not(.utc-archive-years) .utc-archive-options {
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+    font-size: clamp(0.5rem, 2.5vw, 0.6875rem);
+  }
+
+  .utc-archive-control-group:not(.utc-archive-years) .utc-archive-options button {
+    gap: 0.4em;
+    padding-inline: clamp(0.25rem, 1.4vw, 0.875rem);
+    white-space: nowrap;
+  }
+
+  .utc-archive-options button svg {
+    width: 1.4em;
+    height: 1.4em;
   }
 
   .utc-archive-month-nav {
