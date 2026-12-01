@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import { InteractiveGrid } from "@/components/InteractiveGrid";
 import { EventArrow } from "@/components/events/EventCard";
 import { HideNavbar } from "@/components/news/HideNavbar";
-import { StoryLines } from "@/components/news/StoryLines";
 import { StoryToc } from "@/components/news/StoryToc";
 import { MORE_STORIES, formatNewsDate, storyHref } from "@/components/news/newsContent";
 import { STORY_ARTICLES, type StoryBlock } from "@/components/news/storyArticles";
@@ -41,10 +40,10 @@ export default async function NewsStoryPage({ params }: PageProps<"/news/[slug]"
   const next = storyAt(index, 1);
   const keepReading = [1, 2, 3].map((offset) => storyAt(index, offset));
 
-  const renderBlock = (block: StoryBlock, group: string, key: number) => {
+  const renderBlock = (block: StoryBlock, key: number) => {
     if (block.kind === "photo") {
       return (
-        <figure key={key} className="utc-readme-photo" data-ln="1" data-ln-group={group}>
+        <figure key={key} className="utc-readme-photo">
           <Image
             src={story.photo.src}
             alt={story.photo.alt}
@@ -59,7 +58,7 @@ export default async function NewsStoryPage({ params }: PageProps<"/news/[slug]"
     if (block.kind === "code") {
       return (
         <pre key={key} className="utc-readme-code">
-          <code data-ln="" data-ln-group={group}>
+          <code>
             {block.lines.map((line) => {
               const [command, ...rest] = line.split(" ");
               return (
@@ -73,7 +72,7 @@ export default async function NewsStoryPage({ params }: PageProps<"/news/[slug]"
       );
     }
     return (
-      <p key={key} data-ln="" data-ln-group={group}>
+      <p key={key}>
         {block.text}
       </p>
     );
@@ -102,23 +101,26 @@ export default async function NewsStoryPage({ params }: PageProps<"/news/[slug]"
               <StoryToc sections={article.sections.map(({ id, title }) => ({ id, title }))} />
             </aside>
 
-            <StoryLines>
-              <h1 id="utc-readme-title" data-ln="" data-ln-group="title">
-                {story.title}
-                <span className="hero-underscore" aria-hidden="true" />
-              </h1>
-              <p className="utc-readme-intro" data-ln="" data-ln-group="intro">
-                {article.intro}
-              </p>
-              {article.sections.map((section) => (
-                <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}>
-                  <h2 id={`${section.id}-title`} data-ln="" data-ln-group={section.id}>
-                    <span aria-hidden="true">##</span> {section.title}
-                  </h2>
-                  {section.blocks.map((block, key) => renderBlock(block, section.id, key))}
-                </section>
-              ))}
-            </StoryLines>
+            <div className="utc-readme-doc">
+              <div className="utc-readme-content">
+                <h1 id="utc-readme-title">
+                  {story.title}
+                  <span className="hero-underscore" aria-hidden="true" />
+                </h1>
+                <p className="utc-readme-intro">
+                  {article.intro}
+                </p>
+                {/* Numbered as in the table of contents. */}
+                {article.sections.map((section, index) => (
+                  <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}>
+                    <h2 id={`${section.id}-title`}>
+                      {index + 1}. {section.title}
+                    </h2>
+                    {section.blocks.map((block, key) => renderBlock(block, key))}
+                  </section>
+                ))}
+              </div>
+            </div>
           </div>
 
           <footer className="utc-readme-foot">

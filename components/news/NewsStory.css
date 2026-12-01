@@ -1,5 +1,5 @@
 /* A news story, laid out as a README open in an editor: a back button and
-   date in a dark title bar, a table of contents, numbered lines and a status bar.
+   date in a dark title bar, a table of contents and a status bar.
    Loaded with News.css, whose page and container styles it builds on. */
 
 .utc-readme-page {
@@ -67,8 +67,7 @@ body[data-hide-navbar] .site-header {
 
 .utc-readme-meta,
 .utc-readme-toc,
-.utc-readme-foot,
-.utc-readme-gutter {
+.utc-readme-foot {
   font-family: var(--font-mono);
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -272,30 +271,14 @@ body[data-hide-navbar] .site-header {
   outline-offset: -2px;
 }
 
-/* The document, with its numbered gutter */
+/* The document, behind a thin rule */
 .utc-readme-doc {
-  display: grid;
-  grid-template-columns: 4.25rem minmax(0, 1fr);
-  column-gap: 1.5rem;
-  padding: 1rem 1.875rem 1.5rem 0;
-}
-
-.utc-readme-gutter {
-  position: relative;
-  border-right: 1px solid #d3d4d8;
-  color: #9a9fab;
-  font-size: 0.8125rem;
-  letter-spacing: 0.04em;
-}
-
-.utc-readme-gutter span {
-  position: absolute;
-  right: 1.25rem;
-  display: flex;
-  align-items: center;
+  padding: 1rem 1.875rem 1.5rem 1.5rem;
 }
 
 .utc-readme-content {
+  padding-left: 1.5rem;
+  border-left: 1px solid #d3d4d8;
   min-width: 0;
   font-family: var(--font-body);
   font-size: clamp(1rem, 1.38vw, 1.25rem);
@@ -614,13 +597,11 @@ body[data-hide-navbar] .site-header {
   }
 
   .utc-readme-doc {
-    grid-template-columns: 2.75rem minmax(0, 1fr);
-    column-gap: 1rem;
-    padding-right: 1rem;
+    padding-inline: 1rem;
   }
 
-  .utc-readme-gutter span {
-    right: 0.625rem;
+  .utc-readme-content {
+    padding-left: 1rem;
   }
 
   .utc-readme-foot {
