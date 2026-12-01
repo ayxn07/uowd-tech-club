@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ThemedImage } from "@/components/site/ThemedImage";
 import { InteractiveGrid } from "@/components/InteractiveGrid";
 import { RevealOnScroll } from "./RevealOnScroll";
 import "./AboutHighlights.css";
@@ -54,7 +54,7 @@ export function About() {
           <div className="about-photo relative h-[62svh] min-h-[22rem]">
             <div className="chamfer absolute inset-0 bg-cobalt" />
             <div className="chamfer chamfer-inner absolute inset-[6px]">
-              <Image
+              <ThemedImage
                 src="/images/about/utc-about-lab.png"
                 alt="Club members working together on a laptop and a robot car kit in a campus lab"
                 fill

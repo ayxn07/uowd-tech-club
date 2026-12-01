@@ -31,6 +31,7 @@ function calendarHarness() {
         },
       };
       if (name === "next/image") return () => null;
+      if (name === "@/components/site/ThemedImage") return { ThemedImage: () => null };
       if (name === "./clubHistory") return history;
       if (name === "./archiveCalendar") return calendar;
       throw new Error(`Unexpected import ${name}`);

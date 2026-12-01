@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { ThemedImage } from "@/components/site/ThemedImage";
 import { useState } from "react";
 import { HISTORY_EVENTS, HISTORY_YEARS } from "./clubHistory";
 import {
@@ -219,7 +219,7 @@ export function HistoryCalendar() {
           )}
 
           <figure className="utc-archive-community-image" data-portrait={usePortrait || undefined}>
-            <Image
+            <ThemedImage
               src={imageSrc}
               alt=""
               {...(usePortrait ? { fill: true } : { width: 1672, height: 941 })}

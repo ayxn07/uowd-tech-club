@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { ThemedImage } from "@/components/site/ThemedImage";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { EventArrow } from "@/components/events/EventCard";
@@ -67,7 +67,7 @@ export function MoreStories() {
           >
             <div className="utc-story-inner">
               <div className="utc-story-photo">
-                <Image
+                <ThemedImage
                   src={story.photo.src}
                   alt={story.photo.alt}
                   fill

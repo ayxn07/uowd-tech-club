@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ThemedImage } from "@/components/site/ThemedImage";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { EventArrow } from "@/components/events/EventCard";
@@ -26,7 +26,7 @@ export function NewsHero() {
 
       <div className="utc-news-bento">
         <Link href={FEATURED_STORY.href} className="utc-news-tile utc-news-featured" style={{ "--i": 0 } as CSSProperties}>
-          <Image
+          <ThemedImage
             src={FEATURED_STORY.photo.src}
             alt={FEATURED_STORY.photo.alt}
             fill
@@ -65,7 +65,7 @@ export function NewsHero() {
         </Link>
 
         <Link href={RECAP_STORY.href} className="utc-news-tile utc-news-recap" style={{ "--i": 2 } as CSSProperties}>
-          <Image
+          <ThemedImage
             src={RECAP_STORY.photo.src}
             alt={RECAP_STORY.photo.alt}
             fill
@@ -92,7 +92,7 @@ export function NewsHero() {
           <ul className="utc-news-avatars" aria-label="The core team">
             {BOARD.members.map((member) => (
               <li key={member.slug} title={`${member.name}, ${member.role}`}>
-                <Image
+                <ThemedImage
                   src={`/images/teams/core/cards/${member.slug}-v4.png`}
                   alt={`${member.name}, ${member.role}`}
                   fill

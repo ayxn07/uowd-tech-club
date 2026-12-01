@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { ThemedImage } from "@/components/site/ThemedImage";
 import { useEffect, useState } from "react";
 import { InteractiveGrid } from "@/components/InteractiveGrid";
 import { HERO_CONTENT, HERO_ROTATION_MS } from "./heroContent";
@@ -75,7 +75,7 @@ export function Hero() {
               <span>community.live</span>
             </div>
             <div className="utc-workspace-photo-frame">
-              {HERO_CONTENT.map((content, index) => <Image
+              {HERO_CONTENT.map((content, index) => <ThemedImage
                 key={content.photo.src}
                 src={content.photo.src}
                 alt={index === active ? content.photo.alt : ""}

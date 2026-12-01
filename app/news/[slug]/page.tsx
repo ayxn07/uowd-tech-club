@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ThemedImage } from "@/components/site/ThemedImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InteractiveGrid } from "@/components/InteractiveGrid";
@@ -44,7 +44,7 @@ export default async function NewsStoryPage({ params }: PageProps<"/news/[slug]"
     if (block.kind === "photo") {
       return (
         <figure key={key} className="utc-readme-photo">
-          <Image
+          <ThemedImage
             src={story.photo.src}
             alt={story.photo.alt}
             fill

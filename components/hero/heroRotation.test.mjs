@@ -35,7 +35,7 @@ test("every five seconds the retained text and photo layers crossfade without ch
           }
         },
       };
-      if (name === "next/image") return imageType;
+      if (name === "@/components/site/ThemedImage") return { ThemedImage: imageType };
       if (name === "@/components/InteractiveGrid") return { InteractiveGrid: gridType };
       if (name === "./heroContent") return { HERO_CONTENT, HERO_ROTATION_MS };
       if (name === "./Hero.css") return {};

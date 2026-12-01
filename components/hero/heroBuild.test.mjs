@@ -33,11 +33,12 @@ test("the built hero has real layout classes with matching CSS", () => {
 test("the built hero has one accessible heading and retained layers for a smooth crossfade", () => {
   assert.ok(hero);
   assert.equal((hero.match(/<h1\b/g) || []).length, 1);
-  assert.equal((hero.match(/<img\b/g) || []).length, HERO_CONTENT.length);
+  // Each photo renders twice: the original and its dark-theme copy (ThemedImage).
+  assert.equal((hero.match(/<img\b/g) || []).length, HERO_CONTENT.length * 2);
   assert.ok(hero.includes(HERO_CONTENT[0].body.replaceAll("'", "&#x27;")));
   assert.ok(hero.includes("utc-hero-hackathon.png"));
   assert.ok(!hero.includes("carousel"));
-  assert.equal((hero.match(/data-active="true"/g) || []).length, 4, "One label, heading, description and photo should start active");
+  assert.equal((hero.match(/data-active="true"/g) || []).length, 5, "One label, heading, description and photo (with its dark copy) should start active");
   assert.equal((hero.match(/aria-hidden="true" data-active="true"/g) || []).length, 0);
   assert.ok(!hero.includes("data-nimg=\"fill\""));
   assert.ok(!hero.includes("Join the club"));

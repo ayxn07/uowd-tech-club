@@ -1,6 +1,7 @@
 "use client";
 
-import Image, { type ImageProps } from "next/image";
+import { type ImageProps } from "next/image";
+import { ThemedImage } from "@/components/site/ThemedImage";
 import { useState } from "react";
 
 type LoadState = "loading" | "loaded" | "failed";
@@ -13,7 +14,7 @@ export function SkeletonImage({ alt, onLoad, onError, ...props }: ImageProps) {
   return (
     <>
       <span className="utc-skeleton" data-state={state} aria-hidden="true" />
-      <Image
+      <ThemedImage
         {...props}
         alt={alt}
         onLoad={(event) => {

@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import Image from "next/image";
+import { ThemedImage } from "@/components/site/ThemedImage";
 import { SkeletonImage } from "./SkeletonImage";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
@@ -190,7 +190,7 @@ function LightboxWindow({ set, onClose }: { set: LightboxSet; onClose: () => voi
             {[-1, 1].map((by) => {
               const near = photos[(index + by + total) % total];
               return near === photo ? null : (
-                <Image
+                <ThemedImage
                   key={`near-${by}-${near.file}`}
                   className="utc-lightbox-preload"
                   src={near.src}
