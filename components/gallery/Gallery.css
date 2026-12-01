@@ -162,11 +162,17 @@
   top: clamp(0.625rem, 0.85vw, 0.9rem);
   left: clamp(0.625rem, 0.85vw, 0.9rem);
   z-index: 1;
+  /* A light cobalt wash behind the name, so it reads over any photo. */
+  padding: 0.3em 0.6em;
+  background: rgb(16 66 214 / 0.42);
+  box-shadow: inset 0 0 0 1px rgb(237 239 255 / 0.22);
+  backdrop-filter: blur(6px);
   font-family: var(--font-mono);
   font-size: clamp(0.75rem, 1.05vw, 1.0625rem);
   font-weight: 500;
+  line-height: 1.2;
   letter-spacing: 0.04em;
-  text-shadow: 0 1px 8px rgb(4 12 48 / 0.6);
+  text-shadow: 0 1px 4px rgb(4 12 48 / 0.35);
 }
 
 /* Folder: a tabbed back panel, three photos tucked inside, and a front flap
