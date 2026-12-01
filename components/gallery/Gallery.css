@@ -901,8 +901,31 @@ html[data-theme="dark"] .utc-gallery-folder:hover {
   filter: drop-shadow(0 10px 0 rgb(0 0 0 / 0.4));
 }
 
+/* The back is the neon edge and ::before lays the panel --utc-edge inside
+   it, cut parallel to the tab's slant and the corner, so the edge follows
+   the whole outline. The slant and cut points move by the edge × (√2 − 1)
+   or × √2, as they meet the edge at about 45°. */
 html[data-theme="dark"] .utc-gallery-folder-back {
+  background: var(--utc-neon);
+}
+
+html[data-theme="dark"] .utc-gallery-folder-back::before {
+  --inner-cut: calc(var(--cut) - var(--utc-edge) * 0.4142);
+  --inner-tab-w: calc(var(--tab-w) - var(--utc-edge) * 1.4142);
+  content: "";
+  position: absolute;
+  inset: var(--utc-edge);
   background: var(--utc-raised);
+  clip-path: polygon(
+    0 0,
+    var(--inner-tab-w) 0,
+    calc(var(--inner-tab-w) + var(--tab-slant)) var(--tab),
+    calc(100% - var(--inner-cut)) var(--tab),
+    100% calc(var(--tab) + var(--inner-cut)),
+    100% 100%,
+    var(--inner-cut) 100%,
+    0 calc(100% - var(--inner-cut))
+  );
 }
 
 html[data-theme="dark"] .utc-gallery-folder-paper {
