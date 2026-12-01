@@ -310,8 +310,8 @@
 }
 
 .min-w-0.px-6.py-8 {
-  /* Sets a smooth 0.5s fade for background color changes */
-  transition: background-color 0.5s ease-in-out;
+  /* A quick fade for the hover fill. */
+  transition: background-color 0.15s ease-out;
 }
 
 .min-w-0.px-6.py-8:hover {
