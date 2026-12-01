@@ -5,9 +5,12 @@ import { useEffect, useState } from "react";
 type TocSection = { id: string; title: string };
 
 // The story's table of contents. The section being read is highlighted, and
-// marked "#" where the others keep "##".
+// marked "#" where the others keep "##". It closes to a narrow rail, giving
+// the story the full width.
 export function StoryToc({ sections }: { sections: readonly TocSection[] }) {
   const [active, setActive] = useState(sections[0]?.id);
+  const [open, setOpen] = useState(true);
+  const label = open ? "Close table of contents" : "Open table of contents";
 
   useEffect(() => {
     let frame = 0;
@@ -37,9 +40,30 @@ export function StoryToc({ sections }: { sections: readonly TocSection[] }) {
   }, [sections]);
 
   return (
-    <nav className="utc-readme-toc" aria-labelledby="utc-readme-toc-title">
-      <p id="utc-readme-toc-title" className="utc-readme-toc-title">Table of contents</p>
-      <ol>
+    <nav
+      className="utc-readme-toc"
+      aria-labelledby="utc-readme-toc-title"
+      data-closed={open ? undefined : ""}
+    >
+      <div className="utc-readme-toc-head">
+        <p id="utc-readme-toc-title" className="utc-readme-toc-title">Table of contents</p>
+        <button
+          type="button"
+          className="utc-readme-toc-toggle"
+          aria-expanded={open}
+          aria-controls="utc-readme-toc-list"
+          aria-label={label}
+          title={label}
+          onClick={() => setOpen((value) => !value)}
+        >
+          {/* A side panel, with a chevron pointing the way it will move. */}
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3.75 4.75h16.5v14.5H3.75zM9.25 4.75v14.5" />
+            <path d={open ? "m16.5 9-3 3 3 3" : "m13.5 9 3 3-3 3"} />
+          </svg>
+        </button>
+      </div>
+      <ol id="utc-readme-toc-list" hidden={!open}>
         {sections.map(({ id, title }) => {
           const current = id === active;
           return (

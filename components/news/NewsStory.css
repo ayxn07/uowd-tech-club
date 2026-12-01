@@ -202,6 +202,30 @@ body[data-hide-navbar] .site-header {
   display: grid;
   grid-template-columns: 23.5% minmax(0, 1fr);
   align-items: stretch;
+  transition: grid-template-columns 450ms var(--readme-ease);
+}
+
+/* With the table of contents closed, the sidebar narrows to a rail holding
+   only the button that opens it again. */
+@media (min-width: 901px) {
+  .utc-readme-body:has(.utc-readme-toc[data-closed]) {
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+  }
+
+  .utc-readme-aside:has(.utc-readme-toc[data-closed]) {
+    padding-inline: 0;
+  }
+
+  .utc-readme-toc[data-closed] .utc-readme-toc-head {
+    justify-content: center;
+    margin-right: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .utc-readme-toc[data-closed] .utc-readme-toc-title {
+    display: none;
+  }
 }
 
 /* Table of contents */
@@ -216,10 +240,56 @@ body[data-hide-navbar] .site-header {
   font-size: clamp(0.8125rem, 1vw, 1rem);
 }
 
-.utc-readme-toc-title {
+.utc-readme-toc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
   margin-right: 0.5rem;
-  padding: 0 0 0.875rem 0.25rem;
+  padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--utc-ink);
+}
+
+.utc-readme-toc-toggle {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-right: -0.375rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--utc-ink);
+  cursor: pointer;
+  transition: color 250ms var(--readme-ease);
+}
+
+.utc-readme-toc[data-closed] .utc-readme-toc-toggle {
+  margin-right: 0;
+}
+
+.utc-readme-toc-toggle:hover {
+  color: var(--utc-cobalt);
+}
+
+.utc-readme-toc-toggle:focus-visible {
+  outline: 2px solid var(--utc-cobalt);
+  outline-offset: 0;
+}
+
+.utc-readme-toc-toggle svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linejoin: miter;
+}
+
+.utc-readme-toc-title {
+  min-width: 0;
+  padding-left: 0.25rem;
+  white-space: nowrap;
   font-weight: 700;
   line-height: 1.2;
 }
@@ -227,9 +297,13 @@ body[data-hide-navbar] .site-header {
 .utc-readme-toc ol {
   display: grid;
   gap: 0.375rem;
-  margin: 1.625rem 0 0;
+  margin: 1.375rem 0 0;
   padding: 0;
   list-style: none;
+}
+
+.utc-readme-toc ol[hidden] {
+  display: none;
 }
 
 .utc-readme-toc a {
