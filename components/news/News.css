@@ -145,6 +145,26 @@ a.utc-news-tile:hover svg {
   );
 }
 
+/* The clip-path cuts the border off at the chipped corner, so draw that
+   stretch of outline back along the cut, just inside it. */
+.utc-news-featured::before {
+  content: "";
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  z-index: 3;
+  width: calc(var(--news-chip) * 1.5);
+  height: calc(var(--news-chip) * 1.5);
+  background: linear-gradient(
+    to top left,
+    transparent 50%,
+    rgb(255 255 255 / 0.85) 50%,
+    rgb(255 255 255 / 0.85) calc(50% + 1px),
+    transparent calc(50% + 1px)
+  );
+  pointer-events: none;
+}
+
 /* A cobalt wash keeps the photo on-brand and the headline readable. */
 .utc-news-featured::after {
   content: "";
