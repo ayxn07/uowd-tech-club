@@ -843,14 +843,14 @@ body:has(.startup-intro[data-playing]) .site-brand {
   width: min(82vw, 44rem);
   height: min(56vw, 24rem);
   background:
-    linear-gradient(#ffffff, #ffffff) left top / 24px 2px,
-    linear-gradient(#ffffff, #ffffff) left top / 2px 24px,
-    linear-gradient(#ffffff, #ffffff) right top / 24px 2px,
-    linear-gradient(#ffffff, #ffffff) right top / 2px 24px,
-    linear-gradient(#ffffff, #ffffff) left bottom / 24px 2px,
-    linear-gradient(#ffffff, #ffffff) left bottom / 2px 24px,
-    linear-gradient(#ffffff, #ffffff) right bottom / 24px 2px,
-    linear-gradient(#ffffff, #ffffff) right bottom / 2px 24px;
+    linear-gradient(currentColor, currentColor) left top / 24px 2px,
+    linear-gradient(currentColor, currentColor) left top / 2px 24px,
+    linear-gradient(currentColor, currentColor) right top / 24px 2px,
+    linear-gradient(currentColor, currentColor) right top / 2px 24px,
+    linear-gradient(currentColor, currentColor) left bottom / 24px 2px,
+    linear-gradient(currentColor, currentColor) left bottom / 2px 24px,
+    linear-gradient(currentColor, currentColor) right bottom / 24px 2px,
+    linear-gradient(currentColor, currentColor) right bottom / 2px 24px;
   background-repeat: no-repeat;
   animation: startup-frame-in 1000ms ease both;
 }
@@ -1186,6 +1186,16 @@ html[data-theme="dark"] .site-header {
   --utc-cobalt: var(--utc-night);
   --utc-ink: var(--utc-night);
   background-color: var(--utc-neon);
+}
+
+/* Startup intro: a neon screen with the mark, wordmark and frame corners in
+   night, so the mark docks straight onto the neon navbar's night logo. */
+html[data-theme="dark"] .startup-intro {
+  color: var(--utc-night);
+}
+
+html[data-theme="dark"] .startup-backdrop {
+  background: var(--utc-neon);
 }
 
 /* An image with a dark-theme copy renders both; only one shows. A hidden
