@@ -122,7 +122,7 @@ body[data-hide-navbar] .site-header {
 }
 
 /* With the table of contents closed, the sidebar narrows to a rail holding
-   only the button that opens it again. */
+   the button that opens it again and the section numbers, still links. */
 @media (min-width: 901px) {
   .utc-readme-body:has(.utc-readme-toc[data-closed]) {
     grid-template-columns: 4.25rem minmax(0, 1fr);
@@ -141,6 +141,26 @@ body[data-hide-navbar] .site-header {
 
   .utc-readme-toc[data-closed] .utc-readme-toc-title {
     display: none;
+  }
+
+  .utc-readme-toc[data-closed] ol {
+    margin-inline: 0.625rem;
+  }
+
+  .utc-readme-toc[data-closed] a {
+    display: block;
+    padding-inline: 0;
+    text-align: center;
+  }
+
+  /* Hidden from sight, but still the link's name for screen readers. */
+  .utc-readme-toc[data-closed] .utc-readme-toc-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 
@@ -218,24 +238,15 @@ body[data-hide-navbar] .site-header {
   list-style: none;
 }
 
-.utc-readme-toc ol[hidden] {
-  display: none;
-}
-
+/* The number hangs, so a title that wraps lines up under its first word. */
 .utc-readme-toc a {
-  display: block;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75em;
   padding: 0.5rem 0.75rem;
   color: var(--utc-ink);
   line-height: 1.5;
   text-decoration: none;
-  clip-path: polygon(
-    0 0,
-    calc(100% - 0.625rem) 0,
-    100% 0.625rem,
-    100% calc(100% - 0.625rem),
-    calc(100% - 0.625rem) 100%,
-    0 100%
-  );
   transition:
     background-color 250ms var(--readme-ease),
     color 250ms var(--readme-ease);
@@ -574,6 +585,11 @@ body[data-hide-navbar] .site-header {
 
   .utc-readme-toc {
     position: static;
+  }
+
+  /* Stacked above the story, the closed contents fold away entirely. */
+  .utc-readme-toc[data-closed] ol {
+    display: none;
   }
 
   .utc-keep ul {

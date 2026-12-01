@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 
 type TocSection = { id: string; title: string };
 
-// The story's table of contents. The section being read is highlighted, and
-// marked "#" where the others keep "##". It closes to a narrow rail, giving
-// the story the full width.
+// The story's numbered table of contents, with the section being read
+// highlighted. It closes to a narrow rail of just the numbers, still links to
+// each section, giving the story the full width.
 export function StoryToc({ sections }: { sections: readonly TocSection[] }) {
   const [active, setActive] = useState(sections[0]?.id);
   const [open, setOpen] = useState(true);
@@ -16,8 +16,10 @@ export function StoryToc({ sections }: { sections: readonly TocSection[] }) {
     let frame = 0;
     const update = () => {
       frame = 0;
-      // The last section whose heading has crossed the upper third of the screen.
-      const line = window.innerHeight * 0.35;
+      // The last section whose heading has reached the top of the screen. A
+      // clicked link scrolls its section to 2rem from the top, and the page
+      // below the story leaves room for even the last section to get there.
+      const line = 96;
       let current = sections[0]?.id;
       for (const { id } of sections) {
         const top = document.getElementById(id)?.getBoundingClientRect().top;
@@ -63,17 +65,19 @@ export function StoryToc({ sections }: { sections: readonly TocSection[] }) {
           </svg>
         </button>
       </div>
-      <ol id="utc-readme-toc-list" hidden={!open}>
-        {sections.map(({ id, title }) => {
-          const current = id === active;
-          return (
-            <li key={id}>
-              <a href={`#${id}`} aria-current={current ? "location" : undefined}>
-                <span aria-hidden="true">{current ? "#" : "##"}</span> {title}
-              </a>
-            </li>
-          );
-        })}
+      <ol id="utc-readme-toc-list">
+        {sections.map(({ id, title }, index) => (
+          <li key={id}>
+            <a
+              href={`#${id}`}
+              aria-current={id === active ? "location" : undefined}
+              title={open ? undefined : title}
+            >
+              <span className="utc-readme-toc-number">{index + 1}.</span>
+              <span className="utc-readme-toc-label">{title}</span>
+            </a>
+          </li>
+        ))}
       </ol>
     </nav>
   );
