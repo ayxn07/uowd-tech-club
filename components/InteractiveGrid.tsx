@@ -126,31 +126,72 @@ export function InteractiveGrid({
         blocks[column].element.classList.add("fill");
       }
 
-      const bandRows = Math.min(dissolveRows, rowCount - partial);
       const centre = (columnCount - 1) / 2;
 
-      for (let band = 0; band < bandRows; band++) {
-        const row = band + partial;
-        const depth = (bandRows - band) / bandRows;
-        for (let column = 0; column < columnCount; column++) {
-          const spread = centre ? Math.abs(column - centre) / centre : 0;
-          // Keyed on the band row, not the section row, so every section
-          // boundary gets the same chevron whether or not it has a part-row.
-          const noise = cellNoise(band, column);
-          // Higher rows and centre columns score higher; only cells above
-          // DISSOLVE_KEEP are part of the final chevron.
-          const score = 0.15 + depth * 0.55 - spread * 0.25 + noise * 0.2;
-          if (score <= DISSOLVE_KEEP) continue;
+      // The chevron for a band `bandRows` deep: the cells it fills.
+      const chevron = (bandRows: number) => {
+        const cells: (FillCell & { row: number; column: number })[] = [];
+        for (let band = 0; band < bandRows; band++) {
+          const row = band + partial;
+          const depth = (bandRows - band) / bandRows;
+          for (let column = 0; column < columnCount; column++) {
+            const spread = centre ? Math.abs(column - centre) / centre : 0;
+            // Keyed on the band row, not the section row, so every section
+            // boundary gets the same chevron whether or not it has a part-row.
+            const noise = cellNoise(band, column);
+            // Higher rows and centre columns score higher; only cells above
+            // DISSOLVE_KEEP are part of the final chevron.
+            const score = 0.15 + depth * 0.55 - spread * 0.25 + noise * 0.2;
+            if (score <= DISSOLVE_KEEP) continue;
 
-          // The top row starts filling once the edge is about 50px into the
-          // viewport, so the straight edge is only briefly on screen.
-          fillCells.push({
-            element: blocks[row * columnCount + column].element,
-            threshold: 0.08 + (1 - depth) * 0.6 + noise * 0.1,
-            filled: false,
-          });
+            // The top row starts filling once the edge is about 50px into the
+            // viewport, so the straight edge is only briefly on screen.
+            cells.push({
+              element: blocks[row * columnCount + column].element,
+              threshold: 0.08 + (1 - depth) * 0.6 + noise * 0.1,
+              filled: false,
+              row,
+              column,
+            });
+          }
         }
+        return cells;
+      };
+
+      // Narrow screens put the content closer under the chevron's deepest
+      // cells. If any would land behind an element marked
+      // data-dissolve-clear (cobalt type that would vanish on a cobalt
+      // cell), the chevron is drawn shallower until none do.
+      // Measured round the text itself rather than its block, and widened
+      // by a cell each side to allow for content sliding in sideways.
+      const box = container!.getBoundingClientRect();
+      const clear = [
+        ...(container!.parentElement?.querySelectorAll<HTMLElement>("[data-dissolve-clear]") ?? []),
+      ].map((element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return range.getBoundingClientRect();
+      });
+      const overlapsClear = ({ row, column }: { row: number; column: number }) => {
+        const left = box.left + column * BLOCK_SIZE + offsetX;
+        const top = box.top + row * BLOCK_SIZE + offsetY;
+        return clear.some(
+          (rect) =>
+            rect.width > 0 &&
+            left < rect.right + BLOCK_SIZE &&
+            left + BLOCK_SIZE > rect.left - BLOCK_SIZE &&
+            top < rect.bottom &&
+            top + BLOCK_SIZE > rect.top,
+        );
+      };
+
+      let bandRows = Math.min(dissolveRows, rowCount - partial);
+      let cells = chevron(bandRows);
+      while (bandRows > 0 && cells.some(overlapsClear)) {
+        bandRows--;
+        cells = chevron(bandRows);
       }
+      fillCells = cells;
 
       if (arc) {
         // A true semicircle, so its sides drop steeply from the top edge and

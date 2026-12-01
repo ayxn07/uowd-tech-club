@@ -33,8 +33,9 @@ export function About() {
       <RevealOnScroll replayOnNavigation="/" className="about relative flex min-h-svh flex-col px-10 pt-48 pb-16">
         <div className="grid min-w-0 flex-1 grid-cols-1 items-center gap-10 lg:grid-cols-2">
           <div className="about-copy">
-            <p className="hero-label">&gt;_ ABOUT UTC</p>
-            <h2 id="about-heading" className="about-heading mt-6">
+            {/* Marked so the grid's chevron above stays clear of them. */}
+            <p className="hero-label" data-dissolve-clear>&gt;_ ABOUT UTC</p>
+            <h2 id="about-heading" className="about-heading mt-6" data-dissolve-clear>
               A <span className="hl">club</span> run
               <br />
               by <span className="hl">students</span>,
