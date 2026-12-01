@@ -507,6 +507,60 @@
   }
 }
 
+/* The phones' View event button, under the ticket; hidden until then. */
+.utc-reel-go {
+  display: none;
+}
+
+/* Phones: the ticket drops its kind-of-event line and its button, and the
+   poster sits centred down its side. The button sits under the ticket
+   instead, at the left of the arrows and as tall as them: white with
+   blue type, like the arrows, so it reads on the blue page. */
+@media (max-width: 600px) {
+  .utc-reel-eyebrow,
+  .utc-reel-slide .utc-reel-cta {
+    display: none;
+  }
+
+  .utc-reel-poster {
+    align-self: center;
+  }
+
+  .utc-reel-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .utc-reel-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 3.5rem;
+    /* Scales so it and both arrows share one row on a 320px screen. */
+    padding: 0 clamp(0.875rem, 4vw, 1.25rem);
+    background: #ffffff;
+    color: var(--utc-cobalt);
+    font-family: var(--font-mono);
+    font-size: clamp(0.75rem, 3.6vw, 0.875rem);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+    clip-path: polygon(0 0, calc(100% - 0.85rem) 0, 100% 0.85rem, 100% 100%, 0.85rem 100%, 0 calc(100% - 0.85rem));
+  }
+
+  .utc-reel-go span {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .utc-reel-go:hover span {
+    transform: translateX(5px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .utc-reel-beam {
     animation: none;
@@ -530,6 +584,12 @@ html[data-theme="dark"] .utc-reel-screen {
 }
 
 html[data-theme="dark"] .utc-reel-cta {
+  color: var(--utc-night);
+}
+
+/* Off the ticket, the phones' button matches the neon arrows beside it. */
+html[data-theme="dark"] .utc-reel-go {
+  background: var(--utc-neon);
   color: var(--utc-night);
 }
 

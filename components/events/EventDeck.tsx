@@ -157,6 +157,10 @@ export function EventDeck() {
             animate={shown}
             transition={{ duration: 0.5, delay: 0.25, ease: EASE }}
           >
+            {/* Phones only: the ticket's own button moves out here, under it. */}
+            <Link href={href} className="utc-reel-go">
+              View event <span aria-hidden="true">→</span>
+            </Link>
             <div className="utc-reel-arrows">
               <button type="button" className="utc-reel-arrow" aria-label="Previous event" onClick={() => go(active - 1)}>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
