@@ -647,3 +647,358 @@ a.utc-news-tile:hover svg {
     width: 100%;
   }
 }
+
+/* ---------- More stories ---------- */
+
+.utc-stories {
+  --news-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --story-chip: 1.5rem;
+  display: grid;
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+  padding-block: 0 clamp(4rem, 8vw, 7rem);
+}
+
+.utc-stories-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.utc-stories-heading h2 {
+  margin-top: 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.4vw, 5.25rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+/* A native select, dressed as a mono label with a chevron. */
+.utc-stories-sort {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.75rem, 0.95vw, 0.9375rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.utc-stories-sort select {
+  appearance: none;
+  min-height: 2.75rem;
+  padding: 0 2rem 0 0.25rem;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  transition: border-color 250ms var(--news-ease);
+}
+
+.utc-stories-sort select:hover {
+  border-bottom-color: currentColor;
+}
+
+.utc-stories-sort select:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.utc-stories-sort option {
+  background: #fff;
+  color: var(--utc-cobalt);
+}
+
+.utc-stories-sort svg {
+  position: absolute;
+  right: 0.25rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  pointer-events: none;
+}
+
+.utc-stories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 1.6vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The card is chipped at the bottom right, like the featured story. On hover
+   it lifts inside a white frame, offset by a cobalt gap; both layers carry the
+   same chip, grown to match their offset. */
+.utc-story-card {
+  position: relative;
+  isolation: isolate;
+  transition: transform 450ms var(--news-ease);
+}
+
+.utc-story-card::before,
+.utc-story-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms var(--news-ease);
+}
+
+.utc-story-card::before {
+  --ring: 6px;
+  inset: calc(var(--ring) * -1);
+  background: #fff;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--story-chip) - var(--ring) * 0.586),
+    calc(100% - var(--story-chip) - var(--ring) * 0.586) 100%,
+    0 100%
+  );
+}
+
+.utc-story-card::after {
+  --ring: 3px;
+  inset: calc(var(--ring) * -1);
+  background: var(--utc-cobalt);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--story-chip) - var(--ring) * 0.586),
+    calc(100% - var(--story-chip) - var(--ring) * 0.586) 100%,
+    0 100%
+  );
+}
+
+.utc-story-card:hover,
+.utc-story-card:has(.utc-story-link:focus-visible) {
+  transform: translateY(-4px);
+}
+
+.utc-story-card:hover::before,
+.utc-story-card:hover::after,
+.utc-story-card:has(.utc-story-link:focus-visible)::before,
+.utc-story-card:has(.utc-story-link:focus-visible)::after {
+  opacity: 1;
+}
+
+.utc-story-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--story-chip)),
+    calc(100% - var(--story-chip)) 100%,
+    0 100%
+  );
+}
+
+.utc-story-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #0b2a8f;
+}
+
+.utc-story-photo img {
+  object-fit: cover;
+  transition: transform 900ms var(--news-ease);
+}
+
+.utc-story-card:hover .utc-story-photo img {
+  transform: scale(1.05);
+}
+
+.utc-story-tag {
+  position: absolute;
+  bottom: 0;
+  left: clamp(1rem, 1.6vw, 1.375rem);
+  padding: 0.5rem 0.75rem;
+  background: var(--utc-cobalt);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.utc-story-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.875rem;
+  padding: clamp(1.125rem, 1.6vw, 1.5rem) clamp(1rem, 1.6vw, 1.375rem);
+  color: var(--utc-cobalt);
+}
+
+.utc-story-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.utc-story-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.9vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.02;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.utc-story-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color 250ms var(--news-ease);
+}
+
+/* The headline is the link; its hit area covers the whole card. */
+.utc-story-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.utc-story-link:focus-visible {
+  outline: none;
+}
+
+.utc-story-card:hover .utc-story-link,
+.utc-story-link:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.utc-story-summary {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--utc-ink);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.utc-story-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: auto;
+  padding-top: 0.875rem;
+  border-top: 1px solid rgb(16 66 214 / 0.3);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.utc-story-read svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  transition: transform 350ms var(--news-ease);
+}
+
+.utc-story-card:hover .utc-story-read svg {
+  transform: translateX(4px);
+}
+
+/* Cards added by "Load more" rise in, a step apart. */
+.utc-story-card[data-new] {
+  animation: utc-news-rise 700ms var(--news-ease) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+.utc-stories-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  justify-self: center;
+  min-height: 3.5rem;
+  padding: 0 clamp(1.75rem, 3vw, 2.75rem);
+  border: 0;
+  background: #fff;
+  color: var(--utc-cobalt);
+  font-family: var(--font-display);
+  font-size: clamp(1.0625rem, 1.4vw, 1.375rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.75rem), calc(100% - 0.75rem) 100%, 0 100%);
+  transition: background-color 300ms var(--news-ease);
+}
+
+.utc-stories-more svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: transform 350ms var(--news-ease);
+}
+
+.utc-stories-more:hover {
+  background: var(--tertiary);
+}
+
+.utc-stories-more:hover svg {
+  transform: translateX(4px);
+}
+
+.utc-stories-more:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .utc-story-card,
+  .utc-story-card[data-new],
+  .utc-story-photo img,
+  .utc-story-read svg {
+    animation: none;
+    transition: none;
+  }
+
+  .utc-story-card:hover,
+  .utc-story-card:has(.utc-story-link:focus-visible),
+  .utc-story-card:hover .utc-story-photo img {
+    transform: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .utc-stories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .utc-stories-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .utc-stories-more {
+    width: 100%;
+  }
+}

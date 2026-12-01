@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { InteractiveGrid } from "@/components/InteractiveGrid";
+import { MoreStories } from "@/components/news/MoreStories";
 import { NewsHero } from "@/components/news/NewsHero";
 import "@/components/news/News.css";
 
@@ -14,6 +15,7 @@ export default function NewsPage() {
       <InteractiveGrid />
       <div className="utc-news-container">
         <NewsHero />
+        <MoreStories />
       </div>
     </main>
   );
