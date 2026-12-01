@@ -73,7 +73,10 @@ export function StoryToc({ sections }: { sections: readonly TocSection[] }) {
               aria-current={id === active ? "location" : undefined}
               title={open ? undefined : title}
             >
-              <span className="utc-readme-toc-number">{index + 1}.</span>
+              <span className="utc-readme-toc-number">
+                {index + 1}
+                <span className="utc-readme-toc-dot">.</span>
+              </span>
               <span className="utc-readme-toc-label">{title}</span>
             </a>
           </li>

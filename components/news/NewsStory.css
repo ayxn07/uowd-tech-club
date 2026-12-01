@@ -147,10 +147,16 @@ body[data-hide-navbar] .site-header {
     margin-inline: 0.625rem;
   }
 
+  /* Bare numbers, centred in one column under the open button. */
   .utc-readme-toc[data-closed] a {
     display: block;
     padding-inline: 0;
     text-align: center;
+    letter-spacing: 0;
+  }
+
+  .utc-readme-toc[data-closed] .utc-readme-toc-dot {
+    display: none;
   }
 
   /* Hidden from sight, but still the link's name for screen readers. */
