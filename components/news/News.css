@@ -948,7 +948,7 @@ a.utc-news-tile:hover svg {
   font-weight: 700;
   text-transform: uppercase;
   cursor: pointer;
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.75rem), calc(100% - 0.75rem) 100%, 0 100%);
+  clip-path: polygon(0 0, calc(100% - 0.9rem) 0, 100% 0.9rem, 100% 100%, 0.9rem 100%, 0 calc(100% - 0.9rem));
   transition: background-color 300ms var(--news-ease);
 }
 
