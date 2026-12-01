@@ -1039,6 +1039,27 @@ html[data-theme="dark"] .utc-news-recap::after {
   background: linear-gradient(to top, rgb(14 20 23 / 0.95) 0%, rgb(14 20 23 / 0.55) 45%, rgb(14 20 23 / 0) 80%);
 }
 
+/* The photo tiles get the same 2px neon edge as the other tiles. The photo
+   would cover an inset ring, so the border itself is 2px, and the line
+   along the chipped corner grows to match. */
+html[data-theme="dark"] .utc-news-featured,
+html[data-theme="dark"] .utc-news-recap {
+  border: 2px solid var(--utc-neon);
+}
+
+html[data-theme="dark"] .utc-news-featured::before,
+html[data-theme="dark"] .utc-news-recap::before {
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(
+    to top left,
+    transparent 50%,
+    var(--utc-neon) 50%,
+    var(--utc-neon) calc(50% + 2px),
+    transparent calc(50% + 2px)
+  );
+}
+
 html[data-theme="dark"] .utc-news-tag,
 html[data-theme="dark"] .utc-news-digest button,
 html[data-theme="dark"] .utc-stories-sort option {
