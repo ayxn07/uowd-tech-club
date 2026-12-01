@@ -1010,6 +1010,11 @@ html[data-theme="dark"] .utc-lightbox-ticks li {
   background: rgb(255 255 255 / 0.15);
 }
 
+/* Bars up to the current photo light up, as in the light theme. */
+html[data-theme="dark"] .utc-lightbox-ticks li[data-on] {
+  background: var(--utc-neon);
+}
+
 html[data-theme="dark"] .utc-lightbox-files button:hover {
   background: rgb(213 248 75 / 0.08);
 }
