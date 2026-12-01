@@ -75,25 +75,24 @@ body[data-hide-navbar] .site-header {
   text-transform: uppercase;
 }
 
-/* The News page's arrow button, inverted to white on the dark bar. */
+/* White text straight on the dark bar; the arrow nudges back on hover, like
+   the arrows on the site's other buttons. */
 .utc-readme-back {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
   min-height: 2.5rem;
-  padding: 0 1.25rem;
-  background: #fff;
-  color: var(--utc-cobalt);
+  color: #fff;
   font-family: var(--font-mono);
   font-size: clamp(0.8125rem, 1vw, 1rem);
   font-weight: 700;
   letter-spacing: 0.12em;
   text-decoration: none;
   text-transform: uppercase;
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.625rem), calc(100% - 0.625rem) 100%, 0 100%);
 }
 
 .utc-readme-back svg {
+  flex-shrink: 0;
   width: 1.125rem;
   height: 1.125rem;
   transition: transform 350ms var(--readme-ease);
@@ -104,10 +103,9 @@ body[data-hide-navbar] .site-header {
   transform: translateX(-4px);
 }
 
-/* Inside the button, since its clip-path would cut an outer ring off. */
 .utc-readme-back:focus-visible {
-  outline: 2px solid var(--utc-cobalt);
-  outline-offset: -5px;
+  outline: 2px solid #fff;
+  outline-offset: 4px;
 }
 
 .utc-readme-meta {
