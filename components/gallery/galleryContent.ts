@@ -1,7 +1,7 @@
 // The Gallery page's photos: loose shots, and event folders that open as a set.
 // Events, dates and places come from the club's records (see
 // components/about/clubHistory.ts). The photos are the site's own club photos,
-// standing in until the media team's event shoots are added here.
+// standing in until each event's own shots are added to its folder here.
 
 export type GalleryFilter = "all" | "workshops" | "hackathons";
 
@@ -19,7 +19,6 @@ export type GalleryPhoto = {
   endDate?: string;
   place?: string;
   credit: string;
-  tags: readonly Exclude<GalleryFilter, "all">[];
 };
 
 export type GalleryFolder = {
@@ -32,7 +31,6 @@ export type GalleryFolder = {
   endDate?: string;
   place?: string;
   credit: string;
-  tags: readonly Exclude<GalleryFilter, "all">[];
   photos: readonly GalleryPhoto[];
 };
 
@@ -95,40 +93,53 @@ const SHOTS = {
   },
 } as const;
 
-const ODOO = {
-  event: "The Odoo Series",
-  date: "2026-06-01",
-  endDate: "2026-06-08",
-  place: "Online",
-  credit: MEDIA_TEAM,
-  tags: ["workshops"],
-} as const;
+type Shot = keyof typeof SHOTS;
+type FolderEvent = Pick<GalleryFolder, "id" | "title" | "slug" | "date" | "endDate" | "place">;
 
-const odooSeries: GalleryFolder = {
-  kind: "folder",
-  id: "odoo-series",
-  title: "Odoo Workshop Series",
-  slug: "odoo-series",
-  date: ODOO.date,
-  endDate: ODOO.endDate,
-  place: ODOO.place,
-  credit: ODOO.credit,
-  tags: ODOO.tags,
-  // The first four make up the folder's preview, in this order.
-  photos: [
-    { ...ODOO, ...SHOTS.hackathon, file: "IMG_0001.JPG", position: "center 42%" },
-    { ...ODOO, ...SHOTS.workshop, file: "IMG_0004.JPG", position: "88% 40%" },
-    { ...ODOO, ...SHOTS.pitch, file: "IMG_0006.JPG", position: "62% 40%" },
-    { ...ODOO, ...SHOTS.lab, file: "IMG_0007.JPG", position: "center 45%" },
-    { ...ODOO, ...SHOTS.community, file: "IMG_0011.JPG", position: "40% 40%" },
-    { ...ODOO, ...SHOTS.programming, file: "IMG_0018.JPG" },
-    { ...ODOO, ...SHOTS.engineering, file: "IMG_0019.JPG" },
-    { ...ODOO, ...SHOTS.ai, file: "IMG_0023.JPG" },
+/**
+ * An event's folder. Each photo is `[shot, position?]`, numbered IMG_0001 on
+ * unless `files` names them. The first four make up the folder's preview.
+ */
+function folder(
+  event: FolderEvent,
+  shots: readonly (readonly [Shot, string?])[],
+  files?: readonly string[],
+): GalleryFolder {
+  return {
+    kind: "folder",
+    credit: MEDIA_TEAM,
+    ...event,
+    photos: shots.map(([shot, position], i) => ({
+      ...SHOTS[shot],
+      file: files?.[i] ?? `IMG_${String(i + 1).padStart(4, "0")}.JPG`,
+      position,
+      event: event.title,
+      date: event.date,
+      endDate: event.endDate,
+      place: event.place,
+      credit: MEDIA_TEAM,
+    })),
+  };
+}
+
+const odooSeries = folder(
+  { id: "odoo-series", title: "Odoo Workshop Series", slug: "odoo-series", date: "2026-06-01", endDate: "2026-06-08", place: "Online" },
+  [
+    ["hackathon", "center 42%"],
+    ["workshop", "88% 40%"],
+    ["pitch", "62% 40%"],
+    ["lab", "center 45%"],
+    ["community", "40% 40%"],
+    ["programming"],
+    ["engineering"],
+    ["ai"],
   ],
-};
+  ["IMG_0001.JPG", "IMG_0004.JPG", "IMG_0006.JPG", "IMG_0007.JPG", "IMG_0011.JPG", "IMG_0018.JPG", "IMG_0019.JPG", "IMG_0023.JPG"],
+);
 
 const single = (id: string, photo: GalleryPhoto): GallerySingle => ({ kind: "photo", id, photo });
 
+/** What `--all` shows: two loose shots and the Odoo Series folder. */
 export const GALLERY_ITEMS = {
   "img-0412": single("img-0412", {
     ...SHOTS.hackathon,
@@ -137,7 +148,6 @@ export const GALLERY_ITEMS = {
     event: "Innovation Hackathon",
     date: "2025-11-18",
     credit: MEDIA_TEAM,
-    tags: ["hackathons"],
   }),
   "img-0427": single("img-0427", {
     ...SHOTS.pitch,
@@ -146,69 +156,75 @@ export const GALLERY_ITEMS = {
     event: "AI Innovators Hackathon",
     date: "2026-01-22",
     credit: MEDIA_TEAM,
-    tags: ["hackathons"],
   }),
   "odoo-series": odooSeries,
-  "img-0439": single("img-0439", {
-    ...SHOTS.workshop,
-    file: "IMG_0439.JPG",
-    position: "8% 35%",
-    event: "Git & GitHub Workshop",
-    date: "2025-11-09",
-    credit: MEDIA_TEAM,
-    tags: ["workshops"],
-  }),
-  "img-0446": single("img-0446", {
-    ...SHOTS.lab,
-    file: "IMG_0446.JPG",
-    position: "center 55%",
-    event: "IoT Series · 2",
-    date: "2025-10-15",
-    credit: MEDIA_TEAM,
-    tags: ["workshops"],
-  }),
-  "img-0453": single("img-0453", {
-    ...SHOTS.community,
-    file: "IMG_0453.JPG",
-    position: "center 45%",
-    event: "Vibe Coding",
-    date: "2025-10-08",
-    credit: MEDIA_TEAM,
-    tags: ["workshops"],
-  }),
 } satisfies Record<string, GalleryItem>;
 
 export type GalleryItemId = keyof typeof GALLERY_ITEMS;
 
-/**
- * The grid, row by row. `share` is each tile's part of its row's width
- * (a row's shares add up to 1), so the tiles keep their sizes when a filter
- * hides their neighbours.
- */
-export const GALLERY_ROWS: readonly { size: "tall" | "short"; tiles: readonly { id: GalleryItemId; share: number }[] }[] = [
-  {
-    size: "tall",
-    tiles: [
-      { id: "img-0412", share: 0.4313 },
-      { id: "img-0427", share: 0.2857 },
-      { id: "odoo-series", share: 0.283 },
-    ],
-  },
-  {
-    size: "short",
-    tiles: [
-      { id: "img-0439", share: 0.2395 },
-      { id: "img-0446", share: 0.3464 },
-      { id: "img-0453", share: 0.4141 },
-    ],
-  },
+/** The `--all` row. `share` is each tile's part of the row's width. */
+export const GALLERY_ROW: readonly { id: GalleryItemId; share: number }[] = [
+  { id: "img-0412", share: 0.4313 },
+  { id: "img-0427", share: 0.2857 },
+  { id: "odoo-series", share: 0.283 },
 ];
 
-export function matchesFilter(item: GalleryItem, filter: GalleryFilter) {
-  if (filter === "all") return true;
-  const tags = item.kind === "folder" ? item.tags : item.photo.tags;
-  return tags.includes(filter);
-}
+/** `--workshops`: a folder per workshop, newest first. */
+export const WORKSHOP_FOLDERS: readonly GalleryFolder[] = [
+  odooSeries,
+  folder({ id: "ai-101", title: "AI 101", slug: "ai-101", date: "2025-11-12" }, [
+    ["ai"],
+    ["workshop", "center 40%"],
+    ["community", "40% 40%"],
+    ["programming"],
+  ]),
+  folder({ id: "git-github", title: "Git & GitHub Workshop", slug: "git-github", date: "2025-11-09" }, [
+    ["workshop", "8% 35%"],
+    ["programming"],
+    ["workshop", "88% 40%"],
+    ["hackathon", "center 42%"],
+  ]),
+  folder({ id: "iot-series", title: "IoT Series", slug: "iot-series", date: "2025-10-08", endDate: "2025-10-22" }, [
+    ["lab", "center 55%"],
+    ["engineering"],
+    ["hackathon", "45% 70%"],
+    ["lab", "75% 60%"],
+  ]),
+  folder({ id: "vibe-coding", title: "Vibe Coding", slug: "vibe-coding", date: "2025-10-08" }, [
+    ["community", "center 45%"],
+    ["ai"],
+    ["workshop", "center 40%"],
+    ["community", "20% 50%"],
+  ]),
+  folder({ id: "python-for-everyone", title: "Python for Everyone", slug: "python-for-everyone", date: "2025-10-06" }, [
+    ["programming"],
+    ["workshop", "60% 45%"],
+    ["lab", "30% 45%"],
+    ["ai"],
+  ]),
+];
+
+/** `--hackathons`: a folder per hackathon, newest first. */
+export const HACKATHON_FOLDERS: readonly GalleryFolder[] = [
+  folder({ id: "ai-innovators", title: "AI Innovators Hackathon", slug: "ai-innovators", date: "2026-01-22" }, [
+    ["pitch", "70% 40%"],
+    ["hackathon", "center 42%"],
+    ["community", "40% 40%"],
+    ["pitch", "25% 50%"],
+  ]),
+  folder({ id: "innovation-hackathon", title: "Innovation Hackathon", slug: "innovation-hackathon", date: "2025-11-18" }, [
+    ["hackathon", "center 42%"],
+    ["pitch", "62% 40%"],
+    ["lab", "center 45%"],
+    ["workshop", "88% 40%"],
+  ]),
+  folder({ id: "ai-challenge", title: "The AI Challenge", slug: "ai-challenge", date: "2025-02-21" }, [
+    ["community", "40% 40%"],
+    ["pitch", "50% 40%"],
+    ["hackathon", "70% 45%"],
+    ["ai"],
+  ]),
+];
 
 const dayMonthYear = new Intl.DateTimeFormat("en-GB", {
   day: "2-digit",

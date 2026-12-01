@@ -6,12 +6,34 @@ import { GalleryLightbox, type LightboxSet } from "./GalleryLightbox";
 import {
   GALLERY_FILTERS,
   GALLERY_ITEMS,
-  GALLERY_ROWS,
-  matchesFilter,
+  GALLERY_ROW,
+  HACKATHON_FOLDERS,
+  WORKSHOP_FOLDERS,
   type GalleryFilter,
   type GalleryFolder,
+  type GalleryItem,
   type GalleryPhoto,
 } from "./galleryContent";
+
+type Row = { tiles: { item: GalleryItem; share: number }[] };
+
+const FOLDERS_PER_ROW = 3;
+
+// `--all` is the row of loose photos and the Odoo folder; `--workshops` and
+// `--hackathons` are a folder per event, three to a row.
+function rowsFor(filter: GalleryFilter): Row[] {
+  if (filter === "all") {
+    return [{ tiles: GALLERY_ROW.map(({ id, share }) => ({ item: GALLERY_ITEMS[id], share })) }];
+  }
+  const folders = filter === "workshops" ? WORKSHOP_FOLDERS : HACKATHON_FOLDERS;
+  const rows: Row[] = [];
+  for (let i = 0; i < folders.length; i += FOLDERS_PER_ROW) {
+    rows.push({
+      tiles: folders.slice(i, i + FOLDERS_PER_ROW).map((item) => ({ item, share: 1 / FOLDERS_PER_ROW })),
+    });
+  }
+  return rows;
+}
 
 // The Gallery page: a heading, terminal-flag filters, and one grid of loose
 // photos and event folders. A photo opens with the other loose photos to step
@@ -23,23 +45,13 @@ export function Gallery() {
   const [opened, setOpened] = useState(false);
   const opener = useRef<HTMLElement | null>(null);
 
-  const rows = useMemo(
-    () =>
-      GALLERY_ROWS.map((row) => ({
-        ...row,
-        tiles: row.tiles.filter((tile) => matchesFilter(GALLERY_ITEMS[tile.id], filter)),
-      })).filter((row) => row.tiles.length > 0),
-    [filter],
-  );
+  const rows = useMemo(() => rowsFor(filter), [filter]);
 
   // The loose photos showing, in grid order: the set a single photo opens in.
   const loosePhotos = useMemo(
     () =>
       rows.flatMap((row) =>
-        row.tiles.flatMap((tile) => {
-          const item = GALLERY_ITEMS[tile.id];
-          return item.kind === "photo" ? [item.photo] : [];
-        }),
+        row.tiles.flatMap(({ item }) => (item.kind === "photo" ? [item.photo] : [])),
       ),
     [rows],
   );
@@ -80,11 +92,10 @@ export function Gallery() {
       </header>
 
       <div className="utc-gallery-grid">
-        {rows.map((row) => (
-          <div key={row.size} className="utc-gallery-row" data-size={row.size}>
-            {row.tiles.map((tile) => {
-              const item = GALLERY_ITEMS[tile.id];
-              const style = { "--share": tile.share, "--i": order++ } as CSSProperties;
+        {rows.map((row, rowIndex) => (
+          <div key={`${filter}-${rowIndex}`} className="utc-gallery-row">
+            {row.tiles.map(({ item, share }) => {
+              const style = { "--share": share, "--i": order++ } as CSSProperties;
 
               if (item.kind === "folder") {
                 return (
@@ -136,8 +147,8 @@ export function Gallery() {
                     src={photo.src}
                     alt={photo.alt}
                     fill
-                    sizes={row.size === "tall" ? "(max-width: 700px) 92vw, 44vw" : "(max-width: 700px) 92vw, 40vw"}
-                    loading={row.size === "tall" ? "eager" : undefined}
+                    sizes="(max-width: 700px) 92vw, 44vw"
+                    loading="eager"
                     style={{ objectPosition: photo.position }}
                   />
                   <span className="utc-gallery-file">{photo.file}</span>

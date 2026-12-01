@@ -98,15 +98,11 @@
   gap: var(--gallery-gap);
 }
 
-/* Each tile keeps its share of the full row, so filtering only closes gaps. */
+/* Each tile takes its share of the row's width. */
 .utc-gallery-row {
   display: flex;
   gap: var(--gallery-gap);
   height: 23.5cqw;
-}
-
-.utc-gallery-row[data-size="short"] {
-  height: 15.1cqw;
 }
 
 .utc-gallery-tile {
@@ -615,8 +611,7 @@
 /* ---------- Smaller screens ---------- */
 
 @media (max-width: 900px) {
-  .utc-gallery-row,
-  .utc-gallery-row[data-size="short"] {
+  .utc-gallery-row {
     flex-wrap: wrap;
     height: auto;
   }
