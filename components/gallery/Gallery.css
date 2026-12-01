@@ -37,12 +37,6 @@
 
 /* ---------- Heading ---------- */
 
-/* Holds the room the eyebrow line above the title used to take, so the
-   title and everything under it stay where they were. */
-.utc-gallery-heading {
-  padding-top: calc(1.5 * clamp(0.75rem, 1.05vw, 1.125rem) + 0.75rem);
-}
-
 .utc-gallery-heading h1 {
   font-family: var(--font-display);
   font-size: clamp(3rem, 7vw, 7rem);
