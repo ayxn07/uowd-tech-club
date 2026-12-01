@@ -171,14 +171,6 @@ function LightboxWindow({ set, onClose }: { set: LightboxSet; onClose: () => voi
           <dl className="utc-lightbox-details">
             <dt>Date</dt>
             <dd>{formatGalleryDate(photo.date, photo.endDate)}</dd>
-            {photo.place && (
-              <>
-                <dt>Place</dt>
-                <dd>{photo.place}</dd>
-              </>
-            )}
-            <dt>Shot by</dt>
-            <dd>{photo.credit}</dd>
             <dt>File</dt>
             <dd>
               {pad(index + 1)} / {pad(total)}
