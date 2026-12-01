@@ -318,11 +318,15 @@
   background-color: var(--tertiary);
 }
 /* Dark theme: the window and code note stay white, as in the light theme,
-   with black type and title-bar dots. */
+   with black type and neon title-bar dots. */
 html[data-theme="dark"] .utc-workspace-window,
 html[data-theme="dark"] .utc-workspace-code-note {
   --utc-cobalt: var(--utc-night);
   --utc-ink: var(--utc-night);
+}
+
+html[data-theme="dark"] .utc-workspace-window-dots i {
+  background: var(--utc-neon);
 }
 
 html[data-theme="dark"] .utc-workspace-photo-frame {
