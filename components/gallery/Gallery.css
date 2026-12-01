@@ -431,7 +431,20 @@
   background: var(--secondary);
 }
 
+/* PREV: cut top-right and bottom-left. */
 .utc-lightbox-prev {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 0.75rem) 0,
+    100% 0.75rem,
+    100% 100%,
+    0.75rem 100%,
+    0 calc(100% - 0.75rem)
+  );
+}
+
+/* NEXT: cut top-left and bottom-right. */
+.utc-lightbox-next {
   clip-path: polygon(
     0.75rem 0,
     100% 0,
@@ -440,10 +453,6 @@
     0 100%,
     0 0.75rem
   );
-}
-
-.utc-lightbox-next {
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.75rem), calc(100% - 0.75rem) 100%, 0 100%);
 }
 
 .utc-lightbox-ticks {
