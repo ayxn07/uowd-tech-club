@@ -135,6 +135,11 @@ a.utc-news-tile:hover svg {
   min-height: 30rem;
   padding: clamp(1.25rem, 2.4vw, 2.25rem);
   background: #0b2a8f;
+}
+
+/* Featured and recap share the chipped bottom-right corner. */
+.utc-news-featured,
+.utc-news-recap {
   clip-path: polygon(
     0 0,
     100% 0,
@@ -146,7 +151,8 @@ a.utc-news-tile:hover svg {
 
 /* The clip-path cuts the border off at the chipped corner, so draw that
    stretch of outline back along the cut, just inside it. */
-.utc-news-featured::before {
+.utc-news-featured::before,
+.utc-news-recap::before {
   content: "";
   position: absolute;
   right: -1px;
