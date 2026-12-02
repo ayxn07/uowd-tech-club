@@ -298,7 +298,7 @@ test("track clicks centre the thumb and keyboard controls scroll the page", () =
   h.cleanup();
 });
 
-test("touch-only devices and forced colours also use the custom scrollbar", () => {
+test("touch input and forced colours still drive the scrollbar logic", () => {
   for (const options of [{ fine: false }, { forced: true }]) {
     const h = harness(options);
     h.flush();
@@ -315,6 +315,19 @@ test("touch-only devices and forced colours also use the custom scrollbar", () =
   assert.match(css, /@media \(forced-colors: active\)/);
   assert.match(css, /--scrollbar-ink: CanvasText;/);
   assert.match(css, /--scrollbar-grip: Canvas;/);
+});
+
+test("phones, tablets and narrow windows hide the rail and skip drawing it", () => {
+  const css = readFileSync(new URL("./AdaptiveScrollbar.css", import.meta.url), "utf8");
+  assert.match(
+    css,
+    /@media \(max-width: 900px\), \(hover: none\) and \(pointer: coarse\) \{\s*\.adaptive-scrollbar \{\s*display: none;/,
+  );
+  const h = harness();
+  h.track.clientHeight = 0;
+  h.flush();
+  assert.equal(h.thumb.style.height, undefined);
+  h.cleanup();
 });
 
 test("non-scrolling pages hide the thumb; cleanup removes enhancement listeners", () => {

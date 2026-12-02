@@ -65,6 +65,8 @@ export function AdaptiveScrollbar() {
       root.setAttribute("data-adaptive-scrollbar", "");
       // Reveal before measuring: hidden elements have a zero clientHeight.
       track!.hidden = false;
+      // Phones and narrow windows hide the rail in CSS: nothing to draw.
+      if (track!.clientHeight === 0) return;
 
       const geometry = metrics();
       track!.hidden = geometry.maxScroll <= 1;

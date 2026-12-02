@@ -17,12 +17,11 @@
   cursor: grab;
 }
 
-/* Touch screens scroll the page directly, so the rail is only an indicator
-   there and a swipe along the right edge still scrolls. */
-@media (hover: none) and (pointer: coarse) {
+/* Phones, tablets and narrow windows (the 900px navbar breakpoint) scroll
+   with no rail at all. */
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
   .adaptive-scrollbar {
-    pointer-events: none;
-    touch-action: auto;
+    display: none;
   }
 }
 
