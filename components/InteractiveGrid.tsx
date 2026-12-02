@@ -55,16 +55,20 @@ function cellNoise(row: number, column: number) {
 // scrolls into view, from the top centre outwards.
 //
 // `dissolveMinWidth`: below this section width there is no chevron, and the
-// grid starts plain under the section above.
+// grid starts plain under the section above. With `keepEdgeRow`, the
+// part-row at the top still takes the previous section's colour there, so the
+// section's own colour starts on a full grid line.
 //
 // Both reverse when scrolling back up.
 export function InteractiveGrid({
   dissolveRows = 0,
   dissolveMinWidth = 0,
+  keepEdgeRow = false,
   arc = false,
 }: {
   dissolveRows?: number;
   dissolveMinWidth?: number;
+  keepEdgeRow?: boolean;
   arc?: boolean;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -138,7 +142,7 @@ export function InteractiveGrid({
       // the section above. That row takes the previous section's colour for
       // good, so every cell reads as one colour and the patterns below start
       // on a full grid line.
-      const partial = (dissolve || arc) && offsetY < -0.5 ? 1 : 0;
+      const partial = (dissolve || (keepEdgeRow && dissolveRows) || arc) && offsetY < -0.5 ? 1 : 0;
       for (let column = 0; column < columnCount * partial; column++) {
         blocks[column].element.classList.add("fill");
       }
@@ -440,7 +444,7 @@ export function InteractiveGrid({
       clearNarrowArcShift();
       container.replaceChildren();
     };
-  }, [dissolveRows, dissolveMinWidth, arc]);
+  }, [dissolveRows, dissolveMinWidth, keepEdgeRow, arc]);
 
   return <div ref={containerRef} className="interactive-grid" aria-hidden />;
 }

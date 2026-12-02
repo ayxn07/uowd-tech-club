@@ -61,8 +61,9 @@ export function UpNext() {
       className="section-dark relative min-h-svh overflow-x-clip"
       aria-labelledby="upnext-heading"
     >
-      {/* No chevron on phones (below 640px, Tailwind's sm). */}
-      <InteractiveGrid dissolveRows={5} dissolveMinWidth={640} />
+      {/* No chevron on phones (below 640px, Tailwind's sm), but the part-row
+          at the top stays white so the blue starts on a grid line. */}
+      <InteractiveGrid dissolveRows={5} dissolveMinWidth={640} keepEdgeRow />
 
       <RevealOnScroll className="upnext relative flex min-h-svh flex-col pt-36 pb-16">
         <div className="flex flex-wrap items-end justify-between gap-6 px-10">
