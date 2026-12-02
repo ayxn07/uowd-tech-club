@@ -18,12 +18,13 @@ export default function ContactPage() {
       <InteractiveGrid />
 
       <section className="utc-contact-hero" aria-labelledby="utc-contact-heading">
-        {/* The community photo with more of the scene above it, so it can sit
-            behind the navbar. Light theme: a cobalt duotone. Dark theme: the
-            night grade, lazy so the light theme never fetches it. */}
+        {/* The community photo widened into a panorama (scene extended above
+            and to both sides) for the short, full-width banner. Light theme:
+            a cobalt duotone. Dark theme: the night grade, lazy so the light
+            theme never fetches it. */}
         <Image
           className="utc-contact-photo theme-light-only"
-          src="/images/contact/utc-contact-banner.webp"
+          src="/images/contact/utc-contact-banner-wide.webp"
           alt={HERO_ALT}
           fill
           sizes="100vw"
@@ -32,13 +33,12 @@ export default function ContactPage() {
         />
         <Image
           className="utc-contact-photo theme-dark-only"
-          src="/images/contact/utc-contact-banner-dark.webp"
+          src="/images/contact/utc-contact-banner-wide-dark.webp"
           alt={HERO_ALT}
           fill
           sizes="100vw"
         />
-        <div className="utc-contact-container utc-contact-hero-copy">
-          <p className="utc-contact-eyebrow">{"// Contact"}</p>
+        <div className="utc-contact-container">
           <h1 id="utc-contact-heading" className="utc-contact-title">
             Come build
             <br />

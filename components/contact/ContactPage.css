@@ -36,21 +36,22 @@
   position: relative;
   display: flex;
   align-items: flex-end;
-  min-height: calc(clamp(24rem, 44vw, 46rem) + var(--utc-header-flow));
-  padding-block: calc(7rem + var(--utc-header-flow)) clamp(2.25rem, 3.5vw, 3.25rem);
+  /* Three quarters of the full-size banner, so the top of the form and the
+     quick answers shows on the first screen. */
+  min-height: calc((clamp(24rem, 44vw, 46rem) + var(--utc-header-flow)) * 0.75);
+  padding-block: calc(5rem + var(--utc-header-flow)) clamp(2.25rem, 3.5vw, 3.25rem);
 }
 
 /* Under the grid (z-index -1), so its lines run across the photo.
-   The photo is 1536 x 1284 and the tops of the heads sit 352px down it, so at
-   a scale of 100vw / 1536 they land 6.25rem from the top: 1.25rem under the
-   5rem navbar. Never positive, so the photo always reaches the top. Then the
-   whole photo moves up by --photo-lift, but no further than its bottom edge
-   (100%), so it never leaves a gap under it on narrower screens. */
+   A wide 3077 x 940 panorama (the community photo, extended on every side),
+   so the short banner shows the whole group instead of zooming in on it. On
+   most screens it is scaled to the banner's height; the tops of the heads
+   sit 252px down it, which keeps them below the navbar. 56% across keeps the
+   group in view, right of the heading, on narrow screens. */
 .utc-contact-photo {
-  --photo-lift: 200px;
   z-index: -2;
   object-fit: cover;
-  object-position: 50% max(100%, min(0px, calc(6.25rem - 100vw * 352 / 1536)) - var(--photo-lift));
+  object-position: 56% 0;
 }
 
 /* A low cobalt wash behind the heading keeps it readable on bright parts of
@@ -66,20 +67,6 @@
     transparent 55%
   );
   pointer-events: none;
-}
-
-.utc-contact-hero-copy {
-  display: grid;
-  gap: clamp(0.75rem, 1.4vw, 1.25rem);
-}
-
-.utc-contact-eyebrow {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: clamp(1rem, 1.45vw, 1.375rem);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .utc-contact-title {
@@ -340,14 +327,8 @@
 
 @media (max-width: 639px) {
   .utc-contact-hero {
-    min-height: calc(26rem + var(--utc-header-flow));
-    padding-top: calc(6rem + var(--utc-header-flow));
-  }
-
-  /* Here the photo is scaled to the banner's height, which already keeps
-     the heads below the navbar. */
-  .utc-contact-photo {
-    object-position: 30% 0;
+    min-height: calc((26rem + var(--utc-header-flow)) * 0.75);
+    padding-top: calc(5rem + var(--utc-header-flow));
   }
 
   .utc-contact-card {
