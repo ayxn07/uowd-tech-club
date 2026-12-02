@@ -58,7 +58,7 @@ export function UpNext() {
 
   return (
     <section
-      className="section-dark relative min-h-svh overflow-x-clip"
+      className="section-dark upnext-section relative min-h-svh overflow-x-clip"
       aria-labelledby="upnext-heading"
     >
       {/* No chevron on phones (below 640px, Tailwind's sm), but the part-row

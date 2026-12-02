@@ -146,6 +146,16 @@ export function InteractiveGrid({
       for (let column = 0; column < columnCount * partial; column++) {
         blocks[column].element.classList.add("fill");
       }
+      // With no chevron under it (keepEdgeRow below dissolveMinWidth), a
+      // strip of the fill colour sits behind that row, so its hairlines blend
+      // over the fill like the section above's instead of over this section's
+      // colour showing through the cells' anti-aliased edges.
+      if (partial && !dissolve && !arc) {
+        const backing = document.createElement("div");
+        backing.className = "edge-fill";
+        backing.style.height = `${BLOCK_SIZE + offsetY}px`;
+        container!.prepend(backing);
+      }
 
       const centre = (columnCount - 1) / 2;
 

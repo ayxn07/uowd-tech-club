@@ -212,6 +212,23 @@ body {
   border-color: color-mix(in srgb, var(--dissolve-highlight) 35%, transparent);
 }
 
+/* Behind a lone filled part-row (see InteractiveGrid's keepEdgeRow). */
+.interactive-grid .edge-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: var(--dissolve-fill);
+}
+
+/* On phones Up next's white part-row takes About's lighter lines
+   (AboutReadability.css). The dark theme sets its own. */
+@media (max-width: 639px) {
+  .section-dark.upnext-section {
+    --dissolve-line: rgb(16 66 214 / 0.08);
+  }
+}
+
 /* White sections: the same grid drawn in cobalt. */
 .section-light {
   --grid-line: rgb(16 66 214 / 0.14);
