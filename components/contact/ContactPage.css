@@ -43,11 +43,14 @@
 /* Under the grid (z-index -1), so its lines run across the photo.
    The photo is 1536 x 1284 and the tops of the heads sit 352px down it, so at
    a scale of 100vw / 1536 they land 6.25rem from the top: 1.25rem under the
-   5rem navbar. Never positive, so the photo always reaches the top. */
+   5rem navbar. Never positive, so the photo always reaches the top. Then the
+   whole photo moves up by --photo-lift, but no further than its bottom edge
+   (100%), so it never leaves a gap under it on narrower screens. */
 .utc-contact-photo {
+  --photo-lift: 200px;
   z-index: -2;
   object-fit: cover;
-  object-position: 50% min(0px, calc(6.25rem - 100vw * 352 / 1536));
+  object-position: 50% max(100%, min(0px, calc(6.25rem - 100vw * 352 / 1536)) - var(--photo-lift));
 }
 
 /* A low cobalt wash behind the heading keeps it readable on bright parts of
