@@ -1113,7 +1113,7 @@ html[data-theme="dark"] .utc-news-digest {
   box-shadow: inset 0 0 0 1px var(--utc-neon);
 }
 
-/* Story cards: the hover ring stays white outside a night line. */
+/* Story cards: night panels inside the neon edge. */
 html[data-theme="dark"] .utc-story-inner {
   --utc-cobalt: var(--utc-neon);
   background: var(--utc-panel);
@@ -1151,8 +1151,12 @@ html[data-theme="dark"] .utc-news-digest button {
 }
 
 /* Story cards: the hover ring just outside the card stays on as a 2px neon
-   edge (the photo would cover an inset one); hover still adds the white
+   edge (the photo would cover an inset one); hover thickens it with a neon
    ring outside it. */
+html[data-theme="dark"] .utc-story-card::before {
+  background: var(--utc-neon);
+}
+
 html[data-theme="dark"] .utc-story-card::after {
   --ring: 2px;
   background: var(--utc-neon);
