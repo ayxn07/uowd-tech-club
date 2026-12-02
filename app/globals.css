@@ -682,12 +682,12 @@ body {
    padding on screens narrower than about 370px. */
 @media (max-width: 639px) {
   /* The footer grid sets --grid-row-shift so the cobalt block ends on a grid
-     line just below the wordmark (see InteractiveGrid). The mark sits 2rem
-     higher than the box's 4rem top: the 2rem moves under the wordmark, so
+     line just below the wordmark (see InteractiveGrid). The mark sits 3rem
+     higher than the box's 4rem top: the 3rem moves under the wordmark, so
      the box, and with it the cobalt block and the grid, stays put. */
   .footer-logo {
-    padding-top: calc(2rem + var(--grid-row-shift, 0px));
-    padding-bottom: 2rem;
+    padding-top: calc(1rem + var(--grid-row-shift, 0px));
+    padding-bottom: 3rem;
   }
 
   .footer-logo > svg {
