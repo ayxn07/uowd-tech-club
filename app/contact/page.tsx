@@ -18,12 +18,12 @@ export default function ContactPage() {
       <InteractiveGrid />
 
       <section className="utc-contact-hero" aria-labelledby="utc-contact-heading">
-        {/* Light theme: a cobalt duotone of the community photo. Dark theme:
-            the photo's existing night grade, lazy so the light theme never
-            fetches it. */}
+        {/* The community photo with more of the scene above it, so it can sit
+            behind the navbar. Light theme: a cobalt duotone. Dark theme: the
+            night grade, lazy so the light theme never fetches it. */}
         <Image
           className="utc-contact-photo theme-light-only"
-          src="/images/contact/utc-contact-hero.webp"
+          src="/images/contact/utc-contact-banner.webp"
           alt={HERO_ALT}
           fill
           sizes="100vw"
@@ -32,7 +32,7 @@ export default function ContactPage() {
         />
         <Image
           className="utc-contact-photo theme-dark-only"
-          src="/images/hero/utc-hero-community-dark.png"
+          src="/images/contact/utc-contact-banner-dark.webp"
           alt={HERO_ALT}
           fill
           sizes="100vw"

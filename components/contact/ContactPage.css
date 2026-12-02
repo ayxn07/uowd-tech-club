@@ -1,8 +1,15 @@
 /* Contact page: a cobalt-tinted photo banner, then the form card and the
    quick answers on cobalt. One grid runs behind both, over the photo. */
 .utc-contact {
+  /* The page starts at the very top, behind the navbar, so the photo fills
+     the strip when the navbar slides away on scroll. The navbar takes
+     --utc-header-flow of the page flow (5rem less its -1.25rem margin). The
+     -5rem below collapses with that -1.25rem margin into one -5rem, not
+     their sum. */
+  --utc-header-flow: 3.75rem;
   position: relative;
   isolation: isolate;
+  margin-top: -5rem;
   background: var(--utc-cobalt);
   color: #ffffff;
 }
@@ -29,15 +36,18 @@
   position: relative;
   display: flex;
   align-items: flex-end;
-  min-height: clamp(24rem, 44vw, 46rem);
-  padding-block: 7rem clamp(2.25rem, 3.5vw, 3.25rem);
+  min-height: calc(clamp(24rem, 44vw, 46rem) + var(--utc-header-flow));
+  padding-block: calc(7rem + var(--utc-header-flow)) clamp(2.25rem, 3.5vw, 3.25rem);
 }
 
-/* Under the grid (z-index -1), so its lines run across the photo. */
+/* Under the grid (z-index -1), so its lines run across the photo.
+   The photo is 1536 x 1284 and the tops of the heads sit 352px down it, so at
+   a scale of 100vw / 1536 they land 6.25rem from the top: 1.25rem under the
+   5rem navbar. Never positive, so the photo always reaches the top. */
 .utc-contact-photo {
   z-index: -2;
   object-fit: cover;
-  object-position: 50% 0%;
+  object-position: 50% min(0px, calc(6.25rem - 100vw * 352 / 1536));
 }
 
 /* A low cobalt wash behind the heading keeps it readable on bright parts of
@@ -327,12 +337,14 @@
 
 @media (max-width: 639px) {
   .utc-contact-hero {
-    min-height: 26rem;
-    padding-top: 6rem;
+    min-height: calc(26rem + var(--utc-header-flow));
+    padding-top: calc(6rem + var(--utc-header-flow));
   }
 
+  /* Here the photo is scaled to the banner's height, which already keeps
+     the heads below the navbar. */
   .utc-contact-photo {
-    object-position: 30% 30%;
+    object-position: 30% 0;
   }
 
   .utc-contact-card {
