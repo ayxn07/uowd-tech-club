@@ -31,7 +31,7 @@ export function About() {
       {/* No chevron on phones (below 640px, Tailwind's sm). */}
       <InteractiveGrid dissolveRows={5} dissolveMinWidth={640} />
 
-      <RevealOnScroll replayOnNavigation="/" className="about relative flex min-h-svh flex-col px-10 pt-48 pb-16">
+      <RevealOnScroll replayOnNavigation="/" className="about relative flex min-h-svh flex-col px-10 pt-32 pb-16 sm:pt-48">
         <div className="grid min-w-0 flex-1 grid-cols-1 items-center gap-10 lg:grid-cols-2">
           <div className="about-copy">
             {/* Marked so the grid's chevron above stays clear of them. */}
