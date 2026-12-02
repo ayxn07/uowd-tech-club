@@ -114,7 +114,7 @@ export default function TeamsPage() {
       <TeamsExecutives id="outreach-executives-heading" executives={OUTREACH_EXECUTIVES} columns={3} />
       <div className="utc-teams-grid-section utc-teams-grid-section-after-light utc-teams-grid-section-end" aria-hidden="true">
         <div className="utc-teams-grid-layer">
-          <InteractiveGrid />
+          <InteractiveGrid mergeEdgeRow />
         </div>
       </div>
       {/* Pinned to the screen's corner, like the Enable audio button, on every section. */}

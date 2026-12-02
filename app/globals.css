@@ -212,6 +212,17 @@ body {
   border-color: color-mix(in srgb, var(--dissolve-highlight) 35%, transparent);
 }
 
+/* A sliver of a row at a section's top merges into the row below it (see
+   InteractiveGrid's mergeEdgeRow). After the highlight rules, so a hovered
+   cell keeps the line hidden. */
+.interactive-grid .block.merge-below {
+  border-bottom-color: transparent;
+}
+
+.interactive-grid .block.merge-above {
+  border-top-color: transparent;
+}
+
 /* Behind a lone filled part-row (see InteractiveGrid's keepEdgeRow). */
 .interactive-grid .edge-fill {
   position: absolute;

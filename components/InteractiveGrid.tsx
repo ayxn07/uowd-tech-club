@@ -59,16 +59,22 @@ function cellNoise(row: number, column: number) {
 // part-row at the top still takes the previous section's colour there, so the
 // section's own colour starts on a full grid line.
 //
+// `mergeEdgeRow`: when the section's top cuts the first row down to a sliver
+// (under half a cell), the line below it is hidden, so the sliver reads as
+// part of the first full row rather than a short row of its own.
+//
 // Both reverse when scrolling back up.
 export function InteractiveGrid({
   dissolveRows = 0,
   dissolveMinWidth = 0,
   keepEdgeRow = false,
+  mergeEdgeRow = false,
   arc = false,
 }: {
   dissolveRows?: number;
   dissolveMinWidth?: number;
   keepEdgeRow?: boolean;
+  mergeEdgeRow?: boolean;
   arc?: boolean;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -155,6 +161,13 @@ export function InteractiveGrid({
         backing.className = "edge-fill";
         backing.style.height = `${BLOCK_SIZE + offsetY}px`;
         container!.prepend(backing);
+      }
+
+      if (mergeEdgeRow && !partial && rowCount > 1 && BLOCK_SIZE + offsetY < BLOCK_SIZE / 2) {
+        for (let column = 0; column < columnCount; column++) {
+          blocks[column].element.classList.add("merge-below");
+          blocks[columnCount + column].element.classList.add("merge-above");
+        }
       }
 
       const centre = (columnCount - 1) / 2;
@@ -454,7 +467,7 @@ export function InteractiveGrid({
       clearNarrowArcShift();
       container.replaceChildren();
     };
-  }, [dissolveRows, dissolveMinWidth, keepEdgeRow, arc]);
+  }, [dissolveRows, dissolveMinWidth, keepEdgeRow, mergeEdgeRow, arc]);
 
   return <div ref={containerRef} className="interactive-grid" aria-hidden />;
 }
