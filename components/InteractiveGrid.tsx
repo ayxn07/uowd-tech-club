@@ -54,12 +54,17 @@ function cellNoise(row: number, column: number) {
 // ARC_DEPTH of the height) fill with the dissolve colour as the section
 // scrolls into view, from the top centre outwards.
 //
+// `dissolveMinWidth`: below this section width there is no chevron, and the
+// grid starts plain under the section above.
+//
 // Both reverse when scrolling back up.
 export function InteractiveGrid({
   dissolveRows = 0,
+  dissolveMinWidth = 0,
   arc = false,
 }: {
   dissolveRows?: number;
+  dissolveMinWidth?: number;
   arc?: boolean;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -88,6 +93,7 @@ export function InteractiveGrid({
       const coverEdge = arc && width < NARROW_ARC_WIDTH ? fitNarrowArc(geometry.offsetY) : undefined;
       if (coverEdge === undefined) clearNarrowArcShift();
       const height = container!.clientHeight;
+      const dissolve = width < dissolveMinWidth ? 0 : dissolveRows;
 
       // Scroll-lock/overlay changes can notify the body observer without
       // changing this grid. Keep the existing cells (and highlights) in place.
@@ -132,7 +138,7 @@ export function InteractiveGrid({
       // the section above. That row takes the previous section's colour for
       // good, so every cell reads as one colour and the patterns below start
       // on a full grid line.
-      const partial = (dissolveRows || arc) && offsetY < -0.5 ? 1 : 0;
+      const partial = (dissolve || arc) && offsetY < -0.5 ? 1 : 0;
       for (let column = 0; column < columnCount * partial; column++) {
         blocks[column].element.classList.add("fill");
       }
@@ -196,7 +202,7 @@ export function InteractiveGrid({
         );
       };
 
-      let bandRows = Math.min(dissolveRows, rowCount - partial);
+      let bandRows = Math.min(dissolve, rowCount - partial);
       let cells = chevron(bandRows);
       while (bandRows > 0 && cells.some(overlapsClear)) {
         bandRows--;
@@ -434,7 +440,7 @@ export function InteractiveGrid({
       clearNarrowArcShift();
       container.replaceChildren();
     };
-  }, [dissolveRows, arc]);
+  }, [dissolveRows, dissolveMinWidth, arc]);
 
   return <div ref={containerRef} className="interactive-grid" aria-hidden />;
 }
