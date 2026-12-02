@@ -960,13 +960,12 @@ html[data-theme="dark"] .utc-gallery-folder:hover .utc-gallery-folder-button {
   background: #ffffff;
 }
 
-html[data-theme="dark"] .utc-gallery-more {
-  background: var(--utc-panel);
-  color: var(--utc-neon);
-}
-
+/* Load more: neon with night type, like the news page's; hover only nudges
+   the arrow. */
+html[data-theme="dark"] .utc-gallery-more,
 html[data-theme="dark"] .utc-gallery-more:hover {
-  background-color: var(--utc-raised);
+  background: var(--utc-neon);
+  color: var(--utc-night);
 }
 
 html[data-theme="dark"] .utc-skeleton {
@@ -1040,14 +1039,6 @@ html[data-theme="dark"] .utc-gallery-folder-front {
   background-image: var(--utc-edge-tr), var(--utc-edge-bl);
   background-position: right top, left bottom;
   background-size: var(--cut) var(--cut);
-  background-repeat: no-repeat;
-  box-shadow: var(--utc-edge-ring);
-}
-
-html[data-theme="dark"] .utc-gallery-more {
-  background-image: var(--utc-edge-tr), var(--utc-edge-bl);
-  background-position: right top, left bottom;
-  background-size: 0.9rem 0.9rem;
   background-repeat: no-repeat;
   box-shadow: var(--utc-edge-ring);
 }
