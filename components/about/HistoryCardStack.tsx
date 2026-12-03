@@ -31,6 +31,7 @@ export function HistoryCardStack() {
           <li
             key={chapter.id}
             className="utc-history-card"
+            data-chapter={chapter.id}
             data-logo-side={index % 2 === 0 ? "left" : "right"}
             data-pending={!chapter.title || undefined}
             aria-labelledby={`utc-chapter-${chapter.id}`}
