@@ -782,11 +782,27 @@
   }
 
   .utc-about-fact {
-    padding: 1.25rem;
+    padding: 1rem;
   }
 
   .utc-about-fact dd > span {
     font-size: 0.75rem;
+  }
+
+  /* Founded and Members: tighter spacing, and the label and caption scale
+     with the screen so each stays on one line in its half-width card. */
+  .utc-about-fact:not(.utc-about-fact-award) dt {
+    font-size: min(0.6875rem, 2.9vw);
+    letter-spacing: 0.02em;
+  }
+
+  .utc-about-fact:not(.utc-about-fact-award) dd {
+    margin-top: 0.5rem;
+  }
+
+  .utc-about-fact:not(.utc-about-fact-award) dd > span {
+    margin-top: 0.5rem;
+    font-size: min(0.75rem, 3.2vw);
   }
 
   .utc-archive-options {
