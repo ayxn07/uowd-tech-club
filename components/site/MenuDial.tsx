@@ -300,7 +300,7 @@ export function MenuDial({
       >
         <circle className="menu-dial__disc" r={radius} />
 
-        {/* Turns with the dial: ticks, page nodes and crosshairs. */}
+        {/* Turns with the dial: ticks and page nodes. */}
         <g transform={`rotate(${rotation})`}>
           {/* Four ticks to a step, the long ones lined up with the pages. */}
           {Array.from({ length: TICK_COUNT + 1 }, (_, index) => {
@@ -318,24 +318,6 @@ export function MenuDial({
                 x2={to.x}
                 y2={to.y}
               />
-            );
-          })}
-          {/* Crosshairs half a step off the pages, faded out while they pass
-              the selected spot so it stays clear. */}
-          {[-2.5, 2.5, -7.5, 7.5].map((steps) => 180 + steps * STEP).map((angle) => {
-            const { x, y } = polar(radius - 40, angle);
-            const fromSelected = Math.abs((((angle + rotation - 180) % 360) + 540) % 360 - 180);
-            return (
-              <g
-                key={angle}
-                className="menu-dial__cross"
-                transform={`translate(${x} ${y})`}
-                style={{ opacity: 0.7 * clamp((fromSelected - STEP) / STEP, 0, 1) }}
-              >
-                <circle r={4.5} />
-                <line x1={-7} x2={7} />
-                <line y1={-7} y2={7} />
-              </g>
             );
           })}
           {LINKS.map(({ href }, index) => {
@@ -379,10 +361,6 @@ export function MenuDial({
           transform={`translate(${-nodeRadius} 0)`}
         />
 
-        {/* In the clear band between the cog and the page nodes. */}
-        <text className="menu-dial__caption" x={-radius * 0.28} y={radius * 0.4} textAnchor="middle">
-          § · NAV
-        </text>
 
         <polygon className="menu-dial__hub" points={octagon(hubSize)} />
       </svg>

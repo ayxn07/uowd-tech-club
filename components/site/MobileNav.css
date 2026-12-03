@@ -156,12 +156,6 @@
   opacity: 0.9;
 }
 
-.menu-dial__cross {
-  fill: none;
-  stroke: var(--dial-ink);
-  stroke-width: 1.25;
-}
-
 .menu-dial__node polygon {
   fill: var(--dial-surface);
   stroke: var(--dial-ink);
@@ -204,21 +198,13 @@
   fill: none;
   stroke: var(--dial-accent);
   stroke-width: 5;
+  stroke-linecap: round;
 }
 
 .menu-dial__marker {
   fill: none;
   stroke: var(--dial-accent);
   stroke-width: 1.5;
-}
-
-.menu-dial__caption {
-  fill: var(--dial-ink);
-  font-family: var(--font-mono);
-  font-size: 8px;
-  font-weight: 500;
-  letter-spacing: 0.25em;
-  opacity: 0.6;
 }
 
 .menu-dial__hub {
