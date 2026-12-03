@@ -617,6 +617,16 @@ body[data-hide-navbar] .site-header {
     display: none;
   }
 
+  /* No thin rule down the story's left edge; its paragraphs justified. */
+  .utc-readme .utc-readme-content {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .utc-readme-content p {
+    text-align: justify;
+  }
+
   .utc-keep ul {
     grid-template-columns: minmax(0, 1fr);
   }
