@@ -329,7 +329,7 @@
     width: auto;
   }
 
-  /* The wide first logo reads smaller than the round ones at the same cap. */
+  /* The first logo is shown a little larger than the others. */
   .utc-history-card[data-chapter="2022-2023"] .utc-history-logo img {
     max-width: min(100%, 11rem);
     max-height: 6rem;

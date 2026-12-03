@@ -4,16 +4,11 @@
   "logos": [
     {
       "year": "2022-2023",
-      "filename": "utc-logo-2022-2023.png",
-      "width": 247,
-      "height": 133,
-      "source": "word/media/image1.png",
-      "sourceSha256": "6d3f7264f12806723d7c83a2648c48bdfc29ff94bd04a803f32ccb8793c8e906",
-      "documentCrop": {
-        "l": 0.09462,
-        "r": 0.02222,
-        "b": 0.26222
-      },
+      "filename": "utc-logo-2022-2023-square.png",
+      "width": 400,
+      "height": 400,
+      "source": "Replacement logo supplied by the club on 2026-12-03 (JPEG), converted to RGBA PNG without resizing",
+      "sourceSha256": "8b40913b4117767f2abf0c63c117fae38b42891b4ba70186bb986f803df34727",
       "documentShape": "rect"
     },
     {

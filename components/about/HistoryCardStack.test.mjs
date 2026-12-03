@@ -30,7 +30,8 @@ test("four sourced years retain their correct original logo assets and document 
     assert.equal(source.documentShape, index === 0 ? "rect" : "ellipse");
     assert.match(source.sourceSha256, /^[0-9a-f]{64}$/);
   }
-  assert.equal(HISTORY_CHAPTERS[0].logo.height, 133, "The first logo must not include the stray banner below Word's crop");
+  assert.equal(HISTORY_CHAPTERS[0].logo.height, 400, "The first logo is the club-supplied 400px square replacement");
+  assert.ok("cutCorners" in HISTORY_CHAPTERS[0].logo, "The replacement first logo keeps the card's corner cut");
 });
 
 test("the current year is the fifth card, shaped like the others, with no invented footer", () => {

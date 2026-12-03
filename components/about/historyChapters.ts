@@ -1,5 +1,6 @@
 // Summarised from The Document (1).docx. Logo assets retain the document's
-// original pixels, crop rectangles and circular masks (see provenance.json).
+// original pixels, crop rectangles and circular masks, except the 2022–2023
+// logo, which was replaced with a club-supplied square (see provenance.json).
 export const HISTORY_CHAPTERS = [
   {
     id: "2022-2023",
@@ -14,7 +15,7 @@ export const HISTORY_CHAPTERS = [
     membership: "~10 students",
     membershipNote: "Estimated membership",
     milestone: "An idea becomes a community",
-    logo: { src: "/images/about/history/utc-logo-2022-2023.png", width: 247, height: 133, cutCorners: true },
+    logo: { src: "/images/about/history/utc-logo-2022-2023-square.png", width: 400, height: 400, cutCorners: true },
   },
   {
     id: "2023-2024",
