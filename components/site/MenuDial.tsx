@@ -223,10 +223,16 @@ export function MenuDial({
   const { width, radius, cx, cy, labelRadius } = dialGeometry(viewport);
   const selected = clamp(Math.round(position), 0, LAST);
   const rotation = position * STEP;
-  // Rim, page nodes, cog and hub, with clear space between each.
+  // Rim, page nodes, cog and hub, with clear space between each. The cog is
+  // sized so the page nodes sit midway between it and the rim: the gap from a
+  // node out to the tips of the long ticks matches the gap in to the tips of
+  // the cog's teeth. The hub keeps its proportion to the cog.
   const nodeRadius = radius * 0.68;
-  const cogRadius = radius * 0.34;
-  const hubSize = radius * 0.3;
+  const nodeHalf = 7.5;
+  const toothHeight = 7;
+  const gap = radius - 18 - (nodeRadius + nodeHalf);
+  const cogRadius = nodeRadius - nodeHalf - gap - toothHeight;
+  const hubSize = cogRadius * (0.3 / 0.34);
   const size = radius * 2 + 16;
 
   function onPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
@@ -363,7 +369,7 @@ export function MenuDial({
                 data-selected={index === selected ? "" : undefined}
                 transform={`translate(${x} ${y}) rotate(${-rotation})`}
               >
-                <polygon points={octagon(15)} />
+                <polygon points={octagon(nodeHalf * 2)} />
                 <rect x={-2} y={-2} width={4} height={4} />
               </g>
             );
@@ -375,7 +381,7 @@ export function MenuDial({
         <path
           className="menu-dial__cog"
           transform={`rotate(${-rotation * 0.6})`}
-          d={cogPath(cogRadius, 7, 24)}
+          d={cogPath(cogRadius, toothHeight, 24)}
         />
         <circle className="menu-dial__ring" r={cogRadius - 9} />
 
