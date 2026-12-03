@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { InteractiveGrid } from "@/components/InteractiveGrid";
 import { HistoryCalendar } from "@/components/about/HistoryCalendar";
 import { AwardTrophy } from "@/components/about/AwardTrophy";
@@ -8,10 +9,11 @@ import "@/components/about/AboutPage.css";
 import "@/components/about/AboutStudentHighlight.css";
 import "@/components/about/HistoryCardStack.css";
 
-export const metadata: Metadata = {
-  title: "About | UOWD Tech Club",
+export const metadata: Metadata = pageMetadata({
+  title: "About",
   description: "Built by students, shaped by doing. Explore UOWD Tech Club’s story, milestones and event archive from 2022 to 2026.",
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

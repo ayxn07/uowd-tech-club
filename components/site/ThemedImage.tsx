@@ -4,18 +4,18 @@ import Image, { type ImageProps } from "next/image";
 // same photo with its blue cast graded to night greys and neon highlights.
 // Skin tones are left untouched, so faces look the same in both themes.
 const DARK_COPIES = new Set([
-  "/images/hero/utc-hero-community.png",
-  "/images/hero/utc-hero-hackathon.png",
-  "/images/hero/utc-hero-pitch.png",
-  "/images/hero/utc-hero-workshop-v2.png",
-  "/images/about/utc-about-lab.png",
-  "/images/about/archive/utc-archive-ai-portrait.webp",
-  "/images/about/archive/utc-archive-community-portrait.webp",
-  "/images/about/archive/utc-archive-cybersecurity-portrait.webp",
-  "/images/about/archive/utc-archive-design-portrait.webp",
-  "/images/about/archive/utc-archive-engineering-portrait.webp",
-  "/images/about/archive/utc-archive-industry-portrait.webp",
-  "/images/about/archive/utc-archive-programming-portrait.webp",
+  "/images/hero/utc-hero-community.avif",
+  "/images/hero/utc-hero-hackathon.avif",
+  "/images/hero/utc-hero-pitch.avif",
+  "/images/hero/utc-hero-workshop-v2.avif",
+  "/images/about/utc-about-lab.avif",
+  "/images/about/archive/utc-archive-ai-portrait.avif",
+  "/images/about/archive/utc-archive-community-portrait.avif",
+  "/images/about/archive/utc-archive-cybersecurity-portrait.avif",
+  "/images/about/archive/utc-archive-design-portrait.avif",
+  "/images/about/archive/utc-archive-engineering-portrait.avif",
+  "/images/about/archive/utc-archive-industry-portrait.avif",
+  "/images/about/archive/utc-archive-programming-portrait.avif",
 ]);
 
 export function darkCopy(src: string) {

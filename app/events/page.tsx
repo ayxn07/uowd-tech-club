@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 /* import Image from "next/image";
 import Link from "next/link";
 import { EventCollection } from "@/components/events/EventCollection";
@@ -7,10 +8,11 @@ import { EVENTS, formatEventDate } from "@/components/events/eventData"; */
 import { InteractiveGrid } from "@/components/InteractiveGrid";
 import { EventDeck } from "@/components/events/EventDeck";
 
-export const metadata: Metadata = {
-  title: "Events | UOWD Tech Club",
+export const metadata: Metadata = pageMetadata({
+  title: "Events",
   description: "Explore UOWD Tech Club workshops. Find your next session in development, AI and machine learning.",
-};
+  path: "/events",
+});
 
 export default function EventsPage() {
   // const featured = EVENTS[0];
@@ -36,7 +38,7 @@ export default function EventsPage() {
 
         <section className="utc-events-feature" aria-labelledby="utc-events-feature-title">
           <div className="utc-events-feature-art">
-            <Image src={`/images/events/${featured.slug}.png`} alt="Vibe Coding workshop poster with a laptop illustration" fill sizes="(max-width: 700px) 90vw, 38vw" priority />
+            <Image src={`/images/events/${featured.slug}.avif`} alt="Vibe Coding workshop poster with a laptop illustration" fill sizes="(max-width: 700px) 90vw, 38vw" priority />
           </div>
           <div className="utc-events-feature-copy">
             <div className="utc-events-feature-topline">

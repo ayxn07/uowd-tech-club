@@ -182,14 +182,14 @@ test("single-event dates use category portraits while every shared date keeps th
           assert.equal(image.props.fill, true);
           assert.equal(image.props.width, undefined);
           assert.equal(image.props.height, undefined);
-          assert.match(image.props.src, /^\/images\/about\/archive\/utc-archive-\w+-portrait\.webp$/);
+          assert.match(image.props.src, /^\/images\/about\/archive\/utc-archive-\w+-portrait\.avif$/);
           assert.equal(controls, undefined);
           portraits.add(image.props.src);
         } else {
           sharedDates.add(event.date);
           assert.equal(panel.props["data-single-event"], undefined);
           assert.equal(figure.props["data-portrait"], undefined);
-          assert.equal(image.props.src, "/images/hero/utc-hero-hackathon.png");
+          assert.equal(image.props.src, "/images/hero/utc-hero-hackathon.avif");
           assert.equal(image.props.width, 1672);
           assert.equal(image.props.height, 941);
           assert.equal(image.props.fill, undefined);
@@ -203,8 +203,7 @@ test("single-event dates use category portraits while every shared date keeps th
   assert.equal(sharedDates.size, 5);
   for (const src of portraits) {
     const file = readFileSync(new URL(`../../public${src}`, import.meta.url));
-    assert.equal(file.toString("ascii", 0, 4), "RIFF");
-    assert.equal(file.toString("ascii", 8, 12), "WEBP");
+    assert.equal(file.toString("ascii", 4, 12), "ftypavif");
     assert.ok(file.length < 200_000, `Portrait should be web-optimised: ${src}`);
   }
 });
@@ -250,7 +249,7 @@ test("empty months display an honest empty state and only the archive's ends dis
   assert.equal(text(nodes.find(({ props }) => props.id === "utc-archive-event-title")), "A quieter chapter.");
   assert.match(text(nodes.find(({ props }) => props.className === "utc-archive-event-description")), /Not every month has a recorded event/);
   assert.equal(nodes.find(({ props }) => props.id === "utc-archive-event").props["data-single-event"], undefined);
-  assert.equal(nodes.find(({ props }) => props.className === "utc-archive-community-image").props.children.props.src, "/images/hero/utc-hero-hackathon.png");
+  assert.equal(nodes.find(({ props }) => props.className === "utc-archive-community-image").props.children.props.src, "/images/hero/utc-hero-hackathon.avif");
 
   nodes.find(({ type }) => type === "select").props.onChange({ target: { value: "2024-08" } });
   nodes = render();

@@ -20,7 +20,7 @@ function MiniTicket({ event }: { event: ClubEvent }) {
     <span className="utc-marquee-ticket">
       <span className="utc-marquee-stub">
         <Image
-          src={`/images/events/posters/${event.slug}.webp`}
+          src={`/images/events/posters/${event.slug}.avif`}
           alt=""
           width={900}
           height={1350}

@@ -108,7 +108,7 @@ export function UpNext() {
             >
               <div className="upnext-frame">
                 <Image
-                  src={`/images/events/${event.slug}.png`}
+                  src={`/images/events/${event.slug}.avif`}
                   alt=""
                   fill
                   sizes="(max-width: 1100px) 16rem, 25vw"

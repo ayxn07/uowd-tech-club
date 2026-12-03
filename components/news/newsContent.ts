@@ -19,7 +19,7 @@ export const FEATURED_STORY = {
   readTime: "5 min read",
   href: "/about#club-history",
   photo: {
-    src: "/images/hero/utc-hero-pitch.png",
+    src: "/images/hero/utc-hero-pitch.avif",
     alt: "A student team pitches their hackathon project on stage with a laptop and a prototype",
     position: "68% 40%",
   } satisfies NewsPhoto,
@@ -37,7 +37,7 @@ export const RECAP_STORY = {
   title: "Git & GitHub: branches, commits and pull requests",
   href: "/events",
   photo: {
-    src: "/images/hero/utc-hero-workshop-v2.png",
+    src: "/images/hero/utc-hero-workshop-v2.avif",
     alt: "A student leads a coding workshop in front of a screen of code while members follow on laptops",
     position: "center 40%",
   } satisfies NewsPhoto,
@@ -90,7 +90,7 @@ export const MORE_STORIES: readonly NewsStory[] = [
     date: "2026-11-25",
     readTime: "4 min read",
     photo: {
-      src: "/images/about/archive/utc-archive-programming-portrait.webp",
+      src: "/images/about/archive/utc-archive-programming-portrait.avif",
       alt: "Two students work through code on a laptop while a third leans in to help",
       position: "center 60%",
     },
@@ -103,7 +103,7 @@ export const MORE_STORIES: readonly NewsStory[] = [
     date: "2026-11-18",
     readTime: "4 min read",
     photo: {
-      src: "/images/about/archive/utc-archive-ai-portrait.webp",
+      src: "/images/about/archive/utc-archive-ai-portrait.avif",
       alt: "A student points at a screen of AI visuals while teammates follow on a laptop",
       position: "center 45%",
     },
@@ -116,7 +116,7 @@ export const MORE_STORIES: readonly NewsStory[] = [
     date: "2026-06-22",
     readTime: "5 min read",
     photo: {
-      src: "/images/about/archive/utc-archive-cybersecurity-portrait.webp",
+      src: "/images/about/archive/utc-archive-cybersecurity-portrait.avif",
       alt: "Students crowd around a laptop during a cybersecurity challenge",
       position: "center 55%",
     },
@@ -129,7 +129,7 @@ export const MORE_STORIES: readonly NewsStory[] = [
     date: "2026-06-10",
     readTime: "4 min read",
     photo: {
-      src: "/images/hero/utc-hero-workshop-v2.png",
+      src: "/images/hero/utc-hero-workshop-v2.avif",
       alt: "A student presents code on a large screen to members working on laptops",
       position: "30% 40%",
     },
@@ -142,7 +142,7 @@ export const MORE_STORIES: readonly NewsStory[] = [
     date: "2026-06-08",
     readTime: "5 min read",
     photo: {
-      src: "/images/about/archive/utc-archive-industry-portrait.webp",
+      src: "/images/about/archive/utc-archive-industry-portrait.avif",
       alt: "A student shows a teammate a tablet beside a drone and robot kits",
       position: "center 35%",
     },
@@ -155,7 +155,7 @@ export const MORE_STORIES: readonly NewsStory[] = [
     date: "2026-05-07",
     readTime: "3 min read",
     photo: {
-      src: "/images/about/archive/utc-archive-design-portrait.webp",
+      src: "/images/about/archive/utc-archive-design-portrait.avif",
       alt: "Two students study a large screen of interface sketches, one taking notes",
       position: "center 55%",
     },
@@ -168,7 +168,7 @@ export const MORE_STORIES: readonly NewsStory[] = [
     date: "2026-02-12",
     readTime: "3 min read",
     photo: {
-      src: "/images/hero/utc-hero-community.png",
+      src: "/images/hero/utc-hero-community.avif",
       alt: "Club members gather around phones and a laptop at an outdoor table in the evening",
       position: "center 40%",
     },
@@ -181,7 +181,7 @@ export const MORE_STORIES: readonly NewsStory[] = [
     date: "2026-02-11",
     readTime: "4 min read",
     photo: {
-      src: "/images/hero/utc-hero-hackathon.png",
+      src: "/images/hero/utc-hero-hackathon.avif",
       alt: "Students point at a monitor while building a project with a robot kit on the desk",
       position: "center 40%",
     },
@@ -194,7 +194,7 @@ export const MORE_STORIES: readonly NewsStory[] = [
     date: "2026-01-20",
     readTime: "3 min read",
     photo: {
-      src: "/images/about/archive/utc-archive-community-portrait.webp",
+      src: "/images/about/archive/utc-archive-community-portrait.avif",
       alt: "Students talk through an idea around a table of laptops and notebooks",
       position: "center 60%",
     },

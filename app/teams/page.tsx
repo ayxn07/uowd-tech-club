@@ -1,4 +1,5 @@
 ﻿import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { preload } from "react-dom";
 import { InteractiveGrid } from "@/components/InteractiveGrid";
 import { TeamsHeading } from "@/components/teams/TeamsHeading";
@@ -28,14 +29,16 @@ const CUTOUT_WIDTHS = [960, 1440, 1920, 2560, 3200, 3840];
 // Mirrors .utc-teams-cutout's width in teams.css.
 const CUTOUT_SIZES = "(max-width: 700px) 100vw, min(calc(max(calc(100vh - 3.75rem), 50.12vw) * 1.1093), 96vw)";
 
-export const metadata: Metadata = {
-  title: "Teams | UOWD Tech Club",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Teams",
+  description: "Meet the UOWD Tech Club 2026–27 team: the board and the AI, programming, cybersecurity, projects, research, media and events teams.",
+  path: "/teams",
+});
 
 export default function TeamsPage() {
   // The backdrop is a CSS background, which the browser would otherwise only
   // find after the stylesheet loads. Fetch it alongside the HTML instead.
-  preload("/images/teams/teams-panorama-backdrop.webp", { as: "image", fetchPriority: "high" });
+  preload("/images/teams/teams-panorama-backdrop.avif", { as: "image", fetchPriority: "high" });
   return (
     <main className="utc-teams">
       {/* The navbar only shows over the hero; it stays hidden for the sections below. */}
@@ -49,8 +52,8 @@ export default function TeamsPage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           className="utc-teams-cutout"
-          src={`${CUTOUT}-1920.webp`}
-          srcSet={CUTOUT_WIDTHS.map((width) => `${CUTOUT}-${width}.webp ${width}w`).join(", ")}
+          src={`${CUTOUT}-1920.avif`}
+          srcSet={CUTOUT_WIDTHS.map((width) => `${CUTOUT}-${width}.avif ${width}w`).join(", ")}
           sizes={CUTOUT_SIZES}
           alt="The fourteen members of the 2026–27 UOWD Tech Club team."
           width={6000}

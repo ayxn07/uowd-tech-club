@@ -93,7 +93,7 @@ export function NewsHero() {
             {BOARD.members.map((member) => (
               <li key={member.slug} title={`${member.name}, ${member.role}`}>
                 <ThemedImage
-                  src={`/images/teams/core/cards/${member.slug}-v4.png`}
+                  src={`/images/teams/core/cards/${member.slug}-v4.avif`}
                   alt={`${member.name}, ${member.role}`}
                   fill
                   sizes="96px"

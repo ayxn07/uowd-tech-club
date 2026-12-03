@@ -67,7 +67,7 @@ function NoteMarks({ slug, arrow, note, text, className }: {
   return (
     <g className={className}>
       <image
-        href={`/images/teams/core/arrows/${arrow.art ?? slug}-${CARD_ART_VERSION}.png`}
+        href={`/images/teams/core/arrows/${arrow.art ?? slug}-${CARD_ART_VERSION}.avif`}
         x={arrow.x}
         y={arrow.y}
         width={arrow.w}
@@ -121,7 +121,7 @@ export function TeamBoard({ id, heading, board, members, cardDir, cardVersion = 
             <div className="utc-core-team-card">
               <Image
                 className="theme-light-only"
-                src={`${cardDir}/${slug}-${cardVersion}.png`}
+                src={`${cardDir}/${slug}-${cardVersion}.avif`}
                 alt={`${name}, ${role}`}
                 width={card.w * 2}
                 height={card.h * 2}
@@ -130,7 +130,7 @@ export function TeamBoard({ id, heading, board, members, cardDir, cardVersion = 
               {/* The same card with neon tape and label, for the dark theme. */}
               <Image
                 className="theme-dark-only"
-                src={`${cardDir}/${slug}-${cardVersion}-dark.png`}
+                src={`${cardDir}/${slug}-${cardVersion}-dark.avif`}
                 alt={`${name}, ${role}`}
                 width={card.w * 2}
                 height={card.h * 2}

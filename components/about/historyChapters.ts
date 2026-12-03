@@ -15,7 +15,7 @@ export const HISTORY_CHAPTERS = [
     membership: "~10 students",
     membershipNote: "Estimated membership",
     milestone: "An idea becomes a community",
-    logo: { src: "/images/about/history/utc-logo-2022-2023-square.png", width: 400, height: 400, cutCorners: true },
+    logo: { src: "/images/about/history/utc-logo-2022-2023-square.avif", width: 400, height: 400, cutCorners: true },
   },
   {
     id: "2023-2024",
@@ -30,7 +30,7 @@ export const HISTORY_CHAPTERS = [
     membership: "20–30 students",
     membershipNote: "Recorded membership",
     milestone: "New leadership. New possibilities.",
-    logo: { src: "/images/about/history/utc-logo-2023-2024.png", width: 181, height: 179 },
+    logo: { src: "/images/about/history/utc-logo-2023-2024.avif", width: 181, height: 179 },
   },
   {
     id: "2024-2025",
@@ -45,7 +45,7 @@ export const HISTORY_CHAPTERS = [
     membership: "50 students",
     membershipNote: "Recorded membership",
     milestone: "Club of the Year / 2024–25",
-    logo: { src: "/images/about/history/utc-logo-2024-2025.png", width: 176, height: 175 },
+    logo: { src: "/images/about/history/utc-logo-2024-2025.avif", width: 176, height: 175 },
   },
   {
     id: "2025-2026",
@@ -60,7 +60,7 @@ export const HISTORY_CHAPTERS = [
     membership: "60 students",
     membershipNote: "Recorded membership",
     milestone: "Best Event + Student Engagement",
-    logo: { src: "/images/about/history/utc-logo-2025-2026.png", width: 203, height: 202 },
+    logo: { src: "/images/about/history/utc-logo-2025-2026.avif", width: 203, height: 202 },
   },
   {
     // No membership figure or milestone was supplied, so the card has no footer.
@@ -76,6 +76,6 @@ export const HISTORY_CHAPTERS = [
     membership: "",
     membershipNote: "",
     milestone: "",
-    logo: { src: "/images/about/history/utc-logo-2026-present.png", width: 1254, height: 1254, cutCorners: true, scale: 0.92 },
+    logo: { src: "/images/about/history/utc-logo-2026-present.avif", width: 1254, height: 1254, cutCorners: true, scale: 0.92 },
   },
 ] as const;

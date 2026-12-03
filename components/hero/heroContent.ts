@@ -14,7 +14,7 @@ type HeroContent = {
 };
 
 const hackathon: HeroPhoto = {
-  src: "/images/hero/utc-hero-hackathon.png",
+  src: "/images/hero/utc-hero-hackathon.avif",
   alt: "Students at a UOWD Tech Club hackathon gathered around laptops and a monitor of code",
   width: 1672,
   height: 941,
@@ -22,7 +22,7 @@ const hackathon: HeroPhoto = {
 };
 
 const workshop: HeroPhoto = {
-  src: "/images/hero/utc-hero-workshop-v2.png",
+  src: "/images/hero/utc-hero-workshop-v2.avif",
   alt: "A student leads a coding workshop in front of a screen of code while members follow on laptops",
   width: 1672,
   height: 941,
@@ -30,7 +30,7 @@ const workshop: HeroPhoto = {
 };
 
 const pitch: HeroPhoto = {
-  src: "/images/hero/utc-hero-pitch.png",
+  src: "/images/hero/utc-hero-pitch.avif",
   alt: "A student team pitches their hackathon project on stage with a laptop and a prototype",
   width: 1536,
   height: 1024,
@@ -38,7 +38,7 @@ const pitch: HeroPhoto = {
 };
 
 const community: HeroPhoto = {
-  src: "/images/hero/utc-hero-community.png",
+  src: "/images/hero/utc-hero-community.avif",
   alt: "Club members laughing around a table with laptops, coffee and an app wireframe sketch",
   width: 1536,
   height: 1024,

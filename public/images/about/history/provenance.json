@@ -4,7 +4,7 @@
   "logos": [
     {
       "year": "2022-2023",
-      "filename": "utc-logo-2022-2023-square.png",
+      "filename": "utc-logo-2022-2023-square.avif",
       "width": 400,
       "height": 400,
       "source": "Replacement logo supplied by the club on 2026-12-03 (JPEG), converted to RGBA PNG without resizing",
@@ -13,7 +13,7 @@
     },
     {
       "year": "2023-2024",
-      "filename": "utc-logo-2023-2024.png",
+      "filename": "utc-logo-2023-2024.avif",
       "width": 181,
       "height": 179,
       "source": "word/media/image2.jpeg",
@@ -28,7 +28,7 @@
     },
     {
       "year": "2024-2025",
-      "filename": "utc-logo-2024-2025.png",
+      "filename": "utc-logo-2024-2025.avif",
       "width": 176,
       "height": 175,
       "source": "word/media/image3.jpeg",
@@ -43,7 +43,7 @@
     },
     {
       "year": "2025-2026",
-      "filename": "utc-logo-2025-2026.png",
+      "filename": "utc-logo-2025-2026.avif",
       "width": 203,
       "height": 202,
       "source": "word/media/image4.jpeg",
@@ -56,5 +56,6 @@
       },
       "documentShape": "ellipse"
     }
-  ]
+  ],
+  "delivery": "Served as AVIF (sharp, quality 70, 4:4:4 chroma), converted from the PNG files described here; the PNGs remain in git history."
 }

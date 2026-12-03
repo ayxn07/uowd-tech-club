@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/events/[slug]">):
   const { slug } = await params;
   const event = EVENTS.find((item) => item.slug === slug);
   if (!event) notFound();
-  return { title: `${event.title} | UOWD Tech Club`, description: event.summary };
+  return pageMetadata({ title: event.title, description: event.summary, path: `/events/${event.slug}` });
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -57,7 +58,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
           <EventTicket slug={event.slug} title={event.title} registerUrl={event.registerUrl} style={fit}>
             <div className="utc-ticket-stub">
               <PosterZoom
-                src={`/images/events/posters/${event.slug}.webp`}
+                src={`/images/events/posters/${event.slug}.avif`}
                 alt={`${event.title} ${event.type.toLowerCase()} poster`}
                 width={900}
                 height={1350}

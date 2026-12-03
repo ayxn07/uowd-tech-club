@@ -4,10 +4,10 @@ import { useRef } from "react";
 import StickerPeel from "@/components/StickerPeel";
 
 export const FOOTER_STICKERS = {
-  linkedin: "/images/stickers/linkedin.png",
-  instagram: "/images/stickers/instagram.png",
-  email: "/images/stickers/gmail.png",
-  github: "/images/stickers/github.png",
+  linkedin: "/images/stickers/linkedin.avif",
+  instagram: "/images/stickers/instagram.avif",
+  email: "/images/stickers/gmail.avif",
+  github: "/images/stickers/github.avif",
 } as const;
 
 export type FooterStickerId = keyof typeof FOOTER_STICKERS;

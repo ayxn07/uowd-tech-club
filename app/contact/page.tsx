@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import { InteractiveGrid } from "@/components/InteractiveGrid";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { CONTACT_FAQ } from "@/components/contact/contactContent";
 import "@/components/contact/ContactPage.css";
 
-export const metadata: Metadata = {
-  title: "Contact | UOWD Tech Club",
+export const metadata: Metadata = pageMetadata({
+  title: "Contact",
   description: "Get in touch with UOWD Tech Club: joining, partnerships, sponsorships and event ideas.",
-};
+  path: "/contact",
+});
 
 const HERO_ALT = "UOWD students gathered around a table on campus at dusk, laughing over a phone, laptops and app sketches.";
 
@@ -24,7 +26,7 @@ export default function ContactPage() {
             theme never fetches it. */}
         <Image
           className="utc-contact-photo theme-light-only"
-          src="/images/contact/utc-contact-banner-wide.webp"
+          src="/images/contact/utc-contact-banner-wide.avif"
           alt={HERO_ALT}
           fill
           sizes="100vw"
@@ -33,7 +35,7 @@ export default function ContactPage() {
         />
         <Image
           className="utc-contact-photo theme-dark-only"
-          src="/images/contact/utc-contact-banner-wide-dark.webp"
+          src="/images/contact/utc-contact-banner-wide-dark.avif"
           alt={HERO_ALT}
           fill
           sizes="100vw"

@@ -57,7 +57,7 @@ export function About() {
             <div className="chamfer absolute inset-0 bg-cobalt" />
             <div className="chamfer chamfer-inner absolute inset-[6px]">
               <ThemedImage
-                src="/images/about/utc-about-lab.png"
+                src="/images/about/utc-about-lab.avif"
                 alt="Club members working together on a laptop and a robot car kit in a campus lab"
                 fill
                 sizes="50vw"

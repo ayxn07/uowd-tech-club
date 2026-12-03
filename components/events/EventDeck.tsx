@@ -250,7 +250,7 @@ export function EventDeck() {
               >
                 <div className="utc-reel-poster">
                   <Image
-                    src={`/images/events/posters/${item.slug}.webp`}
+                    src={`/images/events/posters/${item.slug}.avif`}
                     alt={`${item.title} ${item.type.toLowerCase()} poster`}
                     width={900}
                     height={1200}

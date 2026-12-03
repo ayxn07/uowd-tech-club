@@ -80,7 +80,7 @@ test("the timeline is replaced by five chronological year cards with their suppl
     const position = intro.indexOf(`id="utc-chapter-${id}"`);
     assert.ok(position > previousPosition, `Year ${id} must follow the previous year`);
     previousPosition = position;
-    assert.ok(intro.includes(`utc-logo-${id}.png`));
+    assert.ok(intro.includes(`utc-logo-${id}.avif`));
     assert.ok(intro.includes(`data-logo-side="${index % 2 === 0 ? "left" : "right"}"`));
   }
   assert.equal((intro.match(/<img\b/g) || []).length, 5);
@@ -88,7 +88,7 @@ test("the timeline is replaced by five chronological year cards with their suppl
   const present = intro.match(/<li class="utc-history-card" data-logo-side="left" aria-labelledby="utc-chapter-2026-present"[\s\S]*?<\/li>/)?.[0];
   assert.ok(present);
   assert.ok(present.includes("2026 – PRESENT"));
-  assert.ok(present.includes("utc-logo-2026-present.png"));
+  assert.ok(present.includes("utc-logo-2026-present.avif"));
   assert.ok(present.includes("--history-logo-scale:0.92"));
   assert.ok(present.includes("<h2"));
   assert.ok(!present.includes("utc-history-card-bottom"));
@@ -119,7 +119,7 @@ test("the desktop event card stretches to match the calendar height", () => {
 test("the initial single-event card renders an optimised portrait filling the spare space", () => {
   assert.match(main, /class="utc-archive-event-panel" data-single-event="true"/);
   assert.match(main, /class="utc-archive-community-image" data-portrait="true"/);
-  assert.ok(main.includes("utc-archive-ai-portrait.webp"));
+  assert.ok(main.includes("utc-archive-ai-portrait.avif"));
   assert.match(css, /\.utc-archive-community-image\[data-portrait\]\{[^}]*flex:1/);
   assert.match(css, /\.utc-archive-community-image\[data-portrait\] img\{object-fit:cover\}/);
 });

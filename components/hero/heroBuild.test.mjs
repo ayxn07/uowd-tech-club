@@ -36,7 +36,7 @@ test("the built hero has one accessible heading and retained layers for a smooth
   // Each photo renders twice: the original and its dark-theme copy (ThemedImage).
   assert.equal((hero.match(/<img\b/g) || []).length, HERO_CONTENT.length * 2);
   assert.ok(hero.includes(HERO_CONTENT[0].body.replaceAll("'", "&#x27;")));
-  assert.ok(hero.includes("utc-hero-hackathon.png"));
+  assert.ok(hero.includes("utc-hero-hackathon.avif"));
   assert.ok(!hero.includes("carousel"));
   assert.equal((hero.match(/data-active="true"/g) || []).length, 5, "One label, heading, description and photo (with its dark copy) should start active");
   assert.equal((hero.match(/aria-hidden="true" data-active="true"/g) || []).length, 0);

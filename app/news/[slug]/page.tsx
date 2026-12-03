@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
+import { JsonLd, ORGANIZATION } from "@/lib/JsonLd";
+import { absoluteUrl } from "@/lib/site";
 import { ThemedImage } from "@/components/site/ThemedImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -25,7 +28,13 @@ function findStory(slug: string) {
 export async function generateMetadata({ params }: PageProps<"/news/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const { story } = findStory(slug);
-  return { title: `${story.title} | UOWD Tech Club`, description: story.summary };
+  return pageMetadata({
+    title: story.title,
+    description: story.summary,
+    path: storyHref(story.slug),
+    type: "article",
+    publishedTime: story.date,
+  });
 }
 
 // A story, newest first in MORE_STORIES, `offset` places on from this one.
@@ -80,6 +89,20 @@ export default async function NewsStoryPage({ params }: PageProps<"/news/[slug]"
 
   return (
     <main className="utc-news-page utc-readme-page">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "NewsArticle",
+          headline: story.title,
+          description: story.summary,
+          datePublished: story.date,
+          image: [absoluteUrl(story.photo.src)],
+          url: absoluteUrl(storyHref(story.slug)),
+          mainEntityOfPage: absoluteUrl(storyHref(story.slug)),
+          author: ORGANIZATION,
+          publisher: ORGANIZATION,
+        }}
+      />
       <InteractiveGrid />
       <HideNavbar />
       <div className="utc-news-container">

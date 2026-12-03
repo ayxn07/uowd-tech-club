@@ -22,14 +22,14 @@ const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 // AI-generated category illustrations, not photographs of the archived events.
 const PORTRAIT_IMAGES: Record<string, string> = {
-  AI: "/images/about/archive/utc-archive-ai-portrait.webp",
-  Programming: "/images/about/archive/utc-archive-programming-portrait.webp",
-  Engineering: "/images/about/archive/utc-archive-engineering-portrait.webp",
-  Cybersecurity: "/images/about/archive/utc-archive-cybersecurity-portrait.webp",
-  Design: "/images/about/archive/utc-archive-design-portrait.webp",
-  Industry: "/images/about/archive/utc-archive-industry-portrait.webp",
-  Community: "/images/about/archive/utc-archive-community-portrait.webp",
-  Milestone: "/images/about/archive/utc-archive-community-portrait.webp",
+  AI: "/images/about/archive/utc-archive-ai-portrait.avif",
+  Programming: "/images/about/archive/utc-archive-programming-portrait.avif",
+  Engineering: "/images/about/archive/utc-archive-engineering-portrait.avif",
+  Cybersecurity: "/images/about/archive/utc-archive-cybersecurity-portrait.avif",
+  Design: "/images/about/archive/utc-archive-design-portrait.avif",
+  Industry: "/images/about/archive/utc-archive-industry-portrait.avif",
+  Community: "/images/about/archive/utc-archive-community-portrait.avif",
+  Milestone: "/images/about/archive/utc-archive-community-portrait.avif",
 };
 
 function ViewIcon({ list = false }: { list?: boolean }) {
@@ -57,7 +57,7 @@ export function HistoryCalendar() {
   const usePortrait = sameDayEvents.length === 1;
   const imageSrc = usePortrait && selectedEvent
     ? PORTRAIT_IMAGES[selectedEvent.category] ?? PORTRAIT_IMAGES.Community
-    : "/images/hero/utc-hero-hackathon.png";
+    : "/images/hero/utc-hero-hackathon.avif";
   const term = termForMonth(selection.month);
   const days = calendarDays(selection.month);
   const weeks = Array.from({ length: days.length / 7 }, (_, index) => days.slice(index * 7, index * 7 + 7));

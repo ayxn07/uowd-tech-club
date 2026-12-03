@@ -7,6 +7,17 @@ import { HISTORY_CHAPTERS } from "./historyChapters.ts";
 import * as motion from "./historyStackMotion.ts";
 
 const read = (file) => readFileSync(new URL(file, import.meta.url), "utf8");
+// An AVIF file: its `ftyp` brand, its size from the `ispe` box, and whether it
+// carries an alpha plane (an auxiliary image with the alpha URN).
+const avif = (file) => {
+  const ispe = file.indexOf("ispe");
+  return {
+    brand: file.toString("ascii", 4, 12),
+    width: file.readUInt32BE(ispe + 8),
+    height: file.readUInt32BE(ispe + 12),
+    alpha: file.includes("urn:mpeg:mpegB:cicp:systems:auxiliary:alpha"),
+  };
+};
 const compile = (file) => ts.transpileModule(read(file), {
   compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.CommonJS, esModuleInterop: true },
 }).outputText;
@@ -19,11 +30,11 @@ test("four sourced years retain their correct original logo assets and document 
   const provenance = JSON.parse(read("../../public/images/about/history/provenance.json"));
   assert.equal(provenance.document, "The Document (1).docx");
   for (const [index, chapter] of HISTORY_CHAPTERS.slice(0, 4).entries()) {
-    const file = readFileSync(new URL(`../../public${chapter.logo.src}`, import.meta.url));
-    assert.equal(file.subarray(1, 4).toString(), "PNG");
-    assert.equal(file.readUInt32BE(16), chapter.logo.width);
-    assert.equal(file.readUInt32BE(20), chapter.logo.height);
-    assert.equal(file[25], 6, "RGBA preserves the document's transparent ellipse masks");
+    const file = avif(readFileSync(new URL(`../../public${chapter.logo.src}`, import.meta.url)));
+    assert.equal(file.brand, "ftypavif");
+    assert.equal(file.width, chapter.logo.width);
+    assert.equal(file.height, chapter.logo.height);
+    assert.ok(file.alpha, "An alpha plane preserves the document's transparent ellipse masks");
     const source = provenance.logos[index];
     assert.equal(source.year, chapter.id);
     assert.equal(source.filename, chapter.logo.src.split("/").at(-1));
@@ -46,10 +57,10 @@ test("the current year is the fifth card, shaped like the others, with no invent
   assert.equal(chapter.membership, "", "No membership figure was supplied");
   assert.equal(chapter.milestone, "", "No milestone was supplied");
   assert.ok(chapter.logo.scale < 1, "The solid square logo is scaled down to match the round ones");
-  const logo = readFileSync(new URL(`../../public${chapter.logo.src}`, import.meta.url));
-  assert.equal(logo.subarray(1, 4).toString(), "PNG");
-  assert.equal(logo.readUInt32BE(16), 1254);
-  assert.equal(logo.readUInt32BE(20), 1254);
+  const logo = avif(readFileSync(new URL(`../../public${chapter.logo.src}`, import.meta.url)));
+  assert.equal(logo.brand, "ftypavif");
+  assert.equal(logo.width, 1254);
+  assert.equal(logo.height, 1254);
 });
 
 test("the rendered deck alternates logo sides, keeps oldest on top, and contains real text before effects", () => {
