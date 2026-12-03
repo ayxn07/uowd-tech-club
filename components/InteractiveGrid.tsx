@@ -324,10 +324,13 @@ export function InteractiveGrid({
     // line NARROW_ARC_GAP below the data-arc-cover elements, so white type on
     // it stays on cobalt and the links below stay on white. The rows stay on
     // the page lattice, so they line up with the section above; instead the
-    // section's content moves down (by --grid-row-shift, under one cell) to
-    // bring that line to the right place. The block then ends at the same
-    // place on every page. Returns that line's depth, or undefined without
-    // covers.
+    // section's content moves down (by --grid-row-shift) to bring that line
+    // to the right place. The shift is under one cell, plus one more cell if
+    // the covers' content would otherwise start inside the filled part-row at
+    // the top: white type there shows on that row before the block fills in
+    // behind it. Either way the content then sits the same distance below the
+    // first full grid line, and the block ends at the same place, on every
+    // page. Returns that line's depth, or undefined without covers.
     function fitNarrowArc(latticeOffset: number) {
       const section = container!.parentElement;
       const covers = [...(section?.querySelectorAll<HTMLElement>("[data-arc-cover]") ?? [])];
@@ -336,9 +339,21 @@ export function InteractiveGrid({
       const top = container!.getBoundingClientRect().top;
       const shifted = parseFloat(section.style.getPropertyValue(ROW_SHIFT_PROPERTY)) || 0;
       const bottom = Math.max(...covers.map((cover) => cover.getBoundingClientRect().bottom));
-      // Where the line would fall with no shift.
+      // Measured round the content itself rather than the covers' boxes,
+      // whose padding takes the shift.
+      const contentTop = Math.min(
+        ...covers.map((cover) => {
+          const range = document.createRange();
+          range.selectNodeContents(cover);
+          return range.getBoundingClientRect().top;
+        }),
+      );
+      // Where the line and the content would fall with no shift.
       const edge = bottom - top - shifted + NARROW_ARC_GAP;
-      const shift = (((latticeOffset - edge) % BLOCK_SIZE) + BLOCK_SIZE) % BLOCK_SIZE;
+      const unshiftedTop = contentTop - top - shifted;
+      const partRow = latticeOffset < -0.5 ? BLOCK_SIZE + latticeOffset : 0;
+      let shift = (((latticeOffset - edge) % BLOCK_SIZE) + BLOCK_SIZE) % BLOCK_SIZE;
+      if (unshiftedTop + shift < partRow) shift += BLOCK_SIZE;
       section.style.setProperty(ROW_SHIFT_PROPERTY, `${shift}px`);
       return edge + shift;
     }
