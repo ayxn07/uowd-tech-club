@@ -559,6 +559,75 @@
   .utc-reel-go:hover span {
     transform: translateX(5px);
   }
+
+  /* The projector comes back, above the ticket, turned a quarter clockwise
+     so its lens points down at it; the ticket and its buttons move down. */
+  .utc-reel {
+    --proj-w: clamp(7rem, 30vw, 8.5rem);
+    --stage-gap: 2.25rem;
+  }
+
+  .utc-reel-stage {
+    grid-template-rows: none;
+    row-gap: var(--stage-gap);
+  }
+
+  /* The column's children take their own places in the stage: projector,
+     then ticket, then buttons. */
+  .utc-reel-side {
+    display: contents;
+  }
+
+  .utc-reel-screen {
+    order: 1;
+  }
+
+  .utc-reel-actions {
+    order: 2;
+  }
+
+  /* As tall as the projector is wide once turned, and 170/200 as wide. Its
+     lens (0.045 to 0.345 of the projector's width across once turned) sits
+     centred over the ticket. */
+  .utc-reel-mount {
+    position: relative;
+    z-index: 2;
+    width: calc(var(--proj-w) * 0.85);
+    height: var(--proj-w);
+    margin-left: calc(50% - var(--proj-w) * 0.195);
+  }
+
+  .utc-reel-projector {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    margin: 0;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  /* From the lens, its whole width, down to the ticket, widening to its
+     full width where its cut corners meet its sides: the laptop beam
+     turned on its end. */
+  .utc-reel-beam {
+    display: block;
+    grid-area: 1 / 1 / 2 / 2;
+    top: calc(var(--proj-w) * 0.89);
+    bottom: calc(-1 * (var(--stage-gap) + var(--cut)));
+    left: 0;
+    width: auto;
+    right: 0;
+    background:
+      radial-gradient(circle, rgb(255 255 255 / 0.85) 0 1px, transparent 1.6px) 11px 7px / 29px 37px,
+      radial-gradient(circle, rgb(255 255 255 / 0.6) 0 1px, transparent 1.6px) 3px 21px / 41px 53px,
+      linear-gradient(180deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.16) 65%, rgb(255 255 255 / 0.1));
+    clip-path: polygon(
+      calc(50% - var(--proj-w) * 0.15) 0,
+      calc(50% + var(--proj-w) * 0.15) 0,
+      100% 100%,
+      0 100%
+    );
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

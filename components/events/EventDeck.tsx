@@ -145,9 +145,10 @@ export function EventDeck() {
     >
       <div className="utc-reel-stage">
         {/* The projector at the top, the arrows at the bottom: lined up
-            with the top and bottom of the screen beside them. */}
+            with the top and bottom of the screen beside them. On phones the
+            projector hangs above the screen instead, and the arrows go under it. */}
         <div className="utc-reel-side">
-          <motion.div key={`projector-${visit}`} initial={{ opacity: 0, y: 16 }} animate={shown} transition={{ duration: 0.5, ease: EASE }}>
+          <motion.div key={`projector-${visit}`} className="utc-reel-mount" initial={{ opacity: 0, y: 16 }} animate={shown} transition={{ duration: 0.5, ease: EASE }}>
             <Projector turns={turns + (play ? 1 : 0)} reduced={reduced} />
           </motion.div>
           <motion.div
