@@ -14,7 +14,6 @@ import {
   type PointerEvent as ReactPointerEvent,
   type WheelEvent as ReactWheelEvent,
 } from "react";
-import { UtcChevron } from "@/components/brand/UtcMark";
 import { NAVIGATION_REPLAY_EVENT } from "./motionEvents";
 import { LINKS } from "./NavLinks";
 
@@ -388,14 +387,6 @@ export function MenuDial({
         <polygon className="menu-dial__hub" points={octagon(hubSize)} />
       </svg>
 
-      {/* The logo's chevron on the hub, left of centre so it shows on screen. */}
-      <span
-        className="menu-dial__chevron"
-        style={{ left: cx - hubSize * 0.3, top: cy, height: hubSize * 0.34 }}
-        aria-hidden
-      >
-        <UtcChevron />
-      </span>
 
       <nav aria-label="Main">
         <ul>

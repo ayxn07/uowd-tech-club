@@ -225,26 +225,6 @@
   fill: var(--dial-accent);
 }
 
-.menu-dial__chevron {
-  position: absolute;
-  display: block;
-  color: var(--dial-accent-ink);
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 300ms ease 200ms;
-}
-
-.menu-dial__chevron svg {
-  display: block;
-  width: auto;
-  height: 100%;
-}
-
-.mobile-nav-sheet[data-open] .menu-dial__chevron {
-  opacity: 1;
-}
-
 /* ---- Page labels: right-aligned on a ring just outside the rim --------- */
 
 .menu-dial nav > ul {
@@ -372,7 +352,6 @@ html[data-menu-open] .adaptive-scrollbar {
   .mobile-nav-sheet,
   .mobile-nav-sheet[data-open],
   .menu-dial__face,
-  .menu-dial__chevron,
   .menu-dial nav li,
   .menu-dial__small,
   .menu-dial__big {
