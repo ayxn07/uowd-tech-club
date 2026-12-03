@@ -58,10 +58,11 @@ export function StoryToc({ sections }: { sections: readonly TocSection[] }) {
           title={label}
           onClick={() => setOpen((value) => !value)}
         >
-          {/* A side panel, with a chevron pointing the way it will move. */}
+          {/* A side panel, with a chevron pointing the way it will move; it
+              turns round when the contents close (NewsStory.css). */}
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M3.75 4.75h16.5v14.5H3.75zM9.25 4.75v14.5" />
-            <path d={open ? "m16.5 9-3 3 3 3" : "m13.5 9 3 3-3 3"} />
+            <path className="utc-readme-toc-chevron" d="m16.5 9-3 3 3 3" />
           </svg>
         </button>
       </div>

@@ -227,6 +227,17 @@ body[data-hide-navbar] .site-header {
   stroke-linejoin: miter;
 }
 
+/* The chevron points to close; closed, it turns round about its own centre
+   to point the other way. */
+.utc-readme-toc-chevron {
+  transform-box: view-box;
+  transform-origin: 15px 12px;
+}
+
+.utc-readme-toc[data-closed] .utc-readme-toc-chevron {
+  transform: rotate(180deg);
+}
+
 .utc-readme-toc-title {
   min-width: 0;
   padding-left: 0.25rem;
@@ -623,6 +634,16 @@ body[data-hide-navbar] .site-header {
     transform: rotate(90deg);
   }
 
+  /* The button stays put when the contents close; only the chevron moves,
+     swinging round from up to down and back. */
+  .utc-readme-toc[data-closed] .utc-readme-toc-toggle {
+    margin-right: -0.375rem;
+  }
+
+  .utc-readme-toc-chevron {
+    transition: transform 450ms var(--readme-ease);
+  }
+
   /* No thin rule down the story's left edge; its paragraphs justified. */
   .utc-readme .utc-readme-content {
     padding-left: 0;
@@ -723,7 +744,8 @@ body[data-hide-navbar] .site-header {
   .utc-readme-back svg,
   .utc-keep-link,
   .utc-keep-read svg,
-  .utc-readme-toc a {
+  .utc-readme-toc a,
+  .utc-readme-toc-chevron {
     transition: none;
   }
 }
