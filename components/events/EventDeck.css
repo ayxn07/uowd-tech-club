@@ -207,12 +207,27 @@
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.utc-reel-arrow:first-child:hover svg {
-  transform: translateX(-5px);
+/* Only where there is a pointer to hover with: on touch screens a tapped
+   button keeps :hover until something else is tapped, which left the arrow
+   stuck to one side. There it nudges while pressed and comes back after. */
+@media (hover: hover) {
+  .utc-reel-arrow:first-child:hover svg {
+    transform: translateX(-5px);
+  }
+
+  .utc-reel-arrow:last-child:hover svg {
+    transform: translateX(5px);
+  }
 }
 
-.utc-reel-arrow:last-child:hover svg {
-  transform: translateX(5px);
+@media (hover: none) {
+  .utc-reel-arrow:first-child:active svg {
+    transform: translateX(-5px);
+  }
+
+  .utc-reel-arrow:last-child:active svg {
+    transform: translateX(5px);
+  }
 }
 
 /* The screen: a white ticket with all four corners cut. */
