@@ -148,6 +148,21 @@ export function EventDeck() {
     else if (info.offset.x > 60 || info.velocity.x > 450) go(active - 1);
   }
 
+  // Where the strip scrolls sideways (narrower screens), it follows the
+  // event on screen, its frame slid to the middle. Only once the reel has
+  // moved, so the strip starts at its first frame.
+  const stripRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const strip = stripRef.current;
+    const frame = strip?.children[active] as HTMLElement | undefined;
+    if (!strip || !frame || !moves || strip.scrollWidth <= strip.clientWidth) return;
+    const offset = frame.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+    strip.scrollTo({
+      left: strip.scrollLeft + offset - (strip.clientWidth - frame.offsetWidth) / 2,
+      behavior: reduced ? "auto" : "smooth",
+    });
+  }, [active, moves, reduced]);
+
   const shown = play ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 };
 
   return (
@@ -265,6 +280,7 @@ export function EventDeck() {
       {/* The film strip: a frame per event, in its poster's colours, to pick from. */}
       <motion.div
         key={`strip-${visit}`}
+        ref={stripRef}
         className="utc-reel-strip"
         role="group"
         aria-label="Choose an event"
