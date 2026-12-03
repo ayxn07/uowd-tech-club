@@ -617,6 +617,12 @@ body[data-hide-navbar] .site-header {
     display: none;
   }
 
+  /* It folds up and down here, so the icon turns a quarter: the panel's bar
+     along the top, the chevron pointing up to close and down to open. */
+  .utc-readme-toc-toggle svg {
+    transform: rotate(90deg);
+  }
+
   /* No thin rule down the story's left edge; its paragraphs justified. */
   .utc-readme .utc-readme-content {
     padding-left: 0;
