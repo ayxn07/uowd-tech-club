@@ -315,6 +315,7 @@
   font-family: var(--font-body);
   font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
   line-height: 1.4;
+  text-align: justify;
 }
 
 /* ---- Smaller screens ------------------------------------------------ */
