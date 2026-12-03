@@ -183,9 +183,12 @@
   fill: var(--dial-accent-ink);
 }
 
-.menu-dial__pixel {
-  fill: var(--dial-ink);
-  opacity: 0.55;
+.menu-dial__cog {
+  fill: none;
+  stroke: var(--dial-ink);
+  stroke-width: 1.25;
+  stroke-linejoin: miter;
+  opacity: 0.75;
 }
 
 .menu-dial__ring {

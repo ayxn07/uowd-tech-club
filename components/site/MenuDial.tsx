@@ -68,6 +68,28 @@ function polar(radius: number, angle: number) {
   return { x: radius * Math.cos(rad), y: radius * Math.sin(rad) };
 }
 
+// A closed outline round a circle of `radius` with `teeth` flat-topped teeth
+// of `height`: each step runs along the base, slants up, across the top and
+// slants back down.
+function cogPath(radius: number, height: number, teeth: number) {
+  const period = 360 / teeth;
+  const points: string[] = [];
+  for (let tooth = 0; tooth < teeth; tooth++) {
+    const start = tooth * period;
+    for (const [share, r] of [
+      [0, radius],
+      [0.4, radius],
+      [0.52, radius + height],
+      [0.78, radius + height],
+      [0.9, radius],
+    ] as const) {
+      const { x, y } = polar(r, start + share * period);
+      points.push(`${x.toFixed(2)} ${y.toFixed(2)}`);
+    }
+  }
+  return `M ${points.join(" L ")} Z`;
+}
+
 // The site's 45-degree cut corners, on a square of side `size` centred on 0,0.
 function octagon(size: number) {
   const h = size / 2;
@@ -168,9 +190,9 @@ export function MenuDial({
   const { width, radius, cx, cy, labelRadius } = dialGeometry(viewport);
   const selected = clamp(Math.round(position), 0, LAST);
   const rotation = position * STEP;
-  // Rim, page nodes, pixel ring and hub, with clear space between each.
+  // Rim, page nodes, cog and hub, with clear space between each.
   const nodeRadius = radius * 0.68;
-  const pixelRadius = radius * 0.34;
+  const cogRadius = radius * 0.34;
   const hubSize = radius * 0.3;
   const size = radius * 2 + 16;
 
@@ -333,25 +355,14 @@ export function MenuDial({
           })}
         </g>
 
-        {/* Counter-turning ring of pixel blocks, the logo's square cut. */}
-        <g transform={`rotate(${-rotation * 0.6})`}>
-          {Array.from({ length: 36 }, (_, index) => {
-            const angle = index * 10;
-            const { x, y } = polar(pixelRadius + (index % 3 === 0 ? 7 : 0), angle);
-            return (
-              <rect
-                key={angle}
-                className="menu-dial__pixel"
-                x={x - 3}
-                y={y - 3}
-                width={6}
-                height={6}
-                transform={`rotate(${angle} ${x} ${y})`}
-              />
-            );
-          })}
-        </g>
-        <circle className="menu-dial__ring" r={pixelRadius - 9} />
+        {/* Counter-turning cog: one thin outline round the hub with
+            flat-topped teeth and slanted sides. */}
+        <path
+          className="menu-dial__cog"
+          transform={`rotate(${-rotation * 0.6})`}
+          d={cogPath(cogRadius, 7, 24)}
+        />
+        <circle className="menu-dial__ring" r={cogRadius - 9} />
 
         {/* Fixed: the bracket and ring that mark the selected spot. */}
         <path
@@ -369,7 +380,7 @@ export function MenuDial({
           transform={`translate(${-nodeRadius} 0)`}
         />
 
-        {/* In the clear band between the pixel ring and the page nodes. */}
+        {/* In the clear band between the cog and the page nodes. */}
         <text className="menu-dial__caption" x={-radius * 0.28} y={radius * 0.4} textAnchor="middle">
           § · NAV
         </text>
