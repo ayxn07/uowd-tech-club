@@ -33,6 +33,9 @@
   /* Same 45-degree cut as the header's corners and the logo's u. */
   --news-chip: 1rem;
   display: grid;
+  /* Never wider than the container, so the tiles and the digest share the
+     More stories cards' right edge. */
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(1.75rem, 3vw, 2.5rem);
   padding-block: clamp(2.75rem, 4.5vw, 4.25rem) clamp(3rem, 6vw, 5rem);
 }
@@ -56,10 +59,11 @@
 }
 
 /* "Latest news_" stays on one line: on narrow screens the size is capped by
-   the container's width (the text runs about 6.25em, cursor included). */
+   the container's width (the text runs about 7.06em, cursor included, so
+   7.2 leaves a little room). */
 .utc-news-heading h1 {
   font-family: var(--font-display);
-  font-size: min(clamp(3rem, 7vw, 7rem), (100vw - clamp(2.5rem, 9vw, 10rem)) / 6.6);
+  font-size: min(clamp(3rem, 7vw, 7rem), (100vw - clamp(2.5rem, 9vw, 10rem)) / 7.2);
   white-space: nowrap;
   font-weight: 700;
   line-height: 0.9;
