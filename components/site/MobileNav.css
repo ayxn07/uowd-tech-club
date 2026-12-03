@@ -160,7 +160,6 @@
   fill: none;
   stroke: var(--dial-ink);
   stroke-width: 1.25;
-  opacity: 0.7;
 }
 
 .menu-dial__node polygon {

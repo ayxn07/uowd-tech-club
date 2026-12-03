@@ -19,11 +19,14 @@ import { NAVIGATION_REPLAY_EVENT } from "./motionEvents";
 import { LINKS } from "./NavLinks";
 
 // Degrees between neighbouring pages on the dial.
-const STEP = 14;
+const STEP = 18;
 // How far a label leans towards the hub, as a share of its angle on the dial.
 const LEAN = 0.4;
-// Pages more than this many steps from the selected one are hidden.
-const VISIBLE_STEPS = 4.5;
+// Pages more than this many steps from the selected one are hidden (about
+// 70 degrees either side, so the labels stay clear of the screen's edges).
+const VISIBLE_STEPS = 3.9;
+// Ticks on the rim: four to a step, round the whole dial.
+const TICK_COUNT = Math.floor(360 / (STEP / 4));
 // Time constant of the dial's ease towards its target, in ms.
 const EASE_MS = 90;
 // Drag distance before a press counts as turning the dial rather than a tap.
@@ -165,9 +168,10 @@ export function MenuDial({
   const { width, radius, cx, cy, labelRadius } = dialGeometry(viewport);
   const selected = clamp(Math.round(position), 0, LAST);
   const rotation = position * STEP;
-  const nodeRadius = radius * 0.7;
-  const pixelRadius = radius * 0.42;
-  const hubSize = radius * 0.36;
+  // Rim, page nodes, pixel ring and hub, with clear space between each.
+  const nodeRadius = radius * 0.68;
+  const pixelRadius = radius * 0.34;
+  const hubSize = radius * 0.3;
   const size = radius * 2 + 16;
 
   function onPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
@@ -278,8 +282,8 @@ export function MenuDial({
         {/* Turns with the dial: ticks, page nodes and crosshairs. */}
         <g transform={`rotate(${rotation})`}>
           {/* Four ticks to a step, the long ones lined up with the pages. */}
-          {Array.from({ length: 103 }, (_, index) => {
-            const step = index - 51;
+          {Array.from({ length: TICK_COUNT + 1 }, (_, index) => {
+            const step = index - TICK_COUNT / 2;
             const angle = 180 - (step * STEP) / 4;
             const major = step % 4 === 0;
             const from = polar(radius - 6, angle);
@@ -295,10 +299,18 @@ export function MenuDial({
               />
             );
           })}
-          {[120, 240, 300, 60].map((angle) => {
-            const { x, y } = polar(radius - 30, angle);
+          {/* Crosshairs half a step off the pages, faded out while they pass
+              the selected spot so it stays clear. */}
+          {[-2.5, 2.5, -7.5, 7.5].map((steps) => 180 + steps * STEP).map((angle) => {
+            const { x, y } = polar(radius - 40, angle);
+            const fromSelected = Math.abs((((angle + rotation - 180) % 360) + 540) % 360 - 180);
             return (
-              <g key={angle} className="menu-dial__cross" transform={`translate(${x} ${y})`}>
+              <g
+                key={angle}
+                className="menu-dial__cross"
+                transform={`translate(${x} ${y})`}
+                style={{ opacity: 0.7 * clamp((fromSelected - STEP) / STEP, 0, 1) }}
+              >
                 <circle r={4.5} />
                 <line x1={-7} x2={7} />
                 <line y1={-7} y2={7} />
@@ -357,8 +369,8 @@ export function MenuDial({
           transform={`translate(${-nodeRadius} 0)`}
         />
 
-        {/* Inside the inner ring, where the turning nodes never pass. */}
-        <text className="menu-dial__caption" x={-radius * 0.2} y={radius * 0.29} textAnchor="middle">
+        {/* In the clear band between the pixel ring and the page nodes. */}
+        <text className="menu-dial__caption" x={-radius * 0.28} y={radius * 0.4} textAnchor="middle">
           § · NAV
         </text>
 
