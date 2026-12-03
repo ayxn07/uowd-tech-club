@@ -73,114 +73,289 @@
 }
 
 /* Sits just under the navbar (z-index 80), so the navbar's chipped corners
-   show the sheet rather than the page. */
+   show the sheet rather than the page. The page shows through it, frosted,
+   with the grid drawn over it. */
 .mobile-nav-sheet {
-  --menu-accent: #ffffff;
+  --dial-ink: var(--utc-cobalt);
+  --dial-accent: var(--utc-cobalt);
+  --dial-accent-ink: #ffffff;
+  --dial-surface: rgb(255 255 255 / 0.82);
+  --dial-frost: rgb(255 255 255 / 0.72);
+  --dial-line: rgb(16 66 214 / 0.1);
+  --dial-ease: cubic-bezier(0.22, 1, 0.36, 1);
   position: fixed;
   inset: 0;
   z-index: 79;
-  overflow-y: auto;
+  overflow: hidden;
   overscroll-behavior: contain;
-  padding: calc(5rem + 1.75rem) 1.25rem calc(2rem + env(safe-area-inset-bottom, 0px));
-  background-color: var(--utc-cobalt);
+  background-color: var(--dial-frost);
   background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    linear-gradient(var(--dial-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--dial-line) 1px, transparent 1px);
   background-size: 60px 60px;
   background-position: center top;
-  color: #ffffff;
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  color: var(--dial-ink);
   visibility: hidden;
   opacity: 0;
-  transform: translateY(-1.5rem);
   transition:
     opacity 260ms ease,
-    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
     visibility 0s linear 420ms;
 }
 
 .mobile-nav-sheet[data-open] {
   visibility: visible;
   opacity: 1;
-  transform: none;
   transition:
     opacity 260ms ease,
-    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
     visibility 0s;
 }
 
-.mobile-nav-sheet__label {
-  margin-bottom: 1.25rem;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 0.875rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+/* ---- The dial ---------------------------------------------------------- */
+
+/* Turned by dragging anywhere on the sheet, so the page must not scroll. */
+.menu-dial {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.mobile-nav-list {
-  border-top: 1px solid rgb(255 255 255 / 0.25);
+.menu-dial__face {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(18%) scale(0.92);
+  transition:
+    opacity 300ms ease,
+    transform 640ms var(--dial-ease);
 }
 
-.mobile-nav-list > li {
-  border-bottom: 1px solid rgb(255 255 255 / 0.25);
+.mobile-nav-sheet[data-open] .menu-dial__face {
+  opacity: 1;
+  transform: none;
 }
 
-.mobile-nav-link {
-  display: flex;
-  align-items: baseline;
-  gap: 1rem;
-  padding: 0.95rem 0.25rem;
-  color: #ffffff;
+.menu-dial__disc {
+  fill: var(--dial-surface);
+  stroke: var(--dial-ink);
+  stroke-width: 2;
 }
 
-.mobile-nav-link__index {
-  flex-shrink: 0;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 0.8125rem;
-  letter-spacing: 0.12em;
+.menu-dial__tick {
+  stroke: var(--dial-ink);
+  stroke-width: 1;
+  opacity: 0.35;
+}
+
+.menu-dial__tick--major {
+  stroke-width: 2;
+  opacity: 0.9;
+}
+
+.menu-dial__cross {
+  fill: none;
+  stroke: var(--dial-ink);
+  stroke-width: 1.25;
   opacity: 0.7;
 }
 
-.mobile-nav-link__label {
+.menu-dial__node polygon {
+  fill: var(--dial-surface);
+  stroke: var(--dial-ink);
+  stroke-width: 1.5;
+  transition: fill 200ms ease;
+}
+
+.menu-dial__node rect {
+  fill: var(--dial-ink);
+  transition: fill 200ms ease;
+}
+
+.menu-dial__node[data-selected] polygon {
+  fill: var(--dial-accent);
+  stroke: var(--dial-accent);
+}
+
+.menu-dial__node[data-selected] rect {
+  fill: var(--dial-accent-ink);
+}
+
+.menu-dial__pixel {
+  fill: var(--dial-ink);
+  opacity: 0.55;
+}
+
+.menu-dial__ring {
+  fill: none;
+  stroke: var(--dial-ink);
+  stroke-width: 1;
+  opacity: 0.5;
+}
+
+/* The thick bracket on the rim and the cut-corner frame round the selected
+   page's node. */
+.menu-dial__bracket {
+  fill: none;
+  stroke: var(--dial-accent);
+  stroke-width: 5;
+}
+
+.menu-dial__marker {
+  fill: none;
+  stroke: var(--dial-accent);
+  stroke-width: 1.5;
+}
+
+.menu-dial__caption {
+  fill: var(--dial-ink);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  opacity: 0.6;
+}
+
+.menu-dial__hub {
+  fill: var(--dial-accent);
+}
+
+.menu-dial__chevron {
+  position: absolute;
+  display: block;
+  color: var(--dial-accent-ink);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease 200ms;
+}
+
+.menu-dial__chevron svg {
+  display: block;
+  width: auto;
+  height: 100%;
+}
+
+.mobile-nav-sheet[data-open] .menu-dial__chevron {
+  opacity: 1;
+}
+
+/* ---- Page labels: right-aligned on a ring just outside the rim --------- */
+
+.menu-dial nav > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The link box takes no taps itself: only its visible label does, so the
+   hidden large label never covers its neighbours. */
+.menu-dial__item {
+  position: absolute;
+  display: grid;
+  justify-items: end;
+  align-items: center;
+  transform-origin: right center;
+  color: var(--dial-ink);
+  text-align: right;
+  text-decoration: none;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.menu-dial__small,
+.menu-dial__big {
+  grid-area: 1 / 1;
+  pointer-events: auto;
+  transition:
+    opacity 200ms ease,
+    transform 320ms var(--dial-ease);
+}
+
+.menu-dial__small {
+  padding: 0.5rem 0 0.5rem 0.75rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.menu-dial__big {
+  display: grid;
+  justify-items: end;
+  gap: 0.35rem;
+  padding: 0.25rem 0 0.25rem 0.5rem;
+  opacity: 0;
+  transform: translateX(0.75rem);
+  pointer-events: none;
+}
+
+.menu-dial__item[data-selected] .menu-dial__small {
+  opacity: 0;
+  transform: translateX(-0.75rem);
+  pointer-events: none;
+}
+
+.menu-dial__item[data-selected] .menu-dial__big {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.menu-dial__kicker {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.6875rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.menu-dial__name {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(1.75rem, 8vw, 2.5rem);
   line-height: 1;
-  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
-/* The navbar's >_ pointer, here marking the current page. */
-.mobile-nav-link__chevron {
-  align-self: center;
-  width: auto;
-  height: 1rem;
-  margin-left: auto;
-  color: var(--menu-accent);
+/* A short rule under the selected page's name, from its left edge. */
+.menu-dial__name::after {
+  content: "";
+  width: 2.5rem;
+  height: 3px;
+  background: var(--dial-accent);
+}
+
+.menu-dial__item:focus-visible {
+  outline: none;
+}
+
+.menu-dial__item:focus-visible .menu-dial__big {
+  outline: 2px solid var(--dial-accent);
+  outline-offset: 4px;
+}
+
+/* Labels slide in after the dial, one after another. */
+.menu-dial nav li {
   opacity: 0;
+  transform: translateX(-1rem);
+  transition:
+    opacity 260ms ease,
+    transform 480ms var(--dial-ease);
 }
 
-.mobile-nav-link[aria-current="page"] .mobile-nav-link__label {
-  color: var(--menu-accent);
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.18em;
-}
-
-.mobile-nav-link[aria-current="page"] .mobile-nav-link__chevron {
+.mobile-nav-sheet[data-open] .menu-dial nav li {
   opacity: 1;
-}
-
-.mobile-nav-link:focus-visible {
-  outline: 2px solid var(--menu-accent);
-  outline-offset: -2px;
-}
-
-@media (hover: hover) {
-  .mobile-nav-link:hover .mobile-nav-link__label {
-    color: var(--menu-accent);
-  }
+  transform: none;
+  transition-delay: calc(120ms + var(--i, 0) * 35ms);
 }
 
 /* The audio button and scrollbar float above the page (z-index 90); keep
@@ -193,15 +368,27 @@ html[data-menu-open] .adaptive-scrollbar {
 @media (prefers-reduced-motion: reduce) {
   .mobile-nav-toggle__bar,
   .mobile-nav-sheet,
-  .mobile-nav-sheet[data-open] {
+  .mobile-nav-sheet[data-open],
+  .menu-dial__face,
+  .menu-dial__chevron,
+  .menu-dial nav li,
+  .menu-dial__small,
+  .menu-dial__big {
     transition: none;
   }
 
-  .mobile-nav-sheet {
+  .menu-dial__face,
+  .menu-dial nav li {
     transform: none;
   }
 }
 
+/* Dark theme: night glass, white lines, neon for the selected page. */
 html[data-theme="dark"] .mobile-nav-sheet {
-  --menu-accent: var(--utc-neon);
+  --dial-ink: #ffffff;
+  --dial-accent: var(--utc-neon);
+  --dial-accent-ink: var(--utc-night);
+  --dial-surface: rgb(21 29 33 / 0.88);
+  --dial-frost: rgb(14 20 23 / 0.78);
+  --dial-line: rgb(255 255 255 / 0.06);
 }
