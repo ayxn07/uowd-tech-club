@@ -344,8 +344,17 @@
     padding-bottom: 0.75rem;
   }
 
+  /* "2026 – PRESENT" is the longest year; it shrinks with the screen so it
+     stays on one line beside the card count. */
+  .utc-history-card[data-chapter="2026-present"] .utc-history-year {
+    font-size: min(1.875rem, calc(12.6vw - 22px));
+  }
+
+  /* Centred, and scaled with the screen so "Hands-on from day one." and
+     "Finding our structure." stay on one line down to 320px wide phones. */
   .utc-history-card-copy h2 {
-    font-size: 1.5rem;
+    font-size: min(1.5rem, calc(7.6vw - 7px));
+    text-align: center;
   }
 
   .utc-history-card-copy > p {
