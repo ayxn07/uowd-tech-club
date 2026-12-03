@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  Fragment,
   useCallback,
   useEffect,
   useRef,
@@ -94,6 +95,39 @@ function octagon(size: number) {
   const h = size / 2;
   const c = size * 0.3;
   return `${-h + c},${-h} ${h - c},${-h} ${h},${-h + c} ${h},${h - c} ${h - c},${h} ${-h + c},${h} ${-h},${h - c} ${-h},${-h + c}`;
+}
+
+// The selected page's large name. Its lines are set right, and a wrapped
+// name's box is wider than its longest line, so the rule under it is moved
+// in to where that line starts: the leftmost start of any of its words.
+function DialName({ label }: { label: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const name = ref.current;
+    if (!name) return;
+    const measure = () => {
+      const words = Array.from(name.querySelectorAll<HTMLElement>(".menu-dial__word"));
+      const left = Math.min(...words.map((word) => word.offsetLeft));
+      name.style.setProperty("--rule-x", `${Number.isFinite(left) ? left : 0}px`);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(name);
+    document.fonts?.ready.then(measure);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <span ref={ref} className="menu-dial__name">
+      <span>
+        {label.split(" ").map((word, index) => (
+          <Fragment key={index}>
+            {index > 0 && " "}
+            <span className="menu-dial__word">{word}</span>
+          </Fragment>
+        ))}
+      </span>
+    </span>
+  );
 }
 
 // The menu as a dial: the pages sit round the rim, the one turned to the left
@@ -409,7 +443,7 @@ export function MenuDial({
                     <span className="menu-dial__kicker">
                       {pad(index)} · {current ? "Current" : "Go to"}
                     </span>
-                    <span className="menu-dial__name">{label}</span>
+                    <DialName label={label} />
                   </span>
                 </Link>
               </li>

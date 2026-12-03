@@ -293,7 +293,9 @@
   opacity: 0.75;
 }
 
+/* Positioned, so its words measure their place from it (see DialName). */
 .menu-dial__name {
+  position: relative;
   display: grid;
   justify-items: start;
   gap: 0.5rem;
@@ -304,9 +306,11 @@
   text-transform: uppercase;
 }
 
-/* A short rule under the selected page's name, from its left edge. */
+/* A short rule under the selected page's name, from the left of its
+   longest line. */
 .menu-dial__name::after {
   content: "";
+  margin-left: var(--rule-x, 0px);
   width: 2.5rem;
   height: 3px;
   background: var(--dial-accent);
