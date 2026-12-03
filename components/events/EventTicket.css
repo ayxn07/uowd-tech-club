@@ -613,6 +613,15 @@
     width: min(100%, 15rem);
     height: 3.5rem;
   }
+
+  /* About this session: the heading centred, its paragraph justified. */
+  .utc-ticket-about-title {
+    text-align: center;
+  }
+
+  .utc-ticket-about-text {
+    text-align: justify;
+  }
 }
 
 /* Dark theme: a panel ticket with white print and neon headings. */
