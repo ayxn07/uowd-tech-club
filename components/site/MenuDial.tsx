@@ -378,6 +378,9 @@ export function MenuDial({
             const fade = isSelected ? 1 : clamp(0.75 * (1 - (distance - 1) / (VISIBLE_STEPS - 1)), 0, 0.75);
             const style = {
               "--i": index,
+              // The room left of the label's anchor, so long names wrap
+              // instead of running off the screen.
+              "--room": `${Math.max(96, cx + x - 16)}px`,
               right: width - (cx + x),
               top: cy + y,
               opacity: fade,
@@ -404,7 +407,7 @@ export function MenuDial({
                   <span className="menu-dial__small">{label}</span>
                   <span className="menu-dial__big">
                     <span className="menu-dial__kicker">
-                      § {pad(index)} · {current ? "Current" : "Go to"}
+                      {pad(index)} · {current ? "Current" : "Go to"}
                     </span>
                     <span className="menu-dial__name">{label}</span>
                   </span>
