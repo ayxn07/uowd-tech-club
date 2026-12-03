@@ -4,9 +4,15 @@ import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { NAVIGATION_REPLAY_EVENT, STARTUP_INTRO_FINISHED_EVENT } from "../site/motionEvents";
 import "./RevealOnScroll.css";
 
+// Runs from the server HTML as the page is parsed, so the block is already in
+// its hidden pending state at the first paint. Otherwise a reload shows the
+// content in place for a moment before hydration hides it and the reveal
+// slides it back in. Without JS it never runs, so the content stays visible.
+const PENDING_SCRIPT = `(function(e){if(e){e.setAttribute("data-reveal","pending");e.setAttribute("data-reveal-reset","")}})(document.currentScript&&document.currentScript.previousElementSibling)`;
+
 // Marks its children as revealed once their top passes the middle of the
 // viewport, which is when the grid dissolve above them has finished. Content
-// is only hidden after hydration, so it stays visible without JS.
+// is only hidden once JS runs, so it stays visible without JS.
 export function RevealOnScroll({
   className,
   children,
@@ -81,8 +87,18 @@ export function RevealOnScroll({
   }, [replayOnNavigation]);
 
   return (
-    <div ref={ref} className={className}>
-      {children}
-    </div>
+    <>
+      {/* The attributes the script below sets are not in the server HTML. */}
+      <div ref={ref} className={className} suppressHydrationWarning>
+        {children}
+      </div>
+      {/* As in ThemeScript: it runs once, from the server HTML; on the client
+          React sees it as text/plain, so it never runs again. */}
+      <script
+        type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: PENDING_SCRIPT }}
+      />
+    </>
   );
 }
