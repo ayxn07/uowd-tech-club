@@ -1231,8 +1231,10 @@ html[data-theme="dark"] .upnext-arrow:hover .upnext-arrow-frame polygon {
   stroke: #ffffff;
 }
 
+/* The hover overlay: night glass, as opaque as before, with neon type. */
 html[data-theme="dark"] .upnext-overlay {
   background: rgb(14 20 23 / 0.96);
+  color: var(--utc-neon);
 }
 
 html[data-theme="dark"] .upnext-frame {
