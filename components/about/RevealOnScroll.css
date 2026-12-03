@@ -6,6 +6,9 @@
 [data-reveal-reset] .utc-about-history-highlight,
 [data-reveal-reset] .about-copy > *,
 [data-reveal-reset] .about-photo,
-[data-reveal-reset] .about-pillars {
+[data-reveal-reset] .about-pillars,
+[data-reveal-reset] .upnext-head > *,
+[data-reveal-reset] .upnext-controls,
+[data-reveal-reset] .upnext-card {
   transition: none !important;
 }
