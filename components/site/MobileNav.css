@@ -310,7 +310,8 @@
    longest line. */
 .menu-dial__name::after {
   content: "";
-  margin-left: var(--rule-x, 0px);
+  /* 12px further in than where the words start. */
+  margin-left: calc(var(--rule-x, 0px) + 12px);
   width: 2.5rem;
   height: 3px;
   background: var(--dial-accent);
