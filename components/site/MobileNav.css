@@ -254,13 +254,18 @@
   text-transform: uppercase;
 }
 
+/* Centred on its tick, then dropped by half its height less the depth of
+   the gap under the kicker (its top padding, the kicker's line, half the
+   gap), so the tick points between "07 · Current" and the name however
+   many lines the name takes. */
 .menu-dial__big {
+  --drop: calc(50% - 0.25rem - 0.6875rem * 1.5 - 0.175rem);
   display: grid;
   justify-items: end;
   gap: 0.35rem;
   padding: 0.25rem 0 0.25rem 0.5rem;
   opacity: 0;
-  transform: translateX(0.75rem);
+  transform: translate(0.75rem, var(--drop));
   pointer-events: none;
 }
 
@@ -272,7 +277,7 @@
 
 .menu-dial__item[data-selected] .menu-dial__big {
   opacity: 1;
-  transform: none;
+  transform: translateY(var(--drop));
   pointer-events: auto;
 }
 
@@ -281,6 +286,8 @@
   font-family: var(--font-mono);
   font-weight: 500;
   font-size: 0.6875rem;
+  /* Given, as the drop above counts on it (the page's own 1.5). */
+  line-height: 1.5;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   opacity: 0.75;
