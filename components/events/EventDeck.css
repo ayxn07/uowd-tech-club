@@ -86,6 +86,11 @@
   fill: #ffffff;
 }
 
+/* The phones' projector, pointing down; hidden until then. */
+.utc-reel-projector-down {
+  display: none;
+}
+
 /* From the lens, its whole height (its front edge is 89% across the
    projector and runs 0.5 to 0.81 of the projector's width below its top),
    to the ticket, widening to its full height where its cut corners meet its
@@ -560,10 +565,10 @@
     transform: translateX(5px);
   }
 
-  /* The projector comes back, above the ticket, turned a quarter clockwise
-     so its lens points down at it; the ticket and its buttons move down. */
+  /* A projector comes back, above the ticket: one built to point down, its
+     lens under it aimed at the ticket; the ticket and its buttons move down. */
   .utc-reel {
-    --proj-w: clamp(7rem, 30vw, 8.5rem);
+    --proj-w: clamp(7.5rem, 36vw, 9rem);
     --stage-gap: 2.25rem;
   }
 
@@ -586,33 +591,31 @@
     order: 2;
   }
 
-  /* As tall as the projector is wide once turned, and 170/200 as wide. Its
-     lens (0.045 to 0.345 of the projector's width across once turned) sits
-     centred over the ticket. */
+  /* Centred, so its lens (in the middle of it) is over the ticket's middle. */
   .utc-reel-mount {
     position: relative;
     z-index: 2;
-    width: calc(var(--proj-w) * 0.85);
-    height: var(--proj-w);
-    margin-left: calc(50% - var(--proj-w) * 0.195);
+    width: var(--proj-w);
+    margin-inline: auto;
   }
 
-  .utc-reel-projector {
-    position: absolute;
-    top: 50%;
-    left: 50%;
+  .utc-reel-mount .utc-reel-projector {
+    display: none;
+  }
+
+  .utc-reel-mount .utc-reel-projector-down {
     display: block;
-    margin: 0;
-    transform: translate(-50%, -50%) rotate(90deg);
+    margin-top: 0;
   }
 
-  /* From the lens, its whole width, down to the ticket, widening to its
-     full width where its cut corners meet its sides: the laptop beam
-     turned on its end. */
+  /* From the lens, its whole width (its front edge is 0.92 of the
+     projector's width below its top, 0.31 of it across), down to the
+     ticket, widening to its full width where its cut corners meet its
+     sides: the laptop beam turned on its end. */
   .utc-reel-beam {
     display: block;
     grid-area: 1 / 1 / 2 / 2;
-    top: calc(var(--proj-w) * 0.89);
+    top: calc(var(--proj-w) * 0.92);
     bottom: calc(-1 * (var(--stage-gap) + var(--cut)));
     left: 0;
     width: auto;
@@ -622,8 +625,8 @@
       radial-gradient(circle, rgb(255 255 255 / 0.6) 0 1px, transparent 1.6px) 3px 21px / 41px 53px,
       linear-gradient(180deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.16) 65%, rgb(255 255 255 / 0.1));
     clip-path: polygon(
-      calc(50% - var(--proj-w) * 0.15) 0,
-      calc(50% + var(--proj-w) * 0.15) 0,
+      calc(50% - var(--proj-w) * 0.155) 0,
+      calc(50% + var(--proj-w) * 0.155) 0,
       100% 100%,
       0 100%
     );

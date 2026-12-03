@@ -88,6 +88,22 @@ function Projector({ turns, reduced }: { turns: number; reduced: boolean }) {
   );
 }
 
+/** Phones' projector, in the same line art: the reels on top, the lens
+    underneath pointing straight down at the ticket below it. */
+function ProjectorDown({ turns, reduced }: { turns: number; reduced: boolean }) {
+  return (
+    <svg className="utc-reel-projector utc-reel-projector-down" viewBox="0 0 200 188" aria-hidden="true">
+      <path d="M44 78 52 96M68 76 62 96M132 78 138 96M156 76 148 96" />
+      <Reel cx={56} cy={44} r={34} size={7} turns={turns} reduced={reduced} />
+      <Reel cx={144} cy={40} r={38} size={8} turns={-turns} reduced={reduced} />
+      <path d="M30 96H170V146H44L30 132Z" />
+      <path d="M52 110H104M52 120H104M52 130H104" />
+      <path d="M88 146H112V157H88Z" />
+      <path d="M80 157H120L131 184H69Z" />
+    </svg>
+  );
+}
+
 export function EventDeck() {
   const router = useRouter();
   const reduced = useReducedMotion() ?? false;
@@ -145,11 +161,13 @@ export function EventDeck() {
     >
       <div className="utc-reel-stage">
         {/* The projector at the top, the arrows at the bottom: lined up
-            with the top and bottom of the screen beside them. On phones the
-            projector hangs above the screen instead, and the arrows go under it. */}
+            with the top and bottom of the screen beside them. On phones a
+            projector pointing down sits above the screen instead, and the
+            arrows go under it. */}
         <div className="utc-reel-side">
           <motion.div key={`projector-${visit}`} className="utc-reel-mount" initial={{ opacity: 0, y: 16 }} animate={shown} transition={{ duration: 0.5, ease: EASE }}>
             <Projector turns={turns + (play ? 1 : 0)} reduced={reduced} />
+            <ProjectorDown turns={turns + (play ? 1 : 0)} reduced={reduced} />
           </motion.div>
           <motion.div
             key={`actions-${visit}`}
