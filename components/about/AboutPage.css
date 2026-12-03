@@ -765,6 +765,22 @@
     grid-column: 1 / -1;
   }
 
+  /* The trophy sits beside the year and caption, not on a row of its own,
+     so the card has no empty corner. Both scale with the card to fit. */
+  .utc-about-fact-award dd {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    font-size: clamp(1.75rem, 12.5cqi, 2.5rem);
+  }
+
+  .utc-about-award-trophy {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: clamp(3.5rem, 22cqi, 4.5rem);
+    margin-top: 0;
+    transform: none;
+  }
+
   .utc-about-fact {
     padding: 1.25rem;
   }
