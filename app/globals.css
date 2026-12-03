@@ -806,6 +806,7 @@ body {
 }
 
 .site-footer {
+  --footer-bg: #ffffff;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1254,7 +1255,18 @@ html[data-theme="dark"] .site-footer {
   --dissolve-fill: var(--utc-night);
   --dissolve-line: rgb(255 255 255 / 0.08);
   --dissolve-highlight: var(--utc-neon);
-  background: var(--utc-neon);
+  --footer-bg: var(--utc-neon);
+}
+
+/* The fill colour behind the footer grid's filled part-row (InteractiveGrid
+   sets --grid-edge-fill to its height), with the footer's own colour below
+   it in the same layer: at fractional zoom the seam with the section above
+   falls inside a device pixel, and a white colour layer under the strip
+   bleeds into that pixel as a faint line. Listed for the dark theme too, so
+   it overrides .section-light's background there as well. */
+.site-footer,
+html[data-theme="dark"] .site-footer {
+  background: linear-gradient(var(--dissolve-fill) var(--grid-edge-fill, 0px), var(--footer-bg) 0);
 }
 
 html[data-theme="dark"] .footer-logo {

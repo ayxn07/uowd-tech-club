@@ -31,6 +31,10 @@ const NARROW_ARC_GAP = 32;
 // cobalt ends on a grid line (see fitNarrowArc).
 const ROW_SHIFT_PROPERTY = "--grid-row-shift";
 
+// Set on an arc section with a filled part-row: that row's height, so the
+// section paints its own background in the fill colour behind it (see build).
+const EDGE_FILL_PROPERTY = "--grid-edge-fill";
+
 // Cut-off score for the dissolve band: 0.55 leaves the top row nearly full,
 // the second row across about the middle half, and a few ragged centre cells
 // in the third.
@@ -161,6 +165,15 @@ export function InteractiveGrid({
         backing.className = "edge-fill";
         backing.style.height = `${BLOCK_SIZE + offsetY}px`;
         container!.prepend(backing);
+      }
+      // An arc section paints the strip as its own background instead: at
+      // fractional zoom the seam with the section above falls inside a device
+      // pixel, and a strip inside the grid still lets this section's colour
+      // bleed into that pixel as a faint extra line.
+      if (arc && partial) {
+        container!.parentElement?.style.setProperty(EDGE_FILL_PROPERTY, `${BLOCK_SIZE + offsetY}px`);
+      } else {
+        clearEdgeFill();
       }
 
       if (mergeEdgeRow && !partial && rowCount > 1 && BLOCK_SIZE + offsetY < BLOCK_SIZE / 2) {
@@ -334,6 +347,10 @@ export function InteractiveGrid({
       container!.parentElement?.style.removeProperty(ROW_SHIFT_PROPERTY);
     }
 
+    function clearEdgeFill() {
+      container!.parentElement?.style.removeProperty(EDGE_FILL_PROPERTY);
+    }
+
     // 0 while the section's top is at the bottom of the viewport. Dissolve: 1
     // once it has risen 65% of the way up, so the chevron is complete when the
     // section's content reveals at the middle of the viewport. Arc: 1 once the
@@ -465,6 +482,7 @@ export function InteractiveGrid({
       cancelAnimationFrame(resizeFrame);
       cancelAnimationFrame(scrollFrame);
       clearNarrowArcShift();
+      clearEdgeFill();
       container.replaceChildren();
     };
   }, [dissolveRows, dissolveMinWidth, keepEdgeRow, mergeEdgeRow, arc]);
