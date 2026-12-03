@@ -323,11 +323,11 @@
 
 @media (max-width: 700px) {
   .utc-teams {
-    --teams-floor-transition: max(1px, calc(max(calc(100svh - 3.75rem), 115vw) * 0.07 - 8px));
+    --teams-floor-transition: max(1px, calc(122vw * 0.07 - 8px));
   }
 
   .utc-teams-hero {
-    height: calc(max(calc(100svh - 3.75rem), 115vw) + var(--teams-content-offset));
+    height: calc(122vw + var(--teams-content-offset));
   }
 
   .utc-teams-lettering {
